@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <doclet-version-NOT-library-version>1.04</doclet-version-NOT-library-version>
+    <class>
+        <name>com.reza.sh.deviceinfo.DiviceInfo</name>
+        <shortname>PersianDeviceInfo</shortname>
+        <owner>process</owner>
+        <event>onNetTestRecive(isconnected as boolean)</event>
+        <event>onSignalStrengthsChanged(signalstrength as int)</event>
+        <method>
+            <name>isDeviceChargingAC</name>
+            <comment>Is device charging ac boolean.
+Return type: @return:is battery charging via AC boolean</comment>
+            <returntype>boolean</returntype>
+        </method>
+        <method>
+            <name>batteryTemperature</name>
+            <comment>Gets batteryTemperature `C.
+Return type: @return:the batteryTemperature</comment>
+            <returntype>float</returntype>
+        </method>
+        <method>
+            <name>isWifiEnabled</name>
+            <comment>Is wifi enabled
+Return type: @return:the boolean</comment>
+            <returntype>boolean</returntype>
+        </method>
+        <method>
+            <name>isDeviceRooted</name>
+            <comment>Is Device rooted boolean
+Return type: @return:the boolean</comment>
+            <returntype>boolean</returntype>
+        </method>
+        <method>
+            <name>isRunningOnEmulator</name>
+            <comment>Is running on emulator boolean.
+Return type: @return:the boolean</comment>
+            <returntype>boolean</returntype>
+        </method>
+        <method>
+            <name>TestInternetConnection</name>
+            <comment>Test Device is Connected to Internet.
+ this method need INTERNET Permission !!!!!
+ add this line to manifest
+ AddPermission(android.permission.INTERNET)</comment>
+            <returntype>void</returntype>
+        </method>
+        <method>
+            <name>isAirplaneModeOn</name>
+            <comment></comment>
+            <returntype>boolean</returntype>
+        </method>
+        <method>
+            <name>isDeviceChargingUSB</name>
+            <comment>Is device charging usb boolean.
+Return type: @return:is battery charging via USB boolean</comment>
+            <returntype>boolean</returntype>
+        </method>
+        <method>
+            <name>isNetworkAvailable</name>
+            <comment>Is network available boolean.
+Return type: @return:the boolean</comment>
+            <returntype>boolean</returntype>
+        </method>
+        <method>
+            <name>isDeviceCharging</name>
+            <comment>Is device charging boolean.
+Return type: @return:is battery charging boolean</comment>
+            <returntype>boolean</returntype>
+        </method>
+        <method>
+            <name>getIPAddress</name>
+            <comment>Gets ip address.
+useIPv4: the use i pv 4
+Return type: @return:the ip address</comment>
+            <returntype>java.lang.String</returntype>
+            <parameter>
+                <name>useIPv4</name>
+                <type>boolean</type>
+            </parameter>
+        </method>
+        <method>
+            <name>listenToSignalStrength</name>
+            <comment></comment>
+            <returntype>void</returntype>
+        </method>
+        <method>
+            <name>initialize</name>
+            <comment></comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+            <parameter>
+                <name>EventName</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+        <property>
+            <name>SupportedABIS</name>
+            <returntype>java.lang.String[]</returntype>
+            <comment>Get supported abis string [ ].</comment>
+        </property>
+        <property>
+            <name>Bootloader</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets bootloader.</comment>
+        </property>
+        <property>
+            <name>ActivityName</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets activity name.</comment>
+        </property>
+        <property>
+            <name>SIMSerial</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets sim serial.</comment>
+        </property>
+        <property>
+            <name>StringSupported32bitABIS</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets string supported 32 bit abis.</comment>
+        </property>
+        <property>
+            <name>Product</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets product.</comment>
+        </property>
+        <property>
+            <name>Store</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets store.</comment>
+        </property>
+        <property>
+            <name>UA</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets ua.</comment>
+        </property>
+        <property>
+            <name>Density</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets density.</comment>
+        </property>
+        <property>
+            <name>Board</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets board.</comment>
+        </property>
+        <property>
+            <name>BuildID</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets build id.</comment>
+        </property>
+        <property>
+            <name>PhoneNo</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets phone no.</comment>
+        </property>
+        <property>
+            <name>Manufacturer</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets manufacturer.</comment>
+        </property>
+        <property>
+            <name>OSVersion</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets os version.</comment>
+        </property>
+        <property>
+            <name>Carrier</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets carrier.</comment>
+        </property>
+        <property>
+            <name>Fingerprint</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets fingerprint.</comment>
+        </property>
+        <property>
+            <name>BatteryPercentage</name>
+            <returntype>int</returntype>
+            <comment></comment>
+        </property>
+        <property>
+            <name>Device</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets device.</comment>
+        </property>
+        <property>
+            <name>BuildVersionRelease</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets build version release.</comment>
+        </property>
+        <property>
+            <name>RadioVer</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets radio ver.</comment>
+        </property>
+        <property>
+            <name>PsuedoUniqueID</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets psuedo unique id.</comment>
+        </property>
+        <property>
+            <name>Country</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets country.</comment>
+        </property>
+        <property>
+            <name>Resolution</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets resolution.</comment>
+        </property>
+        <property>
+            <name>DeviceRingerMode</name>
+            <returntype>int</returntype>
+            <comment>Gets Device Ringer Mode</comment>
+        </property>
+        <property>
+            <name>PackageName</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets package name.</comment>
+        </property>
+        <property>
+            <name>BuildUser</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets build user.</comment>
+        </property>
+        <property>
+            <name>Time</name>
+            <returntype>long</returntype>
+            <comment>Gets time.</comment>
+        </property>
+        <property>
+            <name>BuildTime</name>
+            <returntype>long</returntype>
+            <comment>Gets build time.</comment>
+        </property>
+        <property>
+            <name>AndroidID</name>
+            <returntype>java.lang.String</returntype>
+            <comment></comment>
+        </property>
+        <property>
+            <name>AppName</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets app name.</comment>
+        </property>
+        <property>
+            <name>BluetoothMAC</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets bluetooth mac.
+
+ this method need BLUETOOTH Permission !!!!!
+ add this line to manifest
+ AddPermission(android.permission.BLUETOOTH)</comment>
+        </property>
+        <property>
+            <name>AppVersion</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets app version.</comment>
+        </property>
+        <property>
+            <name>Language</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets language.</comment>
+        </property>
+        <property>
+            <name>NetworkType</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets network type.
+ 
+ this method need ACCESS_NETWORK_STATE Permission !!!!!
+ add this line to manifest
+ AddPermission(android.permission.ACCESS_NETWORK_STATE)</comment>
+        </property>
+        <property>
+            <name>IMSI</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets imsi.</comment>
+        </property>
+        <property>
+            <name>FormatedTime</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets formatted time.</comment>
+        </property>
+        <property>
+            <name>Hardware</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets hardware.</comment>
+        </property>
+        <property>
+            <name>DisplayVersion</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets display version.</comment>
+        </property>
+        <property>
+            <name>WifiMAC</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets wifi mac.
+
+ this method need ACCESS_WIFI_STATE Permission !!!!!
+ add this line to manifest
+ AddPermission(android.permission.ACCESS_WIFI_STATE)</comment>
+        </property>
+        <property>
+            <name>StringSupportedABIS</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets string supported abis.</comment>
+        </property>
+        <property>
+            <name>BuildVersionCodename</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets build version codename.</comment>
+        </property>
+        <property>
+            <name>IMEI</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets imei.
+
+ 
+ this method need READ_PHONE_STATE Permission !!!!!
+ add this line to manifest
+ AddPermission(android.permission.READ_PHONE_STATE)</comment>
+        </property>
+        <property>
+            <name>BuildVersionIncremental</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets build version incremental.</comment>
+        </property>
+        <property>
+            <name>Serial</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets serial.</comment>
+        </property>
+        <property>
+            <name>AppVersionCode</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets app version code.</comment>
+        </property>
+        <property>
+            <name>BuildBrand</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets build brand.</comment>
+        </property>
+        <property>
+            <name>BuildTags</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets build tags.</comment>
+        </property>
+        <property>
+            <name>BuildTYPE</name>
+            <returntype>java.lang.String</returntype>
+            <comment></comment>
+        </property>
+        <property>
+            <name>Model</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets model.</comment>
+        </property>
+        <property>
+            <name>GSFID</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets gsfid.</comment>
+        </property>
+        <property>
+            <name>BuildHost</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets build host.</comment>
+        </property>
+        <property>
+            <name>LatLong</name>
+            <returntype>double[]</returntype>
+            <comment>Get lat long double [ ]. 
+ this method need ACCESS_FINE_LOCATION Permission !!!!!
+ add this line to manifest
+AddPermission(android.permission.ACCESS_FINE_LOCATION)</comment>
+        </property>
+        <property>
+            <name>BuildVersionSDK</name>
+            <returntype>int</returntype>
+            <comment>Gets build version sdk.</comment>
+        </property>
+        <property>
+            <name>Accounts</name>
+            <returntype>java.lang.String[]</returntype>
+            <comment>Get accounts string [ ].</comment>
+        </property>
+        <property>
+            <name>OSCodename</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets os codename.</comment>
+        </property>
+        <field>
+            <name>RINGER_MODE_SILENT</name>
+            <comment></comment>
+            <returntype>int</returntype>
+        </field>
+        <field>
+            <name>RINGER_MODE_VIBRATE</name>
+            <comment></comment>
+            <returntype>int</returntype>
+        </field>
+        <field>
+            <name>RINGER_MODE_NORMAL</name>
+            <comment></comment>
+            <returntype>int</returntype>
+        </field>
+    </class>
+    <version>2.5</version>
+    <author>Mohamadreza-Shahpiri</author>
+</root>
