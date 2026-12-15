@@ -1,0 +1,838 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <doclet-version-NOT-library-version>1.00</doclet-version-NOT-library-version>
+  <dependsOn>okhttp</dependsOn>
+  <dependsOn includesSingletonModules="true">okhttputils2</dependsOn>
+  <dependsOn>json</dependsOn>
+  <dependsOn>randomaccessfile</dependsOn>
+  <dependsOn>okhttp-2.4.0</dependsOn>
+  <dependsOn>okio-1.4.0</dependsOn>
+  <dependsOn>javaobject</dependsOn>
+  <dependsOn>stringutils</dependsOn>
+  <class>
+    <name>b4a.example.dropbox</name>
+    <shortname>DropBox</shortname>
+    <owner>process</owner>
+    <event>Account(meta As Map)</event>
+    <event>CurrentAccount(meta As Map)</event>
+    <event>SpaceUsage(meta As Map)</event>
+    <event>MetaData(meta As Map)</event>
+    <event>ListFolder(meta As Map)</event>
+    <event>LatestCursor(meta As Map)</event>
+    <event>FileDownloadFinished(session As Map)</event>
+    <event>FileUpload(session As Map)</event>
+    <event>UploadSessionFinish(session As Map)</event>
+    <event>UploadSessionStatus(session As Map)</event>
+    <event>FileSearch(result As Map)</event>
+    <event>CreateFolder(path_lower As String, name As String)</event>
+    <event>Copy(meta As Map)</event>
+    <event>Move(meta As Map)</event>
+    <event>Delete(meta As Map)</event>
+    <event>Thumbnail(bmp As Bitmap, Tag As Object)</event>
+    <event>Preview(meta As Map)</event>
+    <event>Revisions(revs As Map)</event>
+    <event>GetSharedLinks(meta As Map)</event>
+    <event>CreateSharedLink(meta As Map)</event>
+    <event>RevokeSharedLink(meta As Map)</event>
+    <event>DownloadLink(meta As Map)</event>
+    <event>ShareFile(meta As Map)</event>
+    <event>GetURLJob(meta As Map)</event>
+    <event>Delta(meta As Map)</event>
+    <event>SaveURL(meta As Map)</event>
+    <event>FolderMetadata(meta As Map)</event>
+    <event>ListfolderMembers(meta As Map)</event>
+    <event>ListFolders(folders As Map)</event>
+    <event>ShareFolder(folders As Map)</event>
+    <event>UpdateFolderPolicy(meta As Map)</event>
+    <event>UnshareFolder(meta As Map)</event>
+    <event>TransferFolder(meta As Map)</event>
+    <event>UnmountFolder(meta As Map)</event>
+    <event>MountFolder(meta As Map)</event>
+    <event>ShareJobStatus(meta As Map)</event>
+    <event>JobStatus(meta As Map)</event>
+    <event>AddFolderMember(meta As Map)</event>
+    <event>RemoveFolderMember(meta As Map)</event>
+    <event>UpdateFolderMember(meta As Map)</event>
+    <event>RelinquishFolderMembership(meta As Map)</event>
+    <method>
+      <name>IsInitialized</name>
+      <comment>Tests whether the object has been initialized.</comment>
+      <returntype>boolean</returntype>
+    </method>
+    <method>
+      <name DesignerName="add_folder_member">_add_folder_member</name>
+      <comment> Allows an owner or editor (if the ACL update
+ policy allows) of a shared folder to add
+ another member.
+ For the new member To get access To all the
+ functionality For this folder, you will need
+ To call mount_folder on their behalf.
+ Warning: This endpoint Is in beta And Is subject To
+ minor but possibly backwards-incompatible changes.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>shared_folder_id</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>email</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>dropbox_id</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>access_level</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>quiet</name>
+        <type>boolean</type>
+      </parameter>
+      <parameter>
+        <name>custom_message</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="check_job_status">_check_job_status</name>
+      <comment> Returns the status of an asynchronous job.
+ Warning: This endpoint Is in beta And Is subject To
+ minor but possibly backwards-incompatible changes.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>async_job_id</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="check_share_job_status">_check_share_job_status</name>
+      <comment> Returns the status of an asynchronous job for
+ sharing a folder.
+ Warning: This endpoint Is in beta And Is subject To
+ minor but possibly backwards-incompatible changes.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>async_job_id</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="Class_Globals">_class_globals</name>
+      <returntype>String</returntype>
+    </method>
+    <method>
+      <name DesignerName="copy">_v5</name>
+      <comment> Copy a file or folder to a different location in
+ the user's Dropbox.
+ If the source path Is a folder all its contents
+ will be copied.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>fromPath</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>toPath</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="CreateFolder">_v6</name>
+      <comment> Create a folder at a given path.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>path</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="CreateSharedLink">_v7</name>
+      <comment> Create a shared link.
+ If a shared link already exists For the given path,
+ that link Is returned.
+
+ Note that in the returned PathLinkMetadata, the
+ PathLinkMetadata.url field Is the shortened URL
+ If CreateSharedLinkArg.short_url argument Is set
+ to True.
+ Previously, it was technically possible To break
+ a shared link by moving Or renaming the corresponding
+ File Or folder. In the future, this will no longer
+ be the Case, so your app shouldn't rely on this
+ behavior. Instead, if your app needs to revoke a
+ shared link, use revoke_shared_link.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>path</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>shorturl</name>
+        <type>boolean</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="Delete">_v0</name>
+      <comment> Not yet finished....
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>path</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="Download">_vv1</name>
+      <comment> Download a file from a user's Dropbox.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>path</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>destpath</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>destfile</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="GetAccount">_vv2</name>
+      <comment>Get information about a user's account.
+ The Event
+&lt;code&gt;Example:
+dbx.GetAccount("454365363464")&lt;/code&gt;
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>accountID</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="GetCurrentAccount">_vv4</name>
+      <comment>Get information about the current user's account.
+&lt;code&gt;Example:
+dbx.GetCurrentAccount()&lt;/code&gt;
+</comment>
+      <returntype>String</returntype>
+    </method>
+    <method>
+      <name DesignerName="GetDelta">_vv5</name>
+      <returntype>String</returntype>
+      <parameter>
+        <name>cursor</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>locale</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>includeMediaInfo</name>
+        <type>boolean</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="GetDownloadLink">_vv6</name>
+      <returntype>String</returntype>
+      <parameter>
+        <name>path</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="GetFolderMetadata">_vv0</name>
+      <comment> Returns shared folder metadata by its folder ID.
+ Warning: This endpoint Is in beta And Is subject To
+ minor but possibly backwards-incompatible changes.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>SharedFolderID</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>IncludeMembership</name>
+        <type>boolean</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="GetLatestCursor">_vvv1</name>
+      <comment> A way to quickly get a cursor for the folder's state.
+ Unlike list_folder, list_folder/get_latest_cursor doesn't
+ return any entries. This endpoint is for app which only
+ needs to know about new files and modifications and doesn't
+ need to know about files that already exist in Dropbox.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>path</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>recursive</name>
+        <type>boolean</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="GetMetadata">_vvv2</name>
+      <comment>Returns the metadata for a file or folder.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>path</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="GetPreview">_vvv4</name>
+      <comment> Get a preview for a file. Currently previews are only
+ generated for the files with the following extensions:
+ .doc, .docx, .docm, .ppt, .pps, .ppsx, .ppsm,
+ .pptx, .pptm, .xls, .xlsx, .xlsm, .rtf
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>path</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="GetRevisions">_vvv5</name>
+      <comment> Return revisions of a file
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>path</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>revlimit</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="GetSharedLinks">_vvv6</name>
+      <comment> Returns a list of LinkMetadata objects for this user,
+ including collection links.
+ If no path Is given Or the path Is empty, returns a
+ list of all shared links For the current user,
+ including collection links.
+ If a non-empty path Is given, returns a list of all
+ shared links that allow access To the given path.
+ Collection links are never returned in this Case.
+
+ Note that the url field in the response Is never the shortened URL.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>path</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="GetShareFileLink">_vvv7</name>
+      <returntype>String</returntype>
+      <parameter>
+        <name>path</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="GetSpaceUsage">_vvv0</name>
+      <comment> Get the space usage information for the current user's account.
+&lt;code&gt;Example:
+dbx.GetSpaceUsage()&lt;/code&gt;
+</comment>
+      <returntype>String</returntype>
+    </method>
+    <method>
+      <name DesignerName="GetThumbnail">_vvvv1</name>
+      <comment> Gets a thumbnail for an image.
+Parameters
+ format - jpeg (default) Or png.
+ For images that are photos, jpeg should be preferred,
+ While png Is better For screenshots And digital art.
+
+ size One of the following values (default: s):
+value	dimensions (px)
+ xs		32x32
+ s			64x64
+ m			128x128
+ l			640x480
+ xl		1024x768
+
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>path</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>format</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>size</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="GetURLJob">_vvvv2</name>
+      <returntype>String</returntype>
+      <parameter>
+        <name>JobID</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="GetVersion">_vvvv3</name>
+      <returntype>String</returntype>
+    </method>
+    <method>
+      <name DesignerName="Initialize">_initialize</name>
+      <comment> Initialize the Dropbox Class.
+ Parameters
+ CallbackModule
+ EventName
+ AccessToken
+ debug
+&lt;code&gt;Example:
+dbx.GetAccount("454365363464")&lt;/code&gt;
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>ba</name>
+        <type>anywheresoftware.b4a.BA</type>
+      </parameter>
+      <parameter>
+        <name>CallbackModule</name>
+        <type>Object</type>
+      </parameter>
+      <parameter>
+        <name>EventName</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>AccessToken</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>debug</name>
+        <type>boolean</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="JobDone">_jobdone</name>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Job</name>
+        <type>anywheresoftware.b4a.samples.httputils2.httpjob</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="Listfolder">_vvvvvvvvv2</name>
+      <comment>Returns the contents of a folder.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>path</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="ListfolderContinue">_vvvvvvvvv3</name>
+      <returntype>String</returntype>
+      <parameter>
+        <name>cursor</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="ListFolderMembers">_vvvvvvvvv4</name>
+      <comment> Returns shared folder membership by its folder ID.
+ Warning: This endpoint is in beta and is subject to
+ minor but possibly backwards-incompatible changes.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>SharedFolderID</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="ListFolderMembersContinue">_vvvvvvvvv5</name>
+      <returntype>String</returntype>
+      <parameter>
+        <name>cursor</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="ListFolders">_vvvvvvvvv6</name>
+      <returntype>String</returntype>
+    </method>
+    <method>
+      <name DesignerName="ListFoldersContinue">_vvvvvvvvv7</name>
+      <comment> Once a cursor has been retrieved from list_folder_members,
+ use this to paginate through all shared folder members.
+
+ Warning: This endpoint Is in beta And Is subject To
+ minor but possibly backwards-incompatible changes.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>cursor</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="logVersionInfo">_vvvvvvvvv0</name>
+      <returntype>String</returntype>
+    </method>
+    <method>
+      <name DesignerName="mount_folder">_mount_folder</name>
+      <comment> The current user mounts the designated folder.
+ Mount a shared folder For a user after they have
+ been added As a member. Once mounted, the shared
+ folder will appear in their Dropbox.
+ Warning: This endpoint Is in beta And Is subject To
+ minor but possibly backwards-incompatible changes.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>SharedFolderID</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="move">_vvvvvvvvvv1</name>
+      <comment> Move a file or folder to a different location in
+ the user's Dropbox.
+ If the source path Is a folder all its contents
+ will be moved.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>fromPath</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>toPath</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="relinquish_folder_membership">_relinquish_folder_membership</name>
+      <comment> The current user relinquishes their membership
+ in the designated shared folder and will no
+ longer have access to the folder. A folder
+ owner cannot relinquish membership in their
+ own folder.
+ Warning: This endpoint Is in beta And Is subject To
+ minor but possibly backwards-incompatible changes.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>SharedFolderID</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="remove_folder_member">_remove_folder_member</name>
+      <comment> Allows an owner or editor (if the ACL update policy
+ allows) of a shared folder to remove another member.
+ Warning: This endpoint Is in beta And Is subject To
+ minor but possibly backwards-incompatible changes.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>shared_folder_id</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>email</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>dropbox_id</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>leave_a_copy</name>
+        <type>boolean</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="RevokeSharedLink">_vvvvvvvvvv2</name>
+      <comment> Revoke a shared link.
+ This API Is only supported For full dropbox apps.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>url</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SaveURL">_vvvvvvvvvv3</name>
+      <returntype>String</returntype>
+      <parameter>
+        <name>url</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>destpath</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="Search">_vvvvvvvvvv4</name>
+      <comment> Searches for files and folders.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>path</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>searchquery</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="setAccessToken" HideFromIDE="true">_setvvvvvvvvvvv2</name>
+      <returntype>String</returntype>
+      <parameter>
+        <name>token</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="ShareFolder">_vvvvvvvvvv6</name>
+      <comment>Parameters:
+ path String
+ The path To the folder To share. If it does Not exist, Then a new one Is created.
+
+ member_policy String
+ MemberPolicy Who can be a member of this shared folder.
+ Policy governing who can be a member of a shared folder.
+ Only applicable To folders owned by a user on a team.
+ The value will be one of the following datatypes.
+ New values may be introduced As our API evolves.
+
+ "team" Only a teammate can become a member.
+ "anyone" Anyone can become a member.
+
+ acl_update_policy String
+ AclUpdatePolicy Who can add And remove members of this shared folder.
+ Policy governing who can change a shared folder's access control
+ list (ACL). In other words, who can add, remove, or change the
+ privileges of members.The value will be one of the following
+ datatypes. New values may be introduced as our API evolves.
+
+ "owner" Only the owner can update the ACL.
+ "editors" Any editor can update the ACL.
+           This may be further restricted To editors on the same team.
+
+ shared_link_policy String
+ The policy To apply To shared links created For
+ content inside this shared folder.
+ Policy governing who can view shared links.The value
+ will be one of the following datatypes. New values
+ may be introduced As our API evolves.
+
+ "anyone" Links can be shared with anyone.
+ "members" Links can only be shared among
+ members of the shared folder.
+
+ force_async Boolean
+ Whether To force the share To happen asynchronously.
+ The default For this field Is False.
+
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Path</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>MemberPolicy</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>acl_update_policy</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>shared_link_policy</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>forceAsync</name>
+        <type>boolean</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="transfer_folder">_transfer_folder</name>
+      <comment> Transfer ownership of a shared folder to a
+ member of the shared folder.
+ Warning: This endpoint Is in beta And Is subject To
+ minor but possibly backwards-incompatible changes.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>SharedFolderID</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>toDropboxID</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="unmount_folder">_unmount_folder</name>
+      <comment> The current user unmounts the designated folder.
+ They can re-mount the folder at a later time using
+ mount_folder.
+ Warning: This endpoint Is in beta And Is subject To
+ minor but possibly backwards-incompatible changes.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>SharedFolderID</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="UnshareFolder">_vvvvvvvvvv7</name>
+      <comment> Allows a shared folder owner to unshare the folder.
+ You'll need to call check_job_status to determine
+ if the action has completed successfully.
+ Warning: This endpoint Is in beta And Is subject To
+ minor but possibly backwards-incompatible changes.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>SharedFolderID</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>leaveacopy</name>
+        <type>boolean</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="update_folder_member">_update_folder_member</name>
+      <comment> Allows an owner or editor of a shared folder to
+ update another member's permissions.
+ Warning: This endpoint Is in beta And Is subject To
+ minor but possibly backwards-incompatible changes.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>shared_folder_id</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>email</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>dropbox_id</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>access_level</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>quiet</name>
+        <type>boolean</type>
+      </parameter>
+      <parameter>
+        <name>custom_message</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="update_folder_policy">_update_folder_policy</name>
+      <comment> Update the sharing policies For a shared folder.
+ Warning: This endpoint Is in beta And Is subject To
+ minor but possibly backwards-incompatible changes.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>SharedFolderID</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>MemberPolicy</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>acl_update_policy</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>shared_link_policy</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="Upload">_vvvvvvvvvv0</name>
+      <comment> Create a new file with the contents provided
+ in the request. Do Not use this To Upload a
+ File larger than 150 MB. Instead, create
+ an Upload session with UploadSessionStart.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>localpath</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>localFilename</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>dstpath</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>dstfilename</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="UploadSessionStart">_vvvvvvvvvvv1</name>
+      <returntype>String</returntype>
+      <parameter>
+        <name>sessionMap</name>
+        <type>anywheresoftware.b4a.objects.collections.Map</type>
+      </parameter>
+    </method>
+    <property>
+      <name DesignerName="AccessToken">_vvvvvvvvvvv2</name>
+      <returntype>void</returntype>
+      <parameter>
+        <name>Value</name>
+        <type>String</type>
+      </parameter>
+    </property>
+  </class>
+  <version>0.93</version>
+  <author>DonManfred &lt;msy1912@gmail.com&gt;</author>
+</root>

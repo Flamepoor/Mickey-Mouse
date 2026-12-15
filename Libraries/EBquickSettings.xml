@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <doclet-version-NOT-library-version>1.00</doclet-version-NOT-library-version>
+  <class>
+    <name>b4a.example.ebquicksettings</name>
+    <shortname>EBquickSettings</shortname>
+    <owner>process</owner>
+    <method>
+      <name>IsInitialized</name>
+      <comment>Tests whether the object has been initialized.</comment>
+      <returntype>boolean</returntype>
+    </method>
+    <method>
+      <name DesignerName="Class_Globals">_class_globals</name>
+      <returntype>String</returntype>
+    </method>
+    <method>
+      <name DesignerName="STButton">_stbutton</name>
+      <comment>This is a &lt;b&gt;Simple&lt;/b&gt; library for quick label and button Settings
+&lt;br /&gt;Exampel
+&lt;b&gt;&lt;code&gt;Dim EBset as EBquickSettings&lt;/code&gt;&lt;/b&gt;
+&lt;code&gt;EBset.STButton(Button1,50,"Bk","bkamran")&lt;/code&gt;
+&lt;br /&gt;Bfont is font name bkamran.ttf
+Tcolor is TextColor
+"Bk" is Black
+"Bl" is Blue
+"Cy" is Cyan
+"Dg" is DarkGray
+"Gr" is Gray
+"Lg" is LightGray       
+"Rd" is Red
+"Tr" is Transparent
+"Wh" is White
+"Yw" is Yellow
+&lt;br /&gt;&lt;b&gt;&lt;em&gt;Library By EbhamGroup&lt;/em&gt;&lt;/b&gt;</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Bnam</name>
+        <type>anywheresoftware.b4a.objects.ButtonWrapper</type>
+      </parameter>
+      <parameter>
+        <name>Bsize</name>
+        <type>int</type>
+      </parameter>
+      <parameter>
+        <name>Tcolor</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>Bfont</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="STlabel">_stlabel</name>
+      <comment>This is a &lt;b&gt;Simple&lt;/b&gt; library for quick label and button Settings
+&lt;br /&gt;Exampel
+&lt;b&gt;&lt;code&gt;Dim EBset as EBquickSettings&lt;/code&gt;&lt;/b&gt;
+&lt;code&gt;EBset.STlabel(label1,50,"Bk","bkamran")&lt;/code&gt;
+&lt;br /&gt;LAfont is font name bkamran.ttf
+Tcolor is TextColor
+"Bk" is Black
+"Bl" is Blue
+"Cy" is Cyan
+"Dg" is DarkGray
+"Gr" is Gray
+"Lg" is LightGray
+"Rd" is Red
+"Tr" is Transparent
+"Wh" is White
+"Yw" is Yellow
+&lt;br /&gt;&lt;b&gt;&lt;em&gt;Library By EbhamGroup&lt;/em&gt;&lt;/b&gt;</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>LAnam</name>
+        <type>anywheresoftware.b4a.objects.LabelWrapper</type>
+      </parameter>
+      <parameter>
+        <name>LAsize</name>
+        <type>int</type>
+      </parameter>
+      <parameter>
+        <name>Tcolor</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>LAfont</name>
+        <type>String</type>
+      </parameter>
+    </method>
+  </class>
+  <version>1</version>
+</root>

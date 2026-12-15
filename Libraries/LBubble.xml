@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <doclet-version-NOT-library-version>1.00</doclet-version-NOT-library-version>
+  <dependsOn>stringutils</dependsOn>
+  <class>
+    <name>logic.LBubble.lbubble</name>
+    <shortname>LBubble</shortname>
+    <owner>activity</owner>
+    <event>Click()</event>
+    <method>
+      <name>IsInitialized</name>
+      <comment>Tests whether the object has been initialized.</comment>
+      <returntype>boolean</returntype>
+    </method>
+    <method>
+      <name DesignerName="Class_Globals">_class_globals</name>
+      <returntype>String</returntype>
+    </method>
+    <method>
+      <name DesignerName="CreateLBubble">_v5</name>
+      <comment>Create a Bubble in the panel
+Message=Bubble Message
+Messagetop=Bubble Title
+Top=Bubble top position
+Width=Bubble width
+Position=arrow location 0,1,2,3
+
+Returns the top for the next bubble</comment>
+      <returntype>int</returntype>
+      <parameter>
+        <name>parent</name>
+        <type>anywheresoftware.b4a.objects.PanelWrapper</type>
+      </parameter>
+      <parameter>
+        <name>Message</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>messagetop</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>top</name>
+        <type>int</type>
+      </parameter>
+      <parameter>
+        <name>width</name>
+        <type>int</type>
+      </parameter>
+      <parameter>
+        <name>position</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="Initialize">_initialize</name>
+      <comment>Initializes the object.
+
+activitymodule=Me
+EventName=Event Click of bubble.
+
+Example:&lt;code&gt;
+Initialize(Me,"LabelEvent")&lt;/code&gt;
+ Initialize LBubble and assign Event to LabelEvent_Click.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>ba</name>
+        <type>anywheresoftware.b4a.BA</type>
+      </parameter>
+      <parameter>
+        <name>YourActivityModule</name>
+        <type>Object</type>
+      </parameter>
+      <parameter>
+        <name>EventName</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="LBubbleGradient">_v7</name>
+      <comment>Assign Gradient Colors.</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>ColorInitial</name>
+        <type>int</type>
+      </parameter>
+      <parameter>
+        <name>ColorEnd</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="LBubbleMsgContent">_v0</name>
+      <comment> Return the message of bubble</comment>
+      <returntype>String</returntype>
+    </method>
+    <field>
+      <name DesignerName="TopTextcolor">_vv7</name>
+      <returntype>int</returntype>
+    </field>
+    <field>
+      <name DesignerName="Textcolor">_vv0</name>
+      <returntype>int</returntype>
+    </field>
+    <field>
+      <name DesignerName="Textsize">_vvv1</name>
+      <returntype>int</returntype>
+    </field>
+    <field>
+      <name DesignerName="TopTextsize">_vvv2</name>
+      <returntype>int</returntype>
+    </field>
+    <field>
+      <name DesignerName="Margin">_vvv3</name>
+      <returntype>int</returntype>
+    </field>
+  </class>
+  <version>2</version>
+  <author>Vampirbcn</author>
+</root>

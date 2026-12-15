@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <doclet-version-NOT-library-version>1.00</doclet-version-NOT-library-version>
+  <dependsOn>http</dependsOn>
+  <dependsOn>byteconverter</dependsOn>
+  <dependsOn>sql</dependsOn>
+  <dependsOn>phone</dependsOn>
+  <dependsOn>encryption</dependsOn>
+  <dependsOn>reflection</dependsOn>
+  <dependsOn>arialib</dependsOn>
+  <dependsOn>studentlibrary</dependsOn>
+  <dependsOn>oslibrary</dependsOn>
+  <dependsOn>cache</dependsOn>
+  <dependsOn>autoscroll</dependsOn>
+  <dependsOn>cachecleaner</dependsOn>
+  <dependsOn>sl</dependsOn>
+  <dependsOn>stringutils</dependsOn>
+  <dependsOn>ahlocale</dependsOn>
+  <dependsOn>javaobject</dependsOn>
+  <dependsOn>androidresources</dependsOn>
+  <dependsOn>clipboard</dependsOn>
+  <dependsOn>contentresolver</dependsOn>
+  <class>
+    <name>b4a.example.persianlib</name>
+    <shortname>PersianLib</shortname>
+    <owner>process</owner>
+    <permission>android.permission.INTERNET</permission>
+    <permission>android.permission.REBOOT</permission>
+    <permission>android.permission.DUMP</permission>
+    <permission>android.permission.ACCESS_NETWORK_STATE</permission>
+    <permission>android.permission.BATTERY_STATS</permission>
+    <permission>android.permission.KILL_BACKGROUND_PROCESSES</permission>
+    <permission>android.permission.WRITE_SETTINGS</permission>
+    <permission>android.permission.GET_TASKS</permission>
+    <permission>android.permission.CLEAR_APP_CACHE</permission>
+    <permission>android.permission.READ_PHONE_STATE</permission>
+    <method>
+      <name>IsInitialized</name>
+      <comment>Tests whether the object has been initialized.</comment>
+      <returntype>boolean</returntype>
+    </method>
+    <method>
+      <name DesignerName="ChangeViewsFont">_changeviewsfont</name>
+      <comment> Library By : Elyas Erfani&lt;br /&gt;</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Activity</name>
+        <type>anywheresoftware.b4a.objects.ActivityWrapper</type>
+      </parameter>
+      <parameter>
+        <name>FontAddress</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="CheckGPS">_checkgps</name>
+      <comment> Library By : Elyas Erfani&lt;br /&gt;</comment>
+      <returntype>boolean</returntype>
+    </method>
+    <method>
+      <name DesignerName="CheckNetwork">_checknetwork</name>
+      <comment> Library By : Elyas Erfani&lt;br /&gt;</comment>
+      <returntype>boolean</returntype>
+    </method>
+    <method>
+      <name DesignerName="Class_Globals">_class_globals</name>
+      <returntype>String</returntype>
+    </method>
+    <method>
+      <name DesignerName="CleanCash">_cleancash</name>
+      <comment>Library By : Elyas Erfani&lt;br /&gt;</comment>
+      <returntype>String</returntype>
+    </method>
+    <method>
+      <name DesignerName="CreateShortCut">_createshortcut</name>
+      <comment> Library By : Elyas Erfani&lt;br /&gt;</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Activity</name>
+        <type>anywheresoftware.b4a.objects.ActivityWrapper</type>
+      </parameter>
+      <parameter>
+        <name>Icon</name>
+        <type>anywheresoftware.b4a.objects.drawable.CanvasWrapper.BitmapWrapper</type>
+      </parameter>
+      <parameter>
+        <name>Subject</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>PackageName</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="EmailSend">_emailsend</name>
+      <comment> Library By : Elyas Erfani&lt;br /&gt;</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>SendTo</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>TextSubject</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>TextBody</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="Initialize">_initialize</name>
+      <returntype>String</returntype>
+      <parameter>
+        <name>ba</name>
+        <type>anywheresoftware.b4a.BA</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="Initialize2">_initialize2</name>
+      <returntype>String</returntype>
+      <parameter>
+        <name>EventName</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="NazarInCafeBazaar">_nazarincafebazaar</name>
+      <comment> Library By : Elyas Erfani&lt;br /&gt;</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>PackageName</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="OpenAppInIranApps">_openappiniranapps</name>
+      <comment> Library By : Elyas Erfani&lt;br /&gt;</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>PackageName</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="OpenInCafeBazaar">_openincafebazaar</name>
+      <comment> Library By : Elyas Erfani&lt;br /&gt;</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>PackageName</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="OpenSafheEtelaatInMyket">_opensafheetelaatinmyket</name>
+      <comment> Library By : Elyas Erfani&lt;br /&gt;</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>PackageName</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="RemoveApp">_removeapp</name>
+      <comment> Library By : Elyas Erfani&lt;br /&gt;</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>PackageName</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SafheToseeDahandeInCafeBazaar">_safhetoseedahandeincafebazaar</name>
+      <comment> Library By : Elyas Erfani&lt;br /&gt;</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>DeveloperUser</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SafheToseeDahandeInIranApps">_safhetoseedahandeiniranapps</name>
+      <comment> Library By : Elyas Erfani&lt;br /&gt;</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>DeveloperUser</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SafheToseeDahandeInMyket">_safhetoseedahandeinmyket</name>
+      <comment> Library By : Elyas Erfani&lt;br /&gt;</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>OnePackageName</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SetScroll">_setscroll</name>
+      <comment>Library By : Elyas Erfani&lt;br /&gt;</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Label</name>
+        <type>anywheresoftware.b4a.objects.LabelWrapper</type>
+      </parameter>
+      <parameter>
+        <name>ScrollView</name>
+        <type>anywheresoftware.b4a.objects.ScrollViewWrapper</type>
+      </parameter>
+      <parameter>
+        <name>Panel</name>
+        <type>anywheresoftware.b4a.objects.PanelWrapper</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="ShareText">_sharetext</name>
+      <comment>Library By : Elyas Erfani&lt;br /&gt;</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Text</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>ShareTitle</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="ShowAvailableExternalMemoryInLabel">_showavailableexternalmemoryinlabel</name>
+      <comment> You Can Show Your Available External Memory In Label Like It :&lt;br /&gt;Dim p As PersianLib&lt;br /&gt;Dim Label1 As Label&lt;br /&gt;p.ShowAvailableExternalMemoryInLabel(Label1)&lt;br /&gt;Library By : Elyas Erfani&lt;br /&gt;</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Label</name>
+        <type>anywheresoftware.b4a.objects.LabelWrapper</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="ShowAvailableExternalMemoryInMsgBox">_showavailableexternalmemoryinmsgbox</name>
+      <comment>You Can Show Your Available External Memory In MsgBox Like It :&lt;br /&gt;Dim p As PersianLib&lt;br /&gt;p.ShowAvailableExternalMemoryInMsgBox(&amp;quot;&amp;quot;)&lt;br /&gt;Library By : Elyas Erfani&lt;br /&gt;</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Title</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="ShowAvailableExternalMemoryInToastMessage">_showavailableexternalmemoryintoastmessage</name>
+      <comment> You Can Show Your Available External Memory In ToastMessageShow Like It :&lt;br /&gt;Dim p As PersianLib&lt;br /&gt;p.ShowAvailableExternalMemoryInToastMessage(True)&lt;br /&gt;Library By : Elyas Erfani&lt;br /&gt;</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>LongDuration</name>
+        <type>boolean</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="ShowAvailableInternalMemoryInLabel">_showavailableinternalmemoryinlabel</name>
+      <comment> You Can Show Your Available Internal Memory In Label Like It :&lt;br /&gt;Dim p As PersianLib&lt;br /&gt;Dim Label1 As Label&lt;br /&gt;p.ShowAvailableInternalMemoryInLabel(Label1)&lt;br /&gt;Library By : Elyas Erfani&lt;br /&gt;</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Label</name>
+        <type>anywheresoftware.b4a.objects.LabelWrapper</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="ShowAvailableInternalMemoryInMsgBox">_showavailableinternalmemoryinmsgbox</name>
+      <comment>You Can Show Your Available Internal Memory In MsgBox Like It :&lt;br /&gt;Dim p As PersianLib&lt;br /&gt;p.ShowAvailableInternalMemoryInMsgBox(&amp;quot;&amp;quot;)&lt;br /&gt;Library By : Elyas Erfani&lt;br /&gt;</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Title</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="ShowAvailableInternalMemoryInToastMessage">_showavailableinternalmemoryintoastmessage</name>
+      <comment> You Can Show Your Available Internal Memory In ToastMessageShow Like It :&lt;br /&gt;Dim p As PersianLib&lt;br /&gt;p.ShowAvailableInternalMemoryInToastMessage(True)&lt;br /&gt;Library By : Elyas Erfani&lt;br /&gt;</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>LongDuration</name>
+        <type>boolean</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="ShowCpuUsageInLabel">_showcpuusageinlabel</name>
+      <comment>You Can See Your Cpu Usage In LabelText Like It :&lt;br /&gt;Dim p As PersianLib&lt;br /&gt;Dim Label1 As Label&lt;br /&gt;p.ShowCpuUsageInLabel(Label1)&lt;br /&gt;Library By : Elyas Erfani&lt;br /&gt;</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Label</name>
+        <type>anywheresoftware.b4a.objects.LabelWrapper</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="ShowCpuUsageInMsgBox">_showcpuusageinmsgbox</name>
+      <comment>You Can See Your Cpu Usage In MsgBox Like It :&lt;br /&gt;Dim p As PersianLib&lt;br /&gt;p.ShowCpuUsageInMsgBox(&amp;quot;test&amp;quot;)&lt;br /&gt;Library By Elyas Erfani&lt;br /&gt;</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Title</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="ShowCpuUsageInToastMessage">_showcpuusageintoastmessage</name>
+      <comment>You Can See Your Cpu Usage In ToastMessage Like It :&lt;br /&gt;Dim p As PersianLib&lt;br /&gt;p.ShowCpuUsageInToastMessage(True)&lt;br /&gt;Library By : Elyas Erfani&lt;br /&gt;</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>LongDuration</name>
+        <type>boolean</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="ShowHomeScreen">_showhomescreen</name>
+      <comment> Library By : Elyas Erfani&lt;br /&gt;</comment>
+      <returntype>String</returntype>
+    </method>
+    <method>
+      <name DesignerName="ShowRunningServices">_showrunningservices</name>
+      <comment>Get Your Last Running Services&lt;br /&gt;Library By : Elyas Erfani&lt;br /&gt;</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>MaximumNumber</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SmsSend">_smssend</name>
+      <comment> Library By : Elyas Erfani&lt;br /&gt;</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>PhoneNumber</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>TextBody</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="TellNumber">_tellnumber</name>
+      <comment> Library By : Elyas Erfani&lt;br /&gt;</comment>
+      <returntype>String</returntype>
+    </method>
+    <field>
+      <name DesignerName="A1">_a1</name>
+      <returntype>anywheresoftware.b4a.ariagplib.ARIAlib</returntype>
+    </field>
+    <field>
+      <name DesignerName="ht">_ht</name>
+      <returntype>anywheresoftware.b4a.http.HttpClientWrapper</returntype>
+    </field>
+    <field>
+      <name DesignerName="hr">_hr</name>
+      <returntype>anywheresoftware.b4a.http.HttpClientWrapper.HttpUriRequestWrapper</returntype>
+    </field>
+    <field>
+      <name DesignerName="os">_os</name>
+      <returntype>com.rootsoft.oslibrary.OSLibrary</returntype>
+    </field>
+    <field>
+      <name DesignerName="ss">_ss</name>
+      <returntype>b4a.example.autoscroll</returntype>
+    </field>
+    <field>
+      <name DesignerName="c">_c</name>
+      <returntype>flm.b4a.cache.Cache</returntype>
+    </field>
+    <field>
+      <name DesignerName="cc">_cc</name>
+      <returntype>anywheresoftware.b4a.cachecleaner.CacheCleaner</returntype>
+    </field>
+  </class>
+  <version>1</version>
+  <author>Elyas Erfani</author>
+</root>

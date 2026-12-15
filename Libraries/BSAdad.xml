@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <doclet-version-NOT-library-version>1.02</doclet-version-NOT-library-version>
+    <class>
+        <name>ir.blue_saffron.libs.BSAdad.BSFullScreenAd</name>
+        <shortname>BSFullScreenAd</shortname>
+        <owner>process</owner>
+        <permission>android.permission.INTERNET</permission>
+        <method>
+            <name>Initialize</name>
+            <comment>&lt;code&gt;Dim BSFullScreen As BSFullScreenAd&lt;/code&gt;
+ &lt;code&gt;BSFullScreen.Initialize&lt;/code&gt;
+ 
+ Version: 0.03
+ Author: Hossein Zaaferani
+ WebSite: &lt;a href="http://Blue-saffron.ir"&gt;Blue-saffron.ir&lt;/a&gt;</comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+        </method>
+        <method>
+            <name>ShowFullScreenAd</name>
+            <comment></comment>
+            <returntype>void</returntype>
+        </method>
+        <method>
+            <name>isSuccess</name>
+            <comment>When Ad displayed then Success = True
+ &lt;code&gt;Sub Activity_Resume&lt;/code&gt;
+ &lt;code&gt; If BSFullScreen.isSuccess Then&lt;/code&gt;
+ ...
+ &lt;code&gt; End If&lt;/code&gt;
+ &lt;code&gt;End Sub&lt;/code&gt;</comment>
+            <returntype>boolean</returntype>
+        </method>
+        <method>
+            <name>PrepareInterstitialAd</name>
+            <comment></comment>
+            <returntype>void</returntype>
+        </method>
+        <property>
+            <name>Debug</name>
+            <parameter>
+                <name>ShowDebug</name>
+                <type>boolean</type>
+            </parameter>
+            <comment></comment>
+        </property>
+    </class>
+    <class>
+        <name>ir.blue_saffron.libs.BSAdad.BSBannerAd</name>
+        <shortname>BSBannerAd</shortname>
+        <owner>process</owner>
+        <event>onAdLoaded</event>
+        <event>onAdFailedToLoad</event>
+        <event>onMessageReceive(JSONObject As String)</event>
+        <permission>android.permission.INTERNET</permission>
+        <method>
+            <name>Initialize</name>
+            <comment>&lt;code&gt;Dim BSBanner As BSBannerAd&lt;/code&gt;
+ &lt;code&gt;BSBanner.Initialize("BSBanner")&lt;/code&gt;
+ 
+ Version: 0.03
+ Author: Hossein Zaaferani
+ WebSite: &lt;a href="http://Blue-saffron.ir"&gt;Blue-saffron.ir&lt;/a&gt;</comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+            <parameter>
+                <name>EventName</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+        <method>
+            <name>AddBanner</name>
+            <comment></comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>p</name>
+                <type>anywheresoftware.b4a.objects.PanelWrapper</type>
+            </parameter>
+        </method>
+        <method>
+            <name>EnableBannerAds</name>
+            <comment></comment>
+            <returntype>void</returntype>
+        </method>
+        <method>
+            <name>DisableBannerAds</name>
+            <comment></comment>
+            <returntype>void</returntype>
+        </method>
+        <property>
+            <name>Debug</name>
+            <parameter>
+                <name>ShowDebug</name>
+                <type>boolean</type>
+            </parameter>
+            <comment></comment>
+        </property>
+    </class>
+    <version>0.03</version>
+    <author>Hossein Zaaferani</author>
+    <dependsOn>adad-client-3.1</dependsOn>
+    <dependsOn>adad-client-3.1</dependsOn>
+</root>

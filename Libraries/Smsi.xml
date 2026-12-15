@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <doclet-version-NOT-library-version>1.04</doclet-version-NOT-library-version>
+    <class>
+        <name>com.iranB4A.smsis.Smsis</name>
+        <shortname>Smsis</shortname>
+        <owner>process</owner>
+        <method>
+            <name>CreatFromPdu</name>
+            <comment></comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+            <parameter>
+                <name>intent</name>
+                <type>android.content.Intent</type>
+            </parameter>
+        </method>
+        <property>
+            <name>Body</name>
+            <returntype>java.lang.String</returntype>
+            <comment></comment>
+        </property>
+        <property>
+            <name>Address</name>
+            <returntype>java.lang.String</returntype>
+            <comment></comment>
+        </property>
+    </class>
+    <version>1.0</version>
+</root>

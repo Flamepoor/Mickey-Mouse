@@ -1,0 +1,534 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <doclet-version-NOT-library-version>1.00</doclet-version-NOT-library-version>
+  <dependsOn>reflection</dependsOn>
+  <dependsOn>stringutils</dependsOn>
+  <dependsOn>materialicons</dependsOn>
+  <dependsOn>appcompat</dependsOn>
+  <dependsOn>designsupport</dependsOn>
+  <dependsOn>android-support-v4</dependsOn>
+  <dependsOn>android-support-v7-appcompat</dependsOn>
+  <dependsOn>android-support-design</dependsOn>
+  <class>
+    <name>cargauge.customlistview2.customlistview3</name>
+    <shortname>CustomListView3</shortname>
+    <owner>activity</owner>
+    <method>
+      <name>IsInitialized</name>
+      <comment>Tests whether the object has been initialized.</comment>
+      <returntype>boolean</returntype>
+    </method>
+    <method>
+      <name DesignerName="Add">_add</name>
+      <comment>Adds a custom item.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Pnl</name>
+        <type>anywheresoftware.b4a.objects.PanelWrapper</type>
+      </parameter>
+      <parameter>
+        <name>ItemHeight</name>
+        <type>int</type>
+      </parameter>
+      <parameter>
+        <name>ItemHeight2</name>
+        <type>int</type>
+      </parameter>
+      <parameter>
+        <name>Value</name>
+        <type>Object</type>
+      </parameter>
+      <parameter>
+        <name>blnMenu</name>
+        <type>boolean</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="AddTextItem">_addtextitem</name>
+      <comment>Text = adds the text in first line
+Text2 = adds the text in Second line
+Value will be returned in the Click, LongClick and Overflow method
+ImageName is part of Material Icons Library.  See website for more info with names. https://materialdesignicons.com/
+ImageColor: Example - Colors.Red
+GravityLine1 is for aligning First Text line
+GravityLine2 is for aligning Second Text line
+blnMenu: True or False.  If True it will use the Menu properities.  If False will use the non Menu Properties
+blnOverflow:  If True it will add an Overflow Image at the far right.  Use "xxx_OverFlowMenu_ItemClick (Index As Int, Value As Object)". xxx is the eventname of the class
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Text</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>Text2</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>Value</name>
+        <type>Object</type>
+      </parameter>
+      <parameter>
+        <name>ImageName</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>ImageColor</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>GravityLine1</name>
+        <type>int</type>
+      </parameter>
+      <parameter>
+        <name>GravityLine2</name>
+        <type>int</type>
+      </parameter>
+      <parameter>
+        <name>blnMenu</name>
+        <type>boolean</type>
+      </parameter>
+      <parameter>
+        <name>blnOverflow</name>
+        <type>boolean</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="AsView">_asview</name>
+      <comment>Returns a view object that holds the list.
+</comment>
+      <returntype>anywheresoftware.b4a.objects.ConcreteViewWrapper</returntype>
+    </method>
+    <method>
+      <name DesignerName="BottomItem">_bottomitem</name>
+      <comment>Get the bottom item index
+</comment>
+      <returntype>int</returntype>
+    </method>
+    <method>
+      <name DesignerName="Class_Globals">_class_globals</name>
+      <returntype>String</returntype>
+    </method>
+    <method>
+      <name DesignerName="Clear">_clear</name>
+      <comment>Clears all items.
+</comment>
+      <returntype>String</returntype>
+    </method>
+    <method>
+      <name DesignerName="GetItemFromView">_getitemfromview</name>
+      <comment>Returns the index of the item that holds the given view.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>v</name>
+        <type>anywheresoftware.b4a.objects.ConcreteViewWrapper</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="GetPanel">_getpanel</name>
+      <comment>Returns the Panel stored at the specified index.
+</comment>
+      <returntype>anywheresoftware.b4a.objects.PanelWrapper</returntype>
+      <parameter>
+        <name>Index</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="GetSize">_getsize</name>
+      <comment>Returns the number of items.
+</comment>
+      <returntype>int</returntype>
+    </method>
+    <method>
+      <name DesignerName="GetValue">_getvalue</name>
+      <comment>Returns the value stored at the specified index.
+</comment>
+      <returntype>Object</returntype>
+      <parameter>
+        <name>Index</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="Initialize">_initialize</name>
+      <returntype>String</returntype>
+      <parameter>
+        <name>ba</name>
+        <type>anywheresoftware.b4a.BA</type>
+      </parameter>
+      <parameter>
+        <name>vCallback</name>
+        <type>Object</type>
+      </parameter>
+      <parameter>
+        <name>vEventName</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="InsertAt">_insertat</name>
+      <comment>Adds a custom item at the specified index.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Index</name>
+        <type>int</type>
+      </parameter>
+      <parameter>
+        <name>Pnl</name>
+        <type>anywheresoftware.b4a.objects.PanelWrapper</type>
+      </parameter>
+      <parameter>
+        <name>ItemHeight</name>
+        <type>int</type>
+      </parameter>
+      <parameter>
+        <name>ItemHeight2</name>
+        <type>int</type>
+      </parameter>
+      <parameter>
+        <name>Value</name>
+        <type>Object</type>
+      </parameter>
+      <parameter>
+        <name>blnMenu</name>
+        <type>boolean</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="InsertAtTextItem">_insertattextitem</name>
+      <comment>Inserts a text item at the specified index.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Index</name>
+        <type>int</type>
+      </parameter>
+      <parameter>
+        <name>Text</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>Text2</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>Value</name>
+        <type>Object</type>
+      </parameter>
+      <parameter>
+        <name>ImageName</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>ImageColor</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>GravityLine1</name>
+        <type>int</type>
+      </parameter>
+      <parameter>
+        <name>GravityLine2</name>
+        <type>int</type>
+      </parameter>
+      <parameter>
+        <name>FromAdd</name>
+        <type>boolean</type>
+      </parameter>
+      <parameter>
+        <name>blnMenu</name>
+        <type>boolean</type>
+      </parameter>
+      <parameter>
+        <name>blnOverflow</name>
+        <type>boolean</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="JumpToItem">_jumptoitem</name>
+      <comment>Scrolls the list to the specified item.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Index</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="RemoveAt">_removeat</name>
+      <comment>Removes the item at the specified index.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Index</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SetDividerColor">_setdividercolor</name>
+      <comment>Divider color
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Color</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SetDividerHeight">_setdividerheight</name>
+      <comment>Divider height (0 to 40) dip
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Val</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SetIconSize">_seticonsize</name>
+      <comment>Icon Size (25 to 150) dip
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Val</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SetIconSizeMenu">_seticonsizemenu</name>
+      <comment>Icon Menu Size (25 to 150) dip
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Val</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SetIconSizeOverflow">_seticonsizeoverflow</name>
+      <comment>Icon Overflow Size (25 to 150) dip
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Val</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SetText2Font">_settext2font</name>
+      <comment>Second Line Font Type
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>FontType</name>
+        <type>anywheresoftware.b4a.keywords.constants.TypefaceWrapper</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SetText2FontColor">_settext2fontcolor</name>
+      <comment>Second line font color
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Color</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SetText2FontMenuColor">_settext2fontmenucolor</name>
+      <comment>Second line font menu color
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Color</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SetText2FontMenuSize">_settext2fontmenusize</name>
+      <comment>Second line font size
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Size</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SetText2FontSize">_settext2fontsize</name>
+      <comment>Second line font size
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Size</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SetText2MenuFont">_settext2menufont</name>
+      <comment>Second Line Font Menu Type
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>FontType</name>
+        <type>anywheresoftware.b4a.keywords.constants.TypefaceWrapper</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SetTextBackgroundColor">_settextbackgroundcolor</name>
+      <comment>Text background color
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Color</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SetTextBackgroundMenuColor">_settextbackgroundmenucolor</name>
+      <comment>Text background menu color
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Color</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SetTextFont">_settextfont</name>
+      <comment>First Line Font Type
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>FontType</name>
+        <type>anywheresoftware.b4a.keywords.constants.TypefaceWrapper</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SetTextFontColor">_settextfontcolor</name>
+      <comment>First line font color
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Color</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SetTextFontMenuColor">_settextfontmenucolor</name>
+      <comment>First line font mnenu color
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Color</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SetTextFontMenuSize">_settextfontmenusize</name>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Size</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SetTextFontSize">_settextfontsize</name>
+      <comment>First line font size
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Size</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SetTextMenuFont">_settextmenufont</name>
+      <comment>First Line Font Menu Type
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>FontType</name>
+        <type>anywheresoftware.b4a.keywords.constants.TypefaceWrapper</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="TopItem">_topitem</name>
+      <comment>Get the top item index
+Public Sub SetIconMenuColor(Color As Int)
+	DefaultIconMenuColor = Color
+End Sub
+Second line font color
+</comment>
+      <returntype>int</returntype>
+    </method>
+    <method>
+      <name DesignerName="UpdateTextItem">_updatetextitem</name>
+      <comment>Updates a custom item at the specified index.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Index</name>
+        <type>int</type>
+      </parameter>
+      <parameter>
+        <name>Text</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>Text2</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>Value</name>
+        <type>Object</type>
+      </parameter>
+      <parameter>
+        <name>ImageName</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>ImageColor</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>GravityLine1</name>
+        <type>int</type>
+      </parameter>
+      <parameter>
+        <name>GravityLine2</name>
+        <type>int</type>
+      </parameter>
+      <parameter>
+        <name>blnMenu</name>
+        <type>boolean</type>
+      </parameter>
+      <parameter>
+        <name>blnOverflow</name>
+        <type>boolean</type>
+      </parameter>
+    </method>
+    <field>
+      <name DesignerName="Tag">_tag</name>
+      <returntype>String</returntype>
+    </field>
+    <field>
+      <name DesignerName="TagPath">_tagpath</name>
+      <returntype>String</returntype>
+    </field>
+    <field>
+      <name DesignerName="blnAnimPlus">_blnanimplus</name>
+      <returntype>boolean</returntype>
+    </field>
+    <field>
+      <name DesignerName="AnimDuration">_animduration</name>
+      <returntype>String</returntype>
+    </field>
+  </class>
+  <version>1.29</version>
+  <author>Obdscantech</author>
+</root>

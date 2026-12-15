@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <doclet-version-NOT-library-version>1.04</doclet-version-NOT-library-version>
+    <class>
+        <name>com.whatsapp.Whatssapp</name>
+        <shortname>Whatsapp</shortname>
+        <owner>process</owner>
+        <permission>android.permission.SEND_SMS</permission>
+        <permission>android.permission.READ_CONTACTS</permission>
+        <permission>android.permission.WRITE_CONTACTS</permission>
+        <method>
+            <name>existPhoneNumber</name>
+            <comment>This method determines if a mobileNumber is a contact.
+Example:&lt;code&gt;
+Dim whapp As WhatsApp
+ if whapp.existPhoneNumber("+393343365647") then MsgBox("Ok","msg")&lt;/code&gt;</comment>
+            <returntype>boolean</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+            <parameter>
+                <name>phoneNumber</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+        <method>
+            <name>launchMarket</name>
+            <comment>This method go to Market.
+Example:&lt;code&gt;
+Dim whapp As WhatsApp
+whapp.launchMarket&lt;/code&gt;</comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+        </method>
+        <method>
+            <name>isInstalled</name>
+            <comment>This method determines if Whatssap are installed.
+Example:&lt;code&gt;
+Dim whapp As WhatsApp
+if whapp.isInstalled then MsgBox("Installed","Msg")&lt;/code&gt;</comment>
+            <returntype>boolean</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+        </method>
+        <method>
+            <name>createPhoneNumber</name>
+            <comment>This method create a contact.
+Example:&lt;code&gt;
+Dim whapp As WhatsApp
+whapp.createPhoneNumber("Devil","+393343365647","info@devil-app.com"&lt;/code&gt;</comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+            <parameter>
+                <name>displayName</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <parameter>
+                <name>mobileNumber</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <parameter>
+                <name>email</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+        <method>
+            <name>OpenChatWithNumber</name>
+            <comment>Open Chat with Number
+Example:&lt;code&gt;
+Dim whapp As WhatsApp
+whapp.OpenChatWithNumber("+39334336444")&lt;/code&gt;</comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+            <parameter>
+                <name>phoneNumber</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+        <method>
+            <name>shareMediaWithContact</name>
+            <comment>Share Media with Contact
+Example:&lt;code&gt;
+Example: shareMediaWithContact(Activity.this, uriMedia, IMAGE_TYPE); 
+Example: shareMediaWithContact(Activity.this, uriMedia, AUDIO_TYPE); 
+Example: shareMediaWithContact(Activity.this, uriMedia, VIDEO_TYPE);
+Dim whapp As WhatsApp
+whapp.shareMediaWithContact(uriMedia, whapp.VIDEO_TYPE)&lt;/code&gt;</comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+            <parameter>
+                <name>uri</name>
+                <type>android.net.Uri</type>
+            </parameter>
+            <parameter>
+                <name>mediaType</name>
+                <type>int</type>
+            </parameter>
+        </method>
+        <method>
+            <name>shareTextWithContact</name>
+            <comment>Share Text with Contact
+Example:&lt;code&gt;
+Dim whapp As WhatsApp
+whapp.shareTextWithContact("Hi...how are you")&lt;/code&gt;</comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+            <parameter>
+                <name>text</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+        <field>
+            <name>IMAGE_TYPE</name>
+            <comment></comment>
+            <returntype>int</returntype>
+        </field>
+        <field>
+            <name>VIDEO_TYPE</name>
+            <comment></comment>
+            <returntype>int</returntype>
+        </field>
+        <field>
+            <name>AUDIO_TYPE</name>
+            <comment></comment>
+            <returntype>int</returntype>
+        </field>
+    </class>
+    <version>1.0</version>
+    <author>DevilApp</author>
+</root>

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <doclet-version-NOT-library-version>1.05</doclet-version-NOT-library-version>
+    <class>
+        <name>de.donmanfred.SelfieBuilderWrapper</name>
+        <shortname>SelfieBuilder</shortname>
+        <objectwrapper>uk.co.placona.selfie.Selfie.Builder</objectwrapper>
+        <owner>process</owner>
+        <method>
+            <name>path</name>
+            <comment>Path to which we will save the screenshots
+path: The path where to save the file
+Return type: @return:Builder</comment>
+            <returntype>de.donmanfred.SelfieBuilderWrapper</returntype>
+            <parameter>
+                <name>path</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+        <method>
+            <name>build</name>
+            <comment>Build a Selfie with all the parameters</comment>
+            <returntype>uk.co.placona.selfie.Selfie</returntype>
+        </method>
+        <method>
+            <name>IsInitialized</name>
+            <comment></comment>
+            <returntype>boolean</returntype>
+        </method>
+        <method>
+            <name>Initialize</name>
+            <comment></comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+            <parameter>
+                <name>EventName</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+        <method>
+            <name>fileFormat</name>
+            <comment>
+fileFormat: The date fileFormat which the file will be created with
+Return type: @return:Builder</comment>
+            <returntype>de.donmanfred.SelfieBuilderWrapper</returntype>
+            <parameter>
+                <name>fileFormat</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+        <method>
+            <name>quality</name>
+            <comment>Quality which we should generate the image 1-100
+quality: The quality (between 1-100) to save the file
+Return type: @return:Builder</comment>
+            <returntype>de.donmanfred.SelfieBuilderWrapper</returntype>
+            <parameter>
+                <name>quality</name>
+                <type>int</type>
+            </parameter>
+        </method>
+    </class>
+    <class>
+        <name>de.donmanfred.SelfieWrapper</name>
+        <shortname>Selfie</shortname>
+        <objectwrapper>uk.co.placona.selfie.Selfie</objectwrapper>
+        <owner>activity</owner>
+        <method>
+            <name>IsInitialized</name>
+            <comment></comment>
+            <returntype>boolean</returntype>
+        </method>
+        <method>
+            <name>Initialize</name>
+            <comment></comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+            <parameter>
+                <name>EventName</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <parameter>
+                <name>selfie</name>
+                <type>uk.co.placona.selfie.Selfie</type>
+            </parameter>
+        </method>
+        <method>
+            <name>Snap</name>
+            <comment></comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+        </method>
+    </class>
+    <version>1.0</version>
+    <author>DonManfred (wrapper)</author>
+    <dependsOn>com.android.support:support-v4</dependsOn>
+    <dependsOn>com.android.support:support-v4</dependsOn>
+</root>

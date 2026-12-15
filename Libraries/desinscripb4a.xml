@@ -1,0 +1,456 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <doclet-version-NOT-library-version>1.00</doclet-version-NOT-library-version>
+  <dependsOn>javaobject</dependsOn>
+  <dependsOn>reflection</dependsOn>
+  <dependsOn>stringfunctions</dependsOn>
+  <dependsOn>stringutils</dependsOn>
+  <class>
+    <name>com.ia.desinscripts.desinscriptsb4a</name>
+    <shortname>desinscriptsb4a</shortname>
+    <owner>process</owner>
+    <method>
+      <name>IsInitialized</name>
+      <comment>Tests whether the object has been initialized.</comment>
+      <returntype>boolean</returntype>
+    </method>
+    <method>
+      <name DesignerName="Bottom">_bottom</name>
+      <comment>(basic4android.org نوروزی هدیه)
+باشد می دمو نسخه این 
+ isfahanandroid.com</comment>
+      <returntype>int</returntype>
+      <parameter>
+        <name>v</name>
+        <type>anywheresoftware.b4a.objects.ConcreteViewWrapper</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="Class_Globals">_class_globals</name>
+      <returntype>String</returntype>
+    </method>
+    <method>
+      <name DesignerName="GetDevicePhysicalSize">_getdevicephysicalsize</name>
+      <comment>Gets the approximate phyiscal screen size in inches
+Exemple:
+&lt;code&gt;DeviceSize = Scale.GetDevicePhysicalSize&lt;/code&gt;</comment>
+      <returntype>float</returntype>
+    </method>
+    <method>
+      <name DesignerName="GetParent">_getparent</name>
+      <returntype>Object</returntype>
+      <parameter>
+        <name>v</name>
+        <type>anywheresoftware.b4a.objects.ConcreteViewWrapper</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="GetScaleDS">_getscaleds</name>
+      <comment>(basic4android.org نوروزی هدیه)
+باشد می دمو نسخه این 
+ isfahanandroid.com</comment>
+      <returntype>double</returntype>
+    </method>
+    <method>
+      <name DesignerName="GetScaleTxt">_getscaletxt</name>
+      <comment>(basic4android.org نوروزی هدیه)
+باشد می دمو نسخه این 
+ isfahanandroid.com</comment>
+      <returntype>float</returntype>
+    </method>
+    <method>
+      <name DesignerName="GetScaleX">_getscalex</name>
+      <comment>Gets the current X scale with the Rate set with SetRate 
+or with the default Rate value of 0.3</comment>
+      <returntype>double</returntype>
+    </method>
+    <method>
+      <name DesignerName="GetScaleX_L">_getscalex_l</name>
+      <comment>Gets the X scale in landscape orientation
+with the Rate set with SetRate 
+or with the default Rate value of 0.3
+independant of the current orientation</comment>
+      <returntype>double</returntype>
+    </method>
+    <method>
+      <name DesignerName="GetScaleX_P">_getscalex_p</name>
+      <comment>Gets the X scale in portrait orientation
+with the Rate set with SetRate 
+or with the default Rate value of 0.3
+independant of the current orientation</comment>
+      <returntype>double</returntype>
+    </method>
+    <method>
+      <name DesignerName="GetScaleY">_getscaley</name>
+      <comment>Gets the current Y scale with the Rate set with SetRate 
+or with the default Rate value of 0.3</comment>
+      <returntype>double</returntype>
+    </method>
+    <method>
+      <name DesignerName="GetScaleY_L">_getscaley_l</name>
+      <comment>Gets the Y scale in landscape orientation
+with the Rate set with SetRate 
+or with the default Rate value of 0.3
+independant of the current orientation</comment>
+      <returntype>double</returntype>
+    </method>
+    <method>
+      <name DesignerName="GetScaleY_P">_getscaley_p</name>
+      <comment>Gets the Y scale in portrait orientation
+with the Rate set with SetRate 
+or with the default Rate value of 0.3
+independant of the current orientation</comment>
+      <returntype>double</returntype>
+    </method>
+    <method>
+      <name DesignerName="HorizontalCenter">_horizontalcenter</name>
+      <comment>(basic4android.org نوروزی هدیه)
+باشد می دمو نسخه این 
+ isfahanandroid.com</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>v</name>
+        <type>anywheresoftware.b4a.objects.ConcreteViewWrapper</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="HorizontalCenter2">_horizontalcenter2</name>
+      <comment>(basic4android.org نوروزی هدیه)
+باشد می دمو نسخه این 
+ isfahanandroid.com</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>v</name>
+        <type>anywheresoftware.b4a.objects.ConcreteViewWrapper</type>
+      </parameter>
+      <parameter>
+        <name>vLeft</name>
+        <type>anywheresoftware.b4a.objects.ConcreteViewWrapper</type>
+      </parameter>
+      <parameter>
+        <name>vRight</name>
+        <type>anywheresoftware.b4a.objects.ConcreteViewWrapper</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="Initialize">_initialize</name>
+      <comment>Initializes the Scale factors(basic4android.org نوروزی هدیه)
+تنظیمات اتوماتیک برروی screen  های :
+ the original AutoScale the reference screen is 320/480/160
+ in the new version you can set any other screen like 800/1280/160
+**********************************************************
+ فعلا کار روش
+Dim desin As desinscriptsb4a
+desin.Initialize
+desin.ScaleAll(Activity,True)</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>ba</name>
+        <type>anywheresoftware.b4a.BA</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="IsActivity">_isactivity</name>
+      <comment>Returns True If the View v Is an Activity otherwise False
+Needed to check if the view is a Panel or an Activity</comment>
+      <returntype>boolean</returntype>
+      <parameter>
+        <name>v</name>
+        <type>anywheresoftware.b4a.objects.ConcreteViewWrapper</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="IsPanel">_ispanel</name>
+      <comment>Returns True if the view v is a Panel otherwise False
+Needed to check if the view is a Panel or an Activity</comment>
+      <returntype>boolean</returntype>
+      <parameter>
+        <name>v</name>
+        <type>anywheresoftware.b4a.objects.ConcreteViewWrapper</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="Right">_right</name>
+      <comment>(basic4android.org نوروزی هدیه)
+باشد می دمو نسخه این 
+ isfahanandroid.com</comment>
+      <returntype>int</returntype>
+      <parameter>
+        <name>v</name>
+        <type>anywheresoftware.b4a.objects.ConcreteViewWrapper</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="ScaleAll">_scaleall</name>
+      <comment>Scales all views in the given Activity or Panel with all its child views
+with the Rate set with SetRate
+or with the default Rate value of 0.3
+FirstTime must be True
+Example:
+&lt;code&gt;Sub ScaleAll(Activity, True)&lt;/code&gt;
+Public Sub ScaleAll(act As Activity, FirstTime As Boolean)</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>pnl</name>
+        <type>anywheresoftware.b4a.objects.PanelWrapper</type>
+      </parameter>
+      <parameter>
+        <name>FirstTime</name>
+        <type>boolean</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="ScaleAllDS">_scaleallds</name>
+      <comment>(basic4android.org نوروزی هدیه)
+باشد می دمو نسخه این 
+ isfahanandroid.com</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>act</name>
+        <type>anywheresoftware.b4a.objects.ActivityWrapper</type>
+      </parameter>
+      <parameter>
+        <name>FirstTime</name>
+        <type>boolean</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="ScaleAllX">_scaleallx</name>
+      <comment>(basic4android.org نوروزی هدیه)
+باشد می دمو نسخه این 
+ isfahanandroid.com</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>pnl</name>
+        <type>anywheresoftware.b4a.objects.PanelWrapper</type>
+      </parameter>
+      <parameter>
+        <name>FirstTime</name>
+        <type>boolean</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="ScaleView">_scaleview</name>
+      <comment>Scales the view v with the Rate set with SetRate
+or with the default Rate value of 0.3
+v must not be an Activity</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>v</name>
+        <type>anywheresoftware.b4a.objects.ConcreteViewWrapper</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="ScaleViewDS">_scaleviewds</name>
+      <comment>(basic4android.org نوروزی هدیه)
+باشد می دمو نسخه این 
+ isfahanandroid.com</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>v</name>
+        <type>anywheresoftware.b4a.objects.ConcreteViewWrapper</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="ScaleViewX">_scaleviewx</name>
+      <comment>(basic4android.org نوروزی هدیه)
+باشد می دمو نسخه این 
+ isfahanandroid.com</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>v</name>
+        <type>anywheresoftware.b4a.objects.ConcreteViewWrapper</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SetBottom">_setbottom</name>
+      <comment>(basic4android.org نوروزی هدیه)
+باشد می دمو نسخه این 
+ isfahanandroid.com</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>v</name>
+        <type>anywheresoftware.b4a.objects.ConcreteViewWrapper</type>
+      </parameter>
+      <parameter>
+        <name>yBottom</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SetLeftAndRight">_setleftandright</name>
+      <comment>(basic4android.org نوروزی هدیه)
+باشد می دمو نسخه این 
+ isfahanandroid.com</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>v</name>
+        <type>anywheresoftware.b4a.objects.ConcreteViewWrapper</type>
+      </parameter>
+      <parameter>
+        <name>xLeft</name>
+        <type>int</type>
+      </parameter>
+      <parameter>
+        <name>xRight</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SetLeftAndRight2">_setleftandright2</name>
+      <comment>(basic4android.org نوروزی هدیه)
+باشد می دمو نسخه این 
+ isfahanandroid.com</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>v</name>
+        <type>anywheresoftware.b4a.objects.ConcreteViewWrapper</type>
+      </parameter>
+      <parameter>
+        <name>vLeft</name>
+        <type>anywheresoftware.b4a.objects.ConcreteViewWrapper</type>
+      </parameter>
+      <parameter>
+        <name>dxL</name>
+        <type>int</type>
+      </parameter>
+      <parameter>
+        <name>vRight</name>
+        <type>anywheresoftware.b4a.objects.ConcreteViewWrapper</type>
+      </parameter>
+      <parameter>
+        <name>dxR</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SetRate">_setrate</name>
+      <comment>(basic4android.org نوروزی هدیه)
+باشد می دمو نسخه این 
+ isfahanandroid.com</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>cRate</name>
+        <type>double</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SetReferenceLayout">_setreferencelayout</name>
+      <comment>Sets new reference screen values
+Default values are Width = 320, Height = 480 Scale = 1</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Width</name>
+        <type>int</type>
+      </parameter>
+      <parameter>
+        <name>Height</name>
+        <type>int</type>
+      </parameter>
+      <parameter>
+        <name>Scale</name>
+        <type>double</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SetRight">_setright</name>
+      <comment>(basic4android.org نوروزی هدیه)
+باشد می دمو نسخه این 
+ isfahanandroid.com</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>v</name>
+        <type>anywheresoftware.b4a.objects.ConcreteViewWrapper</type>
+      </parameter>
+      <parameter>
+        <name>xRight</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SetTopAndBottom">_settopandbottom</name>
+      <comment>(basic4android.org نوروزی هدیه)
+باشد می دمو نسخه این 
+ isfahanandroid.com</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>v</name>
+        <type>anywheresoftware.b4a.objects.ConcreteViewWrapper</type>
+      </parameter>
+      <parameter>
+        <name>yTop</name>
+        <type>int</type>
+      </parameter>
+      <parameter>
+        <name>yBottom</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="SetTopAndBottom2">_settopandbottom2</name>
+      <comment>(basic4android.org نوروزی هدیه)
+باشد می دمو نسخه این 
+ isfahanandroid.com</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>v</name>
+        <type>anywheresoftware.b4a.objects.ConcreteViewWrapper</type>
+      </parameter>
+      <parameter>
+        <name>vTop</name>
+        <type>anywheresoftware.b4a.objects.ConcreteViewWrapper</type>
+      </parameter>
+      <parameter>
+        <name>dyT</name>
+        <type>int</type>
+      </parameter>
+      <parameter>
+        <name>vBottom</name>
+        <type>anywheresoftware.b4a.objects.ConcreteViewWrapper</type>
+      </parameter>
+      <parameter>
+        <name>dyB</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="VerticalCenter">_verticalcenter</name>
+      <comment>(basic4android.org نوروزی هدیه)
+باشد می دمو نسخه این 
+ isfahanandroid.com</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>v</name>
+        <type>anywheresoftware.b4a.objects.ConcreteViewWrapper</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="VerticalCenter2">_verticalcenter2</name>
+      <comment>(basic4android.org نوروزی هدیه)
+باشد می دمو نسخه این 
+ isfahanandroid.com</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>v</name>
+        <type>anywheresoftware.b4a.objects.ConcreteViewWrapper</type>
+      </parameter>
+      <parameter>
+        <name>vTop</name>
+        <type>anywheresoftware.b4a.objects.ConcreteViewWrapper</type>
+      </parameter>
+      <parameter>
+        <name>vBottom</name>
+        <type>anywheresoftware.b4a.objects.ConcreteViewWrapper</type>
+      </parameter>
+    </method>
+    <field>
+      <name DesignerName="Rate">_rate</name>
+      <returntype>double</returntype>
+    </field>
+    <field>
+      <name DesignerName="cScaleTxt">_cscaletxt</name>
+      <returntype>float</returntype>
+    </field>
+  </class>
+  <version>1</version>
+</root>

@@ -1,0 +1,24 @@
+# Secrets / server config
+C2/chalim.php
+chalim.php
+*firebase-adminsdk*.json
+
+# Client secrets
+Client/google-services.json
+Client/KeySing.keystore
+google-services.json
+
+# Runtime
+C2/data/
+C2/user/
+data/
+user/
+C2/vendor/
+vendor/
+*.log
+
+# Local
+*.tmp
+.DS_Store
+desktop.ini
+*.meta

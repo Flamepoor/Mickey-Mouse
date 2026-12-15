@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <doclet-version-NOT-library-version>1.04</doclet-version-NOT-library-version>
+    <class>
+        <name>com.visualnet.xmpp</name>
+        <shortname>XMPP</shortname>
+        <owner>process</owner>
+        <event>onConnect(Status as boolean)</event>
+        <event>onDisconnect(Status as boolean)</event>
+        <event>onInitialized()</event>
+        <event>onLogin()</event>
+        <event>onDisconnect()</event>
+        <event>deliverycomplete(Message As String)</event>
+        <event>messageArrived(Message As String)</event>
+        <event>ErrorSendMessage(Error As String)</event>
+        <event>ErrorConnect(Error As String)</event>
+        <event>ErrorLogin(Error As String)</event>
+        <event>PresenceChanged(Presence As String)</event>
+        <permission>android.permission.ACCESS_WIFI_STATE</permission>
+        <permission>android.permission.INTERNET</permission>
+        <method>
+            <name>Initialize</name>
+            <comment>Initializing XMPP Object</comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+            <parameter>
+                <name>eventname</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+        <method>
+            <name>Login</name>
+            <comment>Login into to the Jabber/XMPP Server</comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+            <parameter>
+                <name>Username</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <parameter>
+                <name>Password</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+        <method>
+            <name>GetUser</name>
+            <comment>Get the connection current user</comment>
+            <returntype>java.lang.String</returntype>
+        </method>
+        <method>
+            <name>GetRoster</name>
+            <comment>Get Roster List</comment>
+            <returntype>anywheresoftware.b4a.objects.collections.List</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+        </method>
+        <method>
+            <name>CreateChat</name>
+            <comment>Create Chat with the JIB User</comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+            <parameter>
+                <name>userJID</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+        <method>
+            <name>SendMessage</name>
+            <comment>Send a message into the chat</comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+            <parameter>
+                <name>message</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+        <method>
+            <name>IsConnected</name>
+            <comment>Get a connection status</comment>
+            <returntype>java.lang.Boolean</returntype>
+        </method>
+        <method>
+            <name>Disconnect</name>
+            <comment>Disconnect from Jabber/XMPP Server</comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+        </method>
+        <method>
+            <name>Connect</name>
+            <comment>Connect to the Jabber/XMPP Server</comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+        </method>
+        <method>
+            <name>ChangeStatus</name>
+            <comment></comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+            <parameter>
+                <name>iStatus</name>
+                <type>int</type>
+            </parameter>
+        </method>
+        <method>
+            <name>GetHost</name>
+            <comment>Returns the host name of the server where the XMPP server is running</comment>
+            <returntype>java.lang.String</returntype>
+        </method>
+        <method>
+            <name>ActivatePresence</name>
+            <comment></comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+        </method>
+        <method>
+            <name>About</name>
+            <comment>About the developer</comment>
+            <returntype>java.lang.String</returntype>
+        </method>
+        <method>
+            <name>IsSecureConnection</name>
+            <comment>Check if the connection is secure</comment>
+            <returntype>java.lang.Boolean</returntype>
+        </method>
+        <method>
+            <name>Version</name>
+            <comment>Get the Library Version</comment>
+            <returntype>java.lang.String</returntype>
+        </method>
+        <field>
+            <name>Port</name>
+            <comment>Port of the Jabber/XMPP Server</comment>
+            <returntype>int</returntype>
+        </field>
+        <field>
+            <name>Host</name>
+            <comment>Name or IP of the Jabber/XMPP Server</comment>
+            <returntype>java.lang.String</returntype>
+        </field>
+        <field>
+            <name>JavaDebug</name>
+            <comment>Enable/Disable Debug from Java Code</comment>
+            <returntype>boolean</returntype>
+        </field>
+    </class>
+    <version>1.04</version>
+    <author>Alberto Iglesias - alberto@visualnet.inf.br</author>
+    <dependsOn>asmack-android-19-0.8.10</dependsOn>
+</root>

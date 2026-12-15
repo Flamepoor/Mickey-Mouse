@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <doclet-version-NOT-library-version>1.04</doclet-version-NOT-library-version>
+    <class>
+        <name>de.donmanfred.SvgMaskedImageViewWrapper</name>
+        <shortname>MaskedImageView</shortname>
+        <objectwrapper>com.ninja.widget.SvgMaskedImageView</objectwrapper>
+        <owner>activity</owner>
+        <method>
+            <name>getMask</name>
+            <comment></comment>
+            <returntype>android.graphics.Bitmap</returntype>
+            <parameter>
+                <name>width</name>
+                <type>int</type>
+            </parameter>
+            <parameter>
+                <name>height</name>
+                <type>int</type>
+            </parameter>
+            <parameter>
+                <name>name</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+        <method>
+            <name>AddToParent</name>
+            <comment>programmatically add view to a panel or activity</comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>Parent</name>
+                <type>android.view.ViewGroup</type>
+            </parameter>
+            <parameter>
+                <name>left</name>
+                <type Pixel="true">int</type>
+            </parameter>
+            <parameter>
+                <name>top</name>
+                <type Pixel="true">int</type>
+            </parameter>
+            <parameter>
+                <name>width</name>
+                <type Pixel="true">int</type>
+            </parameter>
+            <parameter>
+                <name>height</name>
+                <type Pixel="true">int</type>
+            </parameter>
+        </method>
+        <method>
+            <name>IsInitialized</name>
+            <comment></comment>
+            <returntype>boolean</returntype>
+        </method>
+        <method>
+            <name>Initialize</name>
+            <comment>Initialize the MaskImageView
+ A mask you set here cannot be changed at runtime</comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+            <parameter>
+                <name>pkg</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <parameter>
+                <name>EventName</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <parameter>
+                <name>mask</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+        <property>
+            <name>Drawable</name>
+            <returntype>android.graphics.drawable.Drawable</returntype>
+            <comment></comment>
+        </property>
+        <property>
+            <name>ImageBitmap</name>
+            <parameter>
+                <name>bm</name>
+                <type>android.graphics.Bitmap</type>
+            </parameter>
+            <comment>Set the image to show Masked</comment>
+        </property>
+    </class>
+    <version>1.03</version>
+</root>

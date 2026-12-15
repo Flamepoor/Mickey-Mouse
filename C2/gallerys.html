@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fa" dir="ltr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Live Gallery</title>
+<style>
+  :root {
+    --bg:#0b0d10; --card:#14181f; --line:#222833; --text:#e8eef7;
+    --muted:#8b96a8; --accent:#6ee7ff; --ok:#22c55e; --warn:#f59e0b;
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; min-height:100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text);
+    overscroll-behavior: contain;
+  }
+  header {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 14px;
+    background: rgba(11,13,16,.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  h1 { margin: 0; font-size: 15px; letter-spacing: .03em; font-weight: 600; }
+  .meta { color: var(--muted); font-size: 12px; margin-top: 3px; }
+  .live {
+    display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--ok); margin-right: 6px;
+    box-shadow: 0 0 8px var(--ok);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  .live.off { background: #64748b; box-shadow: none; animation: none; }
+  @keyframes pulse { 50% { opacity: .35; } }
+  .actions { display:flex; gap:8px; align-items:center; }
+  .btn {
+    background: var(--card); color: var(--text);
+    border: 1px solid var(--line); border-radius: 8px;
+    padding: 7px 12px; font-size: 12px; cursor: pointer;
+  }
+  .btn:active { transform: scale(.98); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+    gap: 6px;
+    padding: 10px;
+  }
+  @media (min-width: 720px) {
+    .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; padding: 12px; }
+  }
+  .item {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    cursor: pointer;
+    content-visibility: auto;
+    contain-intrinsic-size: 140px;
+  }
+  .item img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+    background: #0f1318;
+  }
+  .item.new { outline: 1px solid rgba(110,231,255,.5); }
+  .empty, .err {
+    padding: 40px 16px; text-align: center; color: var(--muted); font-size: 14px;
+    line-height: 1.5;
+  }
+  .err { color: #fca5a5; }
+  .sentinel {
+    grid-column: 1 / -1;
+    height: 48px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 12px;
+  }
+  .sentinel.hidden { display: none; }
+  a.brand { color: var(--accent); text-decoration: none; font-size: 12px; }
+  #lb {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,.93); z-index: 50;
+    align-items: center; justify-content: center; flex-direction: column;
+  }
+  #lb.open { display: flex; }
+  #lb img { max-width: 96vw; max-height: 80vh; border-radius: 8px; object-fit: contain; }
+  #lb .bar {
+    margin-top: 12px; display: flex; gap: 10px; align-items: center;
+    color: var(--muted); font-size: 13px;
+  }
+  #lb button {
+    background: var(--card); color: #fff;
+    border: 1px solid var(--line); border-radius: 8px;
+    padding: 8px 14px; cursor: pointer;
+  }
+  .idline { font-size: 11px; color: #64748b; word-break: break-all; margin-top: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>GALLERY · LIVE</h1>
+    <div class="meta" id="meta"><span class="live" id="liveDot"></span>connecting…</div>
+  </div>
+  <div class="actions">
+    <button class="btn" type="button" id="btnRefresh">Refresh</button>
+    <a class="brand" href="https://t.me/Ogloc_0" target="_blank">› OG LOC</a>
+  </div>
+</header>
+
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" style="display:none">
+  Waiting for photos… album is live.<div class="idline" id="emptyId"></div>
+</div>
+<div class="err" id="err" style="display:none"></div>
+<div class="sentinel hidden" id="sentinel">loading more…</div>
+
+<div id="lb">
+  <img id="lbimg" alt="">
+  <div class="bar">
+    <button type="button" id="prev">‹</button>
+    <span id="lbidx">0 / 0</span>
+    <button type="button" id="next">›</button>
+    <button type="button" id="close">Close</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var id = params.get('id') || '';
+  var grid = document.getElementById('grid');
+  var meta = document.getElementById('meta');
+  var empty = document.getElementById('empty');
+  var emptyId = document.getElementById('emptyId');
+  var err = document.getElementById('err');
+  var sentinel = document.getElementById('sentinel');
+  var liveDot = document.getElementById('liveDot');
+
+  var images = [];
+  var known = Object.create(null);
+  var idx = 0;
+  var totalServer = 0;
+  var resolvedId = id;
+  var loadingPage = false;
+  var pollTimer = null;
+  var pollMs = 2500;
+  var idleRounds = 0;
+  var PAGE = 36;
+  var busy = false;
+  var apiBase = 'gallery_api.php';
+
+  if (!id) {
+    err.style.display = 'block';
+    err.textContent = 'Missing gallery id in URL (?id=...)';
+    return;
+  }
+
+  function setMeta(text, live) {
+    liveDot.className = live ? 'live' : 'live off';
+    meta.innerHTML = '';
+    meta.appendChild(liveDot);
+    meta.appendChild(document.createTextNode(' ' + text));
+  }
+
+  function addImage(item, isNew) {
+    var src = item && item.src ? item.src : '';
+    var name = item && item.name ? item.name : src;
+    if (!src || known[src]) return false;
+    known[src] = 1;
+    images.push({ src: src, name: name });
+    empty.style.display = 'none';
+    err.style.display = 'none';
+
+    var div = document.createElement('div');
+    div.className = 'item' + (isNew ? ' new' : '');
+    var img = document.createElement('img');
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.src = src;
+    img.alt = 'photo ' + images.length;
+    img.onerror = function () {
+      // one retry with cache-buster
+      if (!img.dataset.retried) {
+        img.dataset.retried = '1';
+        img.src = src + (src.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now();
+      }
+    };
+    div.appendChild(img);
+    var at = images.length - 1;
+    div.addEventListener('click', function () { openLb(at); });
+    grid.appendChild(div);
+    if (isNew) setTimeout(function () { div.classList.remove('new'); }, 1600);
+    return true;
+  }
+
+  function lastName() {
+    return images.length ? (images[images.length - 1].name || '') : '';
+  }
+
+  function apiUrl(extra) {
+    var q = apiBase + '?id=' + encodeURIComponent(id) + '&_=' + Date.now();
+    if (extra) q += '&' + extra;
+    return q;
+  }
+
+  function fetchPage(offset, limit) {
+    return fetch(apiUrl('offset=' + offset + '&limit=' + limit), { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      });
+  }
+
+  function fetchNew() {
+    return fetch(apiUrl('after=' + encodeURIComponent(lastName()) + '&limit=40'), { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      });
+  }
+
+  function applyMeta(data) {
+    if (data && data.id) resolvedId = data.id;
+    totalServer = (data && data.count) || totalServer;
+    var model = (data && data.model) ? (data.model + ' · ') : '';
+    setMeta(model + images.length + ' / ' + totalServer + ' · live', true);
+  }
+
+  function loadInitial() {
+    if (busy) return;
+    busy = true;
+    setMeta('loading…', true);
+    fetchPage(0, PAGE)
+      .then(function (data) {
+        busy = false;
+        if (!data || data.ok !== true) {
+          err.style.display = 'block';
+          err.textContent = (data && data.error)
+            ? (data.error + ' — id: ' + id)
+            : ('Failed to load — id: ' + id);
+          setMeta('offline', false);
+          empty.style.display = 'none';
+          return;
+        }
+        err.style.display = 'none';
+        var list = data.images || [];
+        list.forEach(function (it) { addImage(it, false); });
+        applyMeta(data);
+        if (!images.length) {
+          empty.style.display = 'block';
+          emptyId.textContent = 'album: ' + (resolvedId || id);
+        }
+        updateSentinel();
+        startPoll();
+      })
+      .catch(function (e) {
+        busy = false;
+        err.style.display = 'block';
+        err.textContent = 'Network error: ' + (e && e.message ? e.message : 'fetch failed')
+          + ' — check gallery_api.php path';
+        setMeta('error', false);
+        startPoll();
+      });
+  }
+
+  function loadMore() {
+    if (loadingPage || images.length >= totalServer) return;
+    loadingPage = true;
+    sentinel.classList.remove('hidden');
+    fetchPage(images.length, PAGE)
+      .then(function (data) {
+        loadingPage = false;
+        if (!data || data.ok !== true) {
+          sentinel.classList.add('hidden');
+          return;
+        }
+        (data.images || []).forEach(function (it) { addImage(it, false); });
+        applyMeta(data);
+        updateSentinel();
+      })
+      .catch(function () {
+        loadingPage = false;
+        sentinel.classList.add('hidden');
+      });
+  }
+
+  function updateSentinel() {
+    if (images.length < totalServer) {
+      sentinel.classList.remove('hidden');
+      sentinel.textContent = 'scroll for more · ' + images.length + '/' + totalServer;
+    } else {
+      sentinel.classList.add('hidden');
+    }
+  }
+
+  function pollOnce() {
+    if (document.hidden) { schedulePoll(); return; }
+    fetchNew()
+      .then(function (data) {
+        if (!data || data.ok !== true) {
+          idleRounds++;
+          if (idleRounds > 3) setMeta('waiting…', false);
+          schedulePoll();
+          return;
+        }
+        var list = data.images || [];
+        var added = 0;
+        list.forEach(function (it) { if (addImage(it, true)) added++; });
+        applyMeta(data);
+        if (added > 0) {
+          idleRounds = 0;
+          pollMs = 2000;
+          updateSentinel();
+        } else {
+          idleRounds++;
+          if (idleRounds > 4) pollMs = 5000;
+          if (idleRounds > 12) pollMs = 9000;
+        }
+        if (totalServer > images.length) updateSentinel();
+        schedulePoll();
+      })
+      .catch(function () {
+        pollMs = Math.min(pollMs + 1500, 12000);
+        setMeta('reconnect…', false);
+        schedulePoll();
+      });
+  }
+
+  function schedulePoll() {
+    if (pollTimer) clearTimeout(pollTimer);
+    pollTimer = setTimeout(pollOnce, pollMs);
+  }
+  function startPoll() {
+    pollMs = 2500;
+    idleRounds = 0;
+    schedulePoll();
+  }
+
+  document.getElementById('btnRefresh').onclick = function () {
+    pollMs = 1500;
+    idleRounds = 0;
+    if (!images.length) loadInitial();
+    else pollOnce();
+  };
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0] && entries[0].isIntersecting) loadMore();
+    }, { rootMargin: '280px' });
+    setTimeout(function () { io.observe(sentinel); }, 120);
+  } else {
+    window.addEventListener('scroll', function () {
+      if ((window.innerHeight + window.scrollY) >= (document.body.offsetHeight - 400)) loadMore();
+    }, { passive: true });
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) {
+      pollMs = 1800;
+      idleRounds = 0;
+      pollOnce();
+    }
+  });
+
+  var lb = document.getElementById('lb');
+  var lbimg = document.getElementById('lbimg');
+  var lbidx = document.getElementById('lbidx');
+  function openLb(i) {
+    if (!images.length) return;
+    idx = i;
+    lbimg.src = images[idx].src;
+    lbidx.textContent = (idx + 1) + ' / ' + images.length;
+    lb.classList.add('open');
+  }
+  function closeLb() { lb.classList.remove('open'); }
+  document.getElementById('close').onclick = closeLb;
+  document.getElementById('prev').onclick = function () {
+    openLb((idx - 1 + images.length) % images.length);
+  };
+  document.getElementById('next').onclick = function () {
+    openLb((idx + 1) % images.length);
+  };
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') openLb((idx - 1 + images.length) % images.length);
+    if (e.key === 'ArrowRight') openLb((idx + 1) % images.length);
+  });
+
+  loadInitial();
+})();
+</script>
+</body>
+</html>

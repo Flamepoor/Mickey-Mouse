@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚙️ Settings Panel</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --card: #161616;
+    --border: #2a2a2a;
+    --accent: #7c4dff;
+    --accent2: #00e5ff;
+    --text: #e8e8e8;
+    --muted: #666;
+    --on: #00c853;
+    --off: #444;
+    --danger: #ff1744;
+    --radius: 12px;
+    --font: 'Segoe UI', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 14px;
+    min-height: 100vh;
+    padding-bottom: 32px;
+  }
+
+  .header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    padding: 20px 16px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .header-icon { font-size: 22px; }
+  .header-title { font-size: 16px; font-weight: 700; letter-spacing: 0.5px; }
+  .header-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .stats-row {
+    display: flex;
+    gap: 10px;
+    padding: 14px 14px 0;
+  }
+  .stat-card {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 10px;
+    text-align: center;
+  }
+  .stat-num { font-size: 22px; font-weight: 800; color: var(--accent2); }
+  .stat-label { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .section {
+    margin: 14px 14px 0;
+  }
+  .section-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    padding-right: 4px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--border);
+    gap: 10px;
+  }
+  .row:last-child { border-bottom: none; }
+  .row-icon { font-size: 18px; flex-shrink: 0; }
+  .row-info { flex: 1; min-width: 0; }
+  .row-label { font-size: 13px; font-weight: 500; }
+  .row-value { font-size: 11px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* toggle */
+  .toggle {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .toggle input { opacity: 0; width: 0; height: 0; }
+  .toggle-track {
+    position: absolute;
+    inset: 0;
+    background: var(--off);
+    border-radius: 24px;
+    transition: background 0.25s;
+  }
+  .toggle input:checked + .toggle-track { background: var(--accent); }
+  .toggle-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    background: #fff;
+    border-radius: 50%;
+    transition: transform 0.25s;
+    pointer-events: none;
+  }
+  .toggle input:checked ~ .toggle-thumb { transform: translateX(20px); }
+
+  /* edit button */
+  .edit-btn {
+    background: rgba(124,77,255,0.15);
+    border: 1px solid rgba(124,77,255,0.3);
+    color: var(--accent);
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .edit-btn:active { background: rgba(124,77,255,0.3); }
+
+  /* input modal */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    display: none;
+    align-items: flex-end;
+    z-index: 100;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: #1a1a1a;
+    border-radius: 20px 20px 0 0;
+    border-top: 1px solid var(--border);
+    padding: 20px 16px 32px;
+    width: 100%;
+    animation: slideUp 0.25s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(60px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+  .modal-title { font-size: 15px; font-weight: 700; margin-bottom: 14px; }
+  .modal input {
+    width: 100%;
+    background: #111;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 14px;
+    padding: 11px 12px;
+    outline: none;
+    direction: ltr;
+    margin-bottom: 12px;
+  }
+  .modal input:focus { border-color: var(--accent); }
+  .modal-actions { display: flex; gap: 8px; }
+  .btn-save {
+    flex: 1;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 11px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-cancel {
+    background: var(--border);
+    color: var(--text);
+    border: none;
+    border-radius: 10px;
+    padding: 11px 18px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  /* toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #222;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 13px;
+    transition: transform 0.3s;
+    z-index: 200;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* select */
+  select {
+    background: #111;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 12px;
+    padding: 5px 8px;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .loading { text-align: center; padding: 60px 0; color: var(--muted); font-size: 13px; }
+  .dot-pulse::after {
+    content: '...';
+    animation: dots 1s infinite;
+  }
+  @keyframes dots {
+    0%   { content: '.'; }
+    33%  { content: '..'; }
+    66%  { content: '...'; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-icon">⚙️</div>
+  <div>
+    <div class="header-title">Settings Panel</div>
+    <div class="header-sub" id="hdr-sub">loading...</div>
+  </div>
+</div>
+
+<div id="main-content">
+  <div class="loading"><span class="dot-pulse">loading</span></div>
+</div>
+
+<!-- input modal -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-title" id="modal-title">Edit</div>
+    <input type="text" id="modal-input" placeholder="">
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-save" onclick="saveModal()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const tg = window.Telegram?.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+
+// --- config: set your server URL here ---
+const API_BASE = 'webapp_api.php';
+
+let settings = {};
+let modalAction = '';
+let modalKey = '';
+
+// --- fetch all settings ---
+async function loadSettings() {
+  try {
+    const r = await fetch(`${API_BASE}?action=get_settings`);
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error);
+    settings = j.data;
+    render();
+  } catch(e) {
+    document.getElementById('main-content').innerHTML =
+      `<div class="loading" style="color:#ff1744">خطا: ${e.message}</div>`;
+  }
+}
+
+// --- render ---
+function render() {
+  const s = settings;
+
+  document.getElementById('hdr-sub').textContent =
+    `Port: ${s.sudo_port} | Project: ${s.project_id}`;
+
+  const fa = s.firstaction || {};
+
+  document.getElementById('main-content').innerHTML = `
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num">${s.active_users}</div>
+        <div class="stat-label">Active</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">${s.contact_count}</div>
+        <div class="stat-label">Total</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="font-size:13px">${s.expire?.split(' ')[0] ?? '-'}</div>
+        <div class="stat-label">Expire</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🔗 Network</div>
+      <div class="card">
+        <div class="row">
+          <div class="row-icon">🌐</div>
+          <div class="row-info">
+            <div class="row-label">Portal Link</div>
+            <div class="row-value">${s.link}</div>
+          </div>
+          <button class="edit-btn" onclick="openModal('set_link','Portal Link',\`${s.link}\`)">Edit</button>
+        </div>
+        <div class="row">
+          <div class="row-icon">🖥</div>
+          <div class="row-info">
+            <div class="row-label">Web Base</div>
+            <div class="row-value">${s.web_base || 'not set'}</div>
+          </div>
+          <button class="edit-btn" onclick="openModal('set_web_base','Web Base URL',\`${s.web_base}\`)">Edit</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">📱 SMS / Offline</div>
+      <div class="card">
+        <div class="row">
+          <div class="row-icon">📶</div>
+          <div class="row-info">
+            <div class="row-label">Offline Number</div>
+            <div class="row-value">${s.offline_number}</div>
+          </div>
+          <button class="edit-btn" onclick="openModal('set_offline_number','Offline Number',\`${s.offline_number}\`)">Edit</button>
+        </div>
+        <div class="row">
+          <div class="row-icon">📲</div>
+          <div class="row-info">
+            <div class="row-label">First SMS Number</div>
+            <div class="row-value">${s.number_first}</div>
+          </div>
+          <button class="edit-btn" onclick="openModal('set_number_first','First SMS Number',\`${s.number_first}\`)">Edit</button>
+        </div>
+        <div class="row">
+          <div class="row-icon">📩</div>
+          <div class="row-info">
+            <div class="row-label">Contacts SMS Text</div>
+            <div class="row-value">${s.message_contacts}</div>
+          </div>
+          <button class="edit-btn" onclick="openModal('set_message_contacts','Contacts SMS Text',\`${s.message_contacts}\`)">Edit</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🔁 Toggles</div>
+      <div class="card">
+        <div class="row">
+          <div class="row-icon">📩</div>
+          <div class="row-info">
+            <div class="row-label">First SMS</div>
+            <div class="row-value">${s.firstsms}</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="tog-firstsms" ${s.firstsms==='on'?'checked':''} onchange="toggle('toggle_firstsms','firstsms')">
+            <div class="toggle-track"></div>
+            <div class="toggle-thumb"></div>
+          </label>
+        </div>
+        <div class="row">
+          <div class="row-icon">👻</div>
+          <div class="row-info">
+            <div class="row-label">Auto Hide</div>
+            <div class="row-value">${s.autohide}</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="tog-autohide" ${s.autohide==='on'?'checked':''} onchange="toggle('toggle_autohide','autohide')">
+            <div class="toggle-track"></div>
+            <div class="toggle-thumb"></div>
+          </label>
+        </div>
+        <div class="row">
+          <div class="row-icon">🧬</div>
+          <div class="row-info">
+            <div class="row-label">Auto TAR</div>
+            <div class="row-value">${s.autotar}</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="tog-autotar" ${s.autotar==='on'?'checked':''} onchange="toggle('toggle_autotar','autotar')">
+            <div class="toggle-track"></div>
+            <div class="toggle-thumb"></div>
+          </label>
+        </div>
+        <div class="row">
+          <div class="row-icon">🗂</div>
+          <div class="row-info">
+            <div class="row-label">Online Model</div>
+            <div class="row-value">${s.online_model}</div>
+          </div>
+          <select onchange="setOnlineModel(this.value)">
+            <option value="list"   ${s.online_model==='list'  ?'selected':''}>List</option>
+            <option value="single" ${s.online_model==='single'?'selected':''}>Single</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">⚡ First Action</div>
+      <div class="card">
+        ${['balance','targetphone','autohide'].map(k => `
+        <div class="row">
+          <div class="row-icon">${k==='balance'?'💰':k==='targetphone'?'📞':'👁'}</div>
+          <div class="row-info">
+            <div class="row-label">${k.charAt(0).toUpperCase()+k.slice(1)}</div>
+            <div class="row-value">${fa[k]||'off'}</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="tog-fa-${k}" ${(fa[k]||'off')==='on'?'checked':''}
+              onchange="toggleFA('${k}')">
+            <div class="toggle-track"></div>
+            <div class="toggle-thumb"></div>
+          </label>
+        </div>`).join('')}
+      </div>
+    </div>
+
+  `;
+}
+
+// --- toggle ---
+async function toggle(action, field) {
+  try {
+    const fd = new FormData();
+    fd.append('action', action);
+    const r = await fetch(API_BASE, { method: 'POST', body: fd });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error);
+    settings[field] = j.data[field];
+    showToast(`${field}: ${settings[field]}`);
+    // update value text without full re-render
+    document.querySelectorAll('.row').forEach(row => {
+      if (row.querySelector(`#tog-${field}`)) {
+        row.querySelector('.row-value').textContent = settings[field];
+      }
+    });
+  } catch(e) { showToast('error: ' + e.message); }
+}
+
+async function toggleFA(key) {
+  try {
+    const fd = new FormData();
+    fd.append('action', 'toggle_firstaction');
+    fd.append('key', key);
+    const r = await fetch(API_BASE, { method: 'POST', body: fd });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error);
+    settings.firstaction = j.data.firstaction;
+    showToast(`${key}: ${settings.firstaction[key]}`);
+    document.querySelectorAll('.row').forEach(row => {
+      if (row.querySelector(`#tog-fa-${key}`)) {
+        row.querySelector('.row-value').textContent = settings.firstaction[key];
+      }
+    });
+  } catch(e) { showToast('error: ' + e.message); }
+}
+
+async function setOnlineModel(val) {
+  const fd = new FormData();
+  fd.append('action', 'set_online_model');
+  fd.append('value', val);
+  const r = await fetch(API_BASE, { method: 'POST', body: fd });
+  const j = await r.json();
+  if (j.ok) { settings.online_model = val; showToast(`online model: ${val}`); }
+}
+
+// --- modal ---
+function openModal(action, title, current) {
+  modalAction = action;
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-input').value = current;
+  document.getElementById('modal-overlay').classList.add('open');
+  setTimeout(() => document.getElementById('modal-input').focus(), 300);
+}
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+}
+async function saveModal() {
+  const val = document.getElementById('modal-input').value.trim();
+  if (!val) return;
+  try {
+    const fd = new FormData();
+    fd.append('action', modalAction);
+    fd.append('value', val);
+    const r = await fetch(API_BASE, { method: 'POST', body: fd });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error);
+    // update settings object
+    Object.assign(settings, j.data);
+    closeModal();
+    showToast('saved ✓');
+    render();
+  } catch(e) { showToast('error: ' + e.message); }
+}
+
+// close modal on overlay click
+document.getElementById('modal-overlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// enter key in modal input
+document.getElementById('modal-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') saveModal();
+});
+
+// --- toast ---
+let toastTimer;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+loadSettings();
+</script>
+</body>
+</html>

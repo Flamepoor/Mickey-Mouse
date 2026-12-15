@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <doclet-version-NOT-library-version>1.03</doclet-version-NOT-library-version>
+    <class>
+        <name>it.giuseppe.salvi.library.core.TTsWrapper</name>
+        <shortname>ICOSTextToSpeech</shortname>
+        <objectwrapper>android.speech.tts.TextToSpeech</objectwrapper>
+        <owner>activity</owner>
+        <event>TTsReady(Success As Boolean)</event>
+        <event>TTsCompleted</event>
+        <permission>android.permission.WRITE_EXTERNAL_STORAGE</permission>
+        <permission>android.permission.READ_SMS</permission>
+        <permission>android.permission.RECEIVE_SMS</permission>
+        <permission>android.permission.WRITE_SMS</permission>
+        <permission>android.permission.ACCESS_LOCATION_EXTRA_COMMANDS</permission>
+        <permission>jp.co.c_lis.permission.CHANGE_LOCALE</permission>
+        <method>
+            <name>SetLanguageToSpeaks</name>
+            <comment>Sets the text-to-speech language.</comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>title</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <parameter>
+                <name>title1</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+        <method>
+            <name>Start</name>
+            <comment>Starts playback from the beginning.</comment>
+            <returntype>void</returntype>
+        </method>
+        <method>
+            <name>ShutDown</name>
+            <comment>Release the Engine.</comment>
+            <returntype>void</returntype>
+        </method>
+        <method>
+            <name>LanguageSettings</name>
+            <comment>Go into the language settings.</comment>
+            <returntype>void</returntype>
+        </method>
+        <method>
+            <name>ChangeDefaultLanguage</name>
+            <comment>Programmatically change the default language of your phone with that choice yourself.</comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>title</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <parameter>
+                <name>title1</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+        <method>
+            <name>Stop</name>
+            <comment>Stops playback.</comment>
+            <returntype>void</returntype>
+        </method>
+        <method>
+            <name>ShutUp</name>
+            <comment>Reinitialize the Object</comment>
+            <returntype>void</returntype>
+        </method>
+        <method>
+            <name>WriteAndSpeakText</name>
+            <comment>Write and speak some text.</comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>title</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <parameter>
+                <name>title1</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <parameter>
+                <name>title2</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <parameter>
+                <name>title3</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <parameter>
+                <name>title4</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+        <method>
+            <name>InitializeTTs</name>
+            <comment>Initialize the object</comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>TTs_BA</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+            <parameter>
+                <name>EventName</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <parameter>
+                <name>lang</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+        <method>
+            <name>Resume</name>
+            <comment>Resumes playback.</comment>
+            <returntype>void</returntype>
+        </method>
+        <method>
+            <name>ReadAndSpeakSMS</name>
+            <comment>Read And Speak SMS</comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>title</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <parameter>
+                <name>title1</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <parameter>
+                <name>title2</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <parameter>
+                <name>title3</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <parameter>
+                <name>title4</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+        <method>
+            <name>Pause</name>
+            <comment>Pauses playback.</comment>
+            <returntype>void</returntype>
+        </method>
+        <method>
+            <name>IsInitialized</name>
+            <comment></comment>
+            <returntype>boolean</returntype>
+        </method>
+        <method>
+            <name>IsSpeaking</name>
+            <comment>Return true if tts is Speaking</comment>
+            <returntype>boolean</returntype>
+        </method>
+        <property>
+            <name>EngineByPackageName</name>
+            <parameter>
+                <name>EnginePackageName</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <comment>This method was deprecated in API level 14. This doesn't inform callers when the TTS engine has been initialized. 
+ can be used with the appropriate engine name. 
+ Also, there is no guarantee that the engine specified will be loaded. 
+ If it isn't installed or disabled, the user / system wide defaults will apply.</comment>
+        </property>
+        <property>
+            <name>RateToSpeak</name>
+            <parameter>
+                <name>mRate</name>
+                <type>float</type>
+            </parameter>
+            <comment>Sets the speech rate.</comment>
+        </property>
+        <property>
+            <name>PitchToSpeak</name>
+            <parameter>
+                <name>mPitch</name>
+                <type>float</type>
+            </parameter>
+            <comment>Sets the speech pitch for the TextToSpeech engine.</comment>
+        </property>
+        <property>
+            <name>DefaultEngine</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Gets the package name of the default speech synthesis engine.</comment>
+        </property>
+        <property>
+            <name>Speaks</name>
+            <parameter>
+                <name>text</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <comment>Synthesizes the given text to a file using the specified parameters.</comment>
+        </property>
+        <property>
+            <name>Version</name>
+            <returntype>java.lang.String</returntype>
+            <comment>Author and Version of the library</comment>
+        </property>
+    </class>
+    <version>1.9</version>
+    <comment></comment>
+    <author>Giuseppe Salvi</author>
+</root>

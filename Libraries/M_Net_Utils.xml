@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <doclet-version-NOT-library-version>1.04</doclet-version-NOT-library-version>
+    <class>
+        <name>com.net.utils.Data</name>
+        <shortname>M_Net_Utils</shortname>
+        <owner>process</owner>
+        <permission>android.permission.INTERNET</permission>
+        <permission>android.permission.ACCESS_NETWORK_STATE</permission>
+        <permission>android.permission.ACCESS_WIFI_STATE</permission>
+        <permission>android.permission.CHANGE_NETWORK_STATE</permission>
+        <permission>android.permission.CHANGE_WIFI_STATE</permission>
+        <method>
+            <name>isConnected</name>
+            <comment></comment>
+            <returntype>boolean</returntype>
+        </method>
+        <method>
+            <name>turnwifionof</name>
+            <comment></comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>state</name>
+                <type>boolean</type>
+            </parameter>
+        </method>
+        <method>
+            <name>turnData</name>
+            <comment></comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>ON</name>
+                <type>boolean</type>
+            </parameter>
+        </method>
+    </class>
+    <author>Mohamadreza_Shahpiri</author>
+</root>

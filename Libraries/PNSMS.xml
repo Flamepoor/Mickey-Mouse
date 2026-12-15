@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <doclet-version-NOT-library-version>1.04</doclet-version-NOT-library-version>
+    <class>
+        <name>pejman.nikravan.PNSMS</name>
+        <shortname>PNSMS</shortname>
+        <owner>process</owner>
+        <event>SmsSentStatus(Success As Boolean,ErrorMessage As String,PhoneNumber As String,ID As String) 'Natijeh Ersal Shodan SMS</event>
+        <event>SmsDelivered(Success As Boolean,PhoneNumber As String,ID As String) 'Gozaresh Tahvil SMS</event>
+        <permission>android.permission.SEND_SMS</permission>
+        <method>
+            <name>Initialize</name>
+            <comment></comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>Ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+            <parameter>
+                <name>EventName</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+        <method>
+            <name>Send</name>
+            <comment></comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>PhoneNumber</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <parameter>
+                <name>Message</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+        <field>
+            <name>ABOUT</name>
+            <comment>PNSMS V1.0
+ Android 2+
+ 
+ Pejman Nikravan
+ &lt;code&gt;@CafeToseeh&lt;/code&gt;</comment>
+            <returntype>java.lang.String</returntype>
+        </field>
+    </class>
+    <version>1.0</version>
+    <author>pejman nikravan</author>
+</root>

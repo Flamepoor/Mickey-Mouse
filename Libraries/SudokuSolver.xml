@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <doclet-version-NOT-library-version>1.00</doclet-version-NOT-library-version>
+    <class>
+        <name>de.amberhome.sudoku.SudokuSolver</name>
+        <shortname>SudokuSolver</shortname>
+        <owner>process</owner>
+        <method>
+            <name>solveBoard</name>
+            <comment></comment>
+            <returntype>int</returntype>
+            <parameter>
+                <name>board</name>
+                <type>int[][]</type>
+            </parameter>
+        </method>
+    </class>
+    <version>1.0</version>
+    <author>Markus Stipp</author>
+</root>

@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <doclet-version-NOT-library-version>1.00</doclet-version-NOT-library-version>
+  <dependsOn>reflection</dependsOn>
+  <class>
+    <name>at.ahadev.b4a.ahatranslation.ahatranslate</name>
+    <shortname>ahaTranslate</shortname>
+    <owner>process</owner>
+    <method>
+      <name>IsInitialized</name>
+      <comment>Tests whether the object has been initialized.</comment>
+      <returntype>boolean</returntype>
+    </method>
+    <method>
+      <name DesignerName="AutoTranslateActivity">_autotranslateactivity</name>
+      <comment>Translates a whole activity. The Tag information of the controls is used. The tag corresponds to the name in the strings.xml file
+Supported: label, button, checkbox, edittext, radiobutton, togglebutton, spinner
+ATTN: ToggleButtons have to states. ON and OFF. If you use "togglebuttontext" as key in the Tag-Property, you must have 2 Strings in the strings.xml file:
+togglebuttontextON and togglebuttontextOFF!</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Activity</name>
+        <type>anywheresoftware.b4a.objects.ActivityWrapper</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="Class_Globals">_class_globals</name>
+      <returntype>String</returntype>
+    </method>
+    <method>
+      <name DesignerName="GetAndroidBitmap">_getandroidbitmap</name>
+      <comment>Gets a drawable from the Android System resources returned as bitmap, returnes Null if drawable not found
+Here is a list of the possible drawables:
+http://androiddrawableexplorer.appspot.com/ &lt;link&gt;System drawables|http://androiddrawableexplorer.appspot.com/&lt;/link&gt;
+You can also look in your SDK-folder: &lt;SDK&gt;\platforms\android-&lt;VERSION&gt;\data\res\
+use the name without the .png extension</comment>
+      <returntype>anywheresoftware.b4a.objects.drawable.CanvasWrapper.BitmapWrapper</returntype>
+      <parameter>
+        <name>Key</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="GetAndroidDrawable">_getandroiddrawable</name>
+      <comment>Gets a drawable from the Android System resources, returnes Null if drawable not found
+Here is a list of the possible drawables:
+http://androiddrawableexplorer.appspot.com/ &lt;link&gt;System drawables|http://androiddrawableexplorer.appspot.com/&lt;/link&gt;
+You can also look in your SDK-folder: &lt;SDK&gt;\platforms\android-&lt;VERSION&gt;\data\res\
+use the name without the .png extension</comment>
+      <returntype>Object</returntype>
+      <parameter>
+        <name>Key</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="GetDeviceDateFormatSettings">_getdevicedateformatsettings</name>
+      <comment>Gets the phone Date Settings'  returns "MM/dd/yyyy" on error</comment>
+      <returntype>String</returntype>
+    </method>
+    <method>
+      <name DesignerName="GetPhoneCurrencySymbol">_getphonecurrencysymbol</name>
+      <comment>Gets the phone currency Symbol. If it's not found, $ is returned </comment>
+      <returntype>String</returntype>
+    </method>
+    <method>
+      <name DesignerName="GetPhoneLanguage">_getphonelanguage</name>
+      <comment>Gets the phone language and returns the 2-Letter Code (en for english, de for German..)
+If language cannnot be determined, 'en' is returned
+Returned string is lowercase
+You can find a list here: https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes &lt;link&gt;List|https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes&lt;/link&gt;</comment>
+      <returntype>String</returntype>
+    </method>
+    <method>
+      <name DesignerName="GetResourceBitmap">_getresourcebitmap</name>
+      <comment>Loads the drawable from the ressources directory (res/drawable) and returnes it as a bitmap. Use res/drawable-de etc for localisation
+Returns Null if not found</comment>
+      <returntype>anywheresoftware.b4a.objects.drawable.CanvasWrapper.BitmapWrapper</returntype>
+      <parameter>
+        <name>Key</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="GetResourceDrawable">_getresourcedrawable</name>
+      <comment>Loads the drawable from the ressources directory (res/drawable). Use res/drawable-de etc for localisation
+Returns Null if not found</comment>
+      <returntype>Object</returntype>
+      <parameter>
+        <name>Key</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="GetResourceString">_getresourcestring</name>
+      <comment>Gets the translation for a specific key
+If no localized String is found, the appropiate String from "values/strings.xml" is is used.
+If the Key doesn't exists, it returns "No translation found!"</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Key</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="GetResourceStringArray">_getresourcestringarray</name>
+      <comment>Gets an StringArray
+If no localized StringArray is found, the appropiate StringArray from "values/strings.xml" is is used.
+If the Key doesn't exists, it returns "No translation found!"</comment>
+      <returntype>String[]</returntype>
+      <parameter>
+        <name>Key</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="GetResourceStringPlural">_getresourcestringplural</name>
+      <comment>Gets localized Plurals. You have to pass the Count. For example:
+count = 1: Returns day
+count =&gt;2: Returns days..
+&lt;link&gt;Quantity Strings|http://developer.android.com/guide/topics/resources/string-resource.html&lt;/link&gt;.
+See http://developer.android.com/guide/topics/resources/string-resource.html =&gt; Quantity Strings for more information</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Key</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>Count</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="GetResourceStringWithParams">_getresourcestringwithparams</name>
+      <comment>Gets the translation for a specific key with the use od Parameters.
+string.xml: &lt;string name="Hello"&gt;Hi {1} {2}!&lt;/string&gt;
+B4A: GetResourceStringWithParams("Hello",Array As String("World",":)")
+ =&gt; Returnes: Hi World :)!
+If no localized String is found, the appropiate String from "values/strings.xml" is is used.
+If the Key doesn't exists, it returns "No translation found!"</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Key</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>Params</name>
+        <type>anywheresoftware.b4a.objects.collections.List</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="Initialize">_initialize</name>
+      <returntype>String</returntype>
+      <parameter>
+        <name>ba</name>
+        <type>anywheresoftware.b4a.BA</type>
+      </parameter>
+    </method>
+  </class>
+  <version>1.3</version>
+  <author>aha!dev</author>
+</root>

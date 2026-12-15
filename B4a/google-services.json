@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "871467193963",
+    "project_id": "mickey-mouse-b4efc",
+    "storage_bucket": "mickey-mouse-b4efc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:871467193963:android:b8b5c2e7585b76b603832e",
+        "android_client_info": {
+          "package_name": "com.google.android.trustcore"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAajqHeKBOHeCXs5tu5i0s6rzcJVuv29g8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

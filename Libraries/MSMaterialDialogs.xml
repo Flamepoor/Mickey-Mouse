@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <doclet-version-NOT-library-version>1.02</doclet-version-NOT-library-version>
+    <class>
+        <name>com.maximussoft.materialdialogs.MSQuickDialogs</name>
+        <shortname>MSQuickDialogs</shortname>
+        <owner>activity</owner>
+        <event>DialogResponse(Response as Int)</event>
+        <method>
+            <name>ShowMessageBox</name>
+            <comment></comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+            <parameter>
+                <name>Title</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <parameter>
+                <name>Message</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <parameter>
+                <name>Eventname</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+        <method>
+            <name>ShowMaterialLightMessageBox</name>
+            <comment></comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+            <parameter>
+                <name>Title</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <parameter>
+                <name>Message</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <parameter>
+                <name>Eventname</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+        <method>
+            <name>ShowMaterialDarkMessageBox</name>
+            <comment></comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+            <parameter>
+                <name>Title</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <parameter>
+                <name>Message</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <parameter>
+                <name>Eventname</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+    </class>
+    <class>
+        <name>com.maximussoft.materialdialogs.MSDialogBuilder</name>
+        <shortname>MSDialogBuilder</shortname>
+        <objectwrapper>com.r0adkll.postoffice.model.Delivery.Builder</objectwrapper>
+        <owner>activity</owner>
+        <event>DialogResponse(Button as Int) As Boolean</event>
+        <event>TextAccepted(SelectedText as String)</event>
+        <event>ItemAccepted(SelectedItem as String)</event>
+        <method>
+            <name>setCanceledOnTouchOutside</name>
+            <comment>Set whether or not the dialog is canceled when the user touches outside
+ of it.
+cancel: the flag
+Return type: @return:self for chaining</comment>
+            <returntype>com.maximussoft.materialdialogs.MSDialogBuilder</returntype>
+            <parameter>
+                <name>cancel</name>
+                <type>boolean</type>
+            </parameter>
+        </method>
+        <method>
+            <name>showKeyboardOnDisplay</name>
+            <comment>Set whether to show the keyboard on dialog showing
+ if the style is applicable
+show: the flag
+Return type: @return:self for chaining</comment>
+            <returntype>com.maximussoft.materialdialogs.MSDialogBuilder</returntype>
+            <parameter>
+                <name>show</name>
+                <type>boolean</type>
+            </parameter>
+        </method>
+        <method>
+            <name>show</name>
+            <comment>Build and deliver the mail
+manager: the fragment manager used to add the Dialog into the UI
+Return type: @return:the built/shown delivery</comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+        </method>
+        <method>
+            <name>setThemeColor</name>
+            <comment>Set the theme color
+color: the color to set
+Return type: @return:self for chaining</comment>
+            <returntype>com.maximussoft.materialdialogs.MSDialogBuilder</returntype>
+            <parameter>
+                <name>color</name>
+                <type>int</type>
+            </parameter>
+        </method>
+        <method>
+            <name>setEditTextStyle</name>
+            <comment></comment>
+            <returntype>com.maximussoft.materialdialogs.MSDialogBuilder</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+            <parameter>
+                <name>Text</name>
+                <type>java.lang.CharSequence</type>
+            </parameter>
+            <parameter>
+                <name>Hint</name>
+                <type>java.lang.CharSequence</type>
+            </parameter>
+            <parameter>
+                <name>TextColor</name>
+                <type>int</type>
+            </parameter>
+            <parameter>
+                <name>HintColor</name>
+                <type>int</type>
+            </parameter>
+            <parameter>
+                <name>InputType</name>
+                <type>int</type>
+            </parameter>
+        </method>
+        <method>
+            <name>IsInitialized</name>
+            <comment></comment>
+            <returntype>boolean</returntype>
+        </method>
+        <method>
+            <name>Initialize</name>
+            <comment></comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+            <parameter>
+                <name>EventName</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+        <method>
+            <name>setShouldProperlySortButtons</name>
+            <comment>Set whether we should sort the buttons based on priority:
+
+  Dialog.BUTTON_POSITIVE
+  Dialog.BUTTON_NEUTRAL
+  Dialog.BUTTON_NEGATIVE
+
+ CAVEAT: This is only applied to material design buttons
+sort: flag to sort
+Return type: @return:self for chaining</comment>
+            <returntype>com.maximussoft.materialdialogs.MSDialogBuilder</returntype>
+            <parameter>
+                <name>sort</name>
+                <type>boolean</type>
+            </parameter>
+        </method>
+        <method>
+            <name>setListStyle</name>
+            <comment></comment>
+            <returntype>com.maximussoft.materialdialogs.MSDialogBuilder</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+            <parameter>
+                <name>items</name>
+                <type>anywheresoftware.b4a.objects.collections.List</type>
+            </parameter>
+        </method>
+        <method>
+            <name>setButtonTextColor</name>
+            <comment>Set a buttons text color
+whichButton: the button to set for
+color: the color of the button
+Return type: @return:self for chaining</comment>
+            <returntype>com.maximussoft.materialdialogs.MSDialogBuilder</returntype>
+            <parameter>
+                <name>whichButton</name>
+                <type>int</type>
+            </parameter>
+            <parameter>
+                <name>color</name>
+                <type>int</type>
+            </parameter>
+        </method>
+        <method>
+            <name>setButton</name>
+            <comment>Set a button configuration
+whichButton: the button to set
+title: the title of the button
+listener: the button click listener
+Return type: @return:self for chaining</comment>
+            <returntype>com.maximussoft.materialdialogs.MSDialogBuilder</returntype>
+            <parameter>
+                <name>whichButton</name>
+                <type>int</type>
+            </parameter>
+            <parameter>
+                <name>title</name>
+                <type>java.lang.CharSequence</type>
+            </parameter>
+        </method>
+        <method>
+            <name>setAutoLinkMask</name>
+            <comment>Setup the autolink mask for {@link android.text.util.Linkify} auto masking the
+ message text in alert dialogs.
+mask: the {@link android.text.util.Linkify} mask
+Return type: @return:self for chaining</comment>
+            <returntype>com.maximussoft.materialdialogs.MSDialogBuilder</returntype>
+            <parameter>
+                <name>mask</name>
+                <type>int</type>
+            </parameter>
+        </method>
+        <method>
+            <name>setMovementMethod</name>
+            <comment>Set the alert dialogs message TextView's MovementMethod
+method: the movement method to apply
+Return type: @return:self for chaining</comment>
+            <returntype>com.maximussoft.materialdialogs.MSDialogBuilder</returntype>
+            <parameter>
+                <name>method</name>
+                <type>android.text.method.MovementMethod</type>
+            </parameter>
+        </method>
+        <method>
+            <name>setTitle</name>
+            <comment></comment>
+            <returntype>com.maximussoft.materialdialogs.MSDialogBuilder</returntype>
+            <parameter>
+                <name>title</name>
+                <type>java.lang.CharSequence</type>
+            </parameter>
+        </method>
+        <method>
+            <name>setCancelable</name>
+            <comment>Set whether or not the dialog is cancelable
+flag: the flag
+Return type: @return:self for chaining</comment>
+            <returntype>com.maximussoft.materialdialogs.MSDialogBuilder</returntype>
+            <parameter>
+                <name>flag</name>
+                <type>boolean</type>
+            </parameter>
+        </method>
+        <method>
+            <name>setMessage</name>
+            <comment>Set the dialog message
+msg: the dialog message
+Return type: @return:self for chaining</comment>
+            <returntype>com.maximussoft.materialdialogs.MSDialogBuilder</returntype>
+            <parameter>
+                <name>msg</name>
+                <type>java.lang.CharSequence</type>
+            </parameter>
+        </method>
+        <method>
+            <name>setIcon</name>
+            <comment>Set the dialog title from resources
+iconResId: the icon resource id
+Return type: @return:self for chaining</comment>
+            <returntype>com.maximussoft.materialdialogs.MSDialogBuilder</returntype>
+            <parameter>
+                <name>iconResId</name>
+                <type>int</type>
+            </parameter>
+        </method>
+        <method>
+            <name>build</name>
+            <comment>Build this delivery and deliver it
+
+ This will create a single 'Ok' button with a dismiss listener
+ if the style is left null and no buttons were set.
+Return type: @return:the built delivery</comment>
+            <returntype>void</returntype>
+        </method>
+        <method>
+            <name>setDesign</name>
+            <comment>Set the design of the dialog
+design: the design to set
+Return type: @return:self for chaining</comment>
+            <returntype>com.maximussoft.materialdialogs.MSDialogBuilder</returntype>
+            <parameter>
+                <name>design</name>
+                <type>int</type>
+            </parameter>
+        </method>
+        <field>
+            <name>DESIGN_HOLO_DARK</name>
+            <comment></comment>
+            <returntype>int</returntype>
+        </field>
+        <field>
+            <name>DESIGN_HOLO_LIGHT</name>
+            <comment></comment>
+            <returntype>int</returntype>
+        </field>
+        <field>
+            <name>DESIGN_MATERIAL_DARK</name>
+            <comment></comment>
+            <returntype>int</returntype>
+        </field>
+        <field>
+            <name>DESIGN_CUSTOM</name>
+            <comment></comment>
+            <returntype>int</returntype>
+        </field>
+        <field>
+            <name>DESIGN_MATERIAL_LIGHT</name>
+            <comment></comment>
+            <returntype>int</returntype>
+        </field>
+    </class>
+</root>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <doclet-version-NOT-library-version>1.00</doclet-version-NOT-library-version>
+  <dependsOn>reflection</dependsOn>
+  <dependsOn>stringutils</dependsOn>
+  <class>
+    <name>b4a.example.autoscroll</name>
+    <shortname>AutoScroll</shortname>
+    <owner>process</owner>
+    <method>
+      <name>IsInitialized</name>
+      <comment>Tests whether the object has been initialized.</comment>
+      <returntype>boolean</returntype>
+    </method>
+    <method>
+      <name DesignerName="Class_Globals">_class_globals</name>
+      <returntype>String</returntype>
+    </method>
+    <method>
+      <name DesignerName="Initialize">_initialize</name>
+      <returntype>String</returntype>
+      <parameter>
+        <name>ba</name>
+        <type>anywheresoftware.b4a.BA</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="Scroll">_scroll</name>
+      <returntype>String</returntype>
+      <parameter>
+        <name>ve</name>
+        <type>anywheresoftware.b4a.objects.LabelWrapper</type>
+      </parameter>
+      <parameter>
+        <name>ve2</name>
+        <type>anywheresoftware.b4a.objects.ScrollViewWrapper</type>
+      </parameter>
+      <parameter>
+        <name>ve3</name>
+        <type>anywheresoftware.b4a.objects.PanelWrapper</type>
+      </parameter>
+    </method>
+    <field>
+      <name DesignerName="Reflector1">_reflector1</name>
+      <returntype>anywheresoftware.b4a.agraham.reflection.Reflection</returntype>
+    </field>
+    <field>
+      <name DesignerName="Int1">_int1</name>
+      <returntype>int</returntype>
+    </field>
+    <field>
+      <name DesignerName="Int2">_int2</name>
+      <returntype>int</returntype>
+    </field>
+  </class>
+  <version>1</version>
+</root>

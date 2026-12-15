@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <doclet-version-NOT-library-version>1.00</doclet-version-NOT-library-version>
+  <dependsOn>reflection</dependsOn>
+  <dependsOn>stringutils</dependsOn>
+  <dependsOn>quicklistview</dependsOn>
+  <class>
+    <name>b4a.example.quicklistview</name>
+    <shortname>QuickListView</shortname>
+    <owner>activity</owner>
+    <event>ItemClick (Index As Int, Value As Object)</event>
+    <event>Scrollchange (Position As Int, ListViewHeight as int)</event>
+    <method>
+      <name>IsInitialized</name>
+      <comment>Tests whether the object has been initialized.</comment>
+      <returntype>boolean</returntype>
+    </method>
+    <method>
+      <name DesignerName="Add">_add</name>
+      <comment>Adds a custom item.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Pnl</name>
+        <type>anywheresoftware.b4a.objects.PanelWrapper</type>
+      </parameter>
+      <parameter>
+        <name>ItemHeight</name>
+        <type>int</type>
+      </parameter>
+      <parameter>
+        <name>Value</name>
+        <type>Object</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="AddTextItem">_addtextitem</name>
+      <comment>Adds a text item. The item height will be adjusted based on the text.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Text</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>Value</name>
+        <type>Object</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="AsView">_asview</name>
+      <comment>Returns a view object that holds the list.
+</comment>
+      <returntype>anywheresoftware.b4a.objects.ConcreteViewWrapper</returntype>
+    </method>
+    <method>
+      <name DesignerName="Class_Globals">_class_globals</name>
+      <returntype>String</returntype>
+    </method>
+    <method>
+      <name DesignerName="Clear">_clear</name>
+      <comment>Clears all items.
+</comment>
+      <returntype>String</returntype>
+    </method>
+    <method>
+      <name DesignerName="DesignerCreateView">_designercreateview</name>
+      <returntype>String</returntype>
+      <parameter>
+        <name>base</name>
+        <type>anywheresoftware.b4a.objects.PanelWrapper</type>
+      </parameter>
+      <parameter>
+        <name>lbl</name>
+        <type>anywheresoftware.b4a.objects.LabelWrapper</type>
+      </parameter>
+      <parameter>
+        <name>props</name>
+        <type>anywheresoftware.b4a.objects.collections.Map</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="GetItemFromView">_getitemfromview</name>
+      <comment>Returns the index of the item that holds the given view.
+</comment>
+      <returntype>int</returntype>
+      <parameter>
+        <name>v</name>
+        <type>anywheresoftware.b4a.objects.ConcreteViewWrapper</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="GetPanel">_getpanel</name>
+      <comment>Returns the Panel stored at the specified index.
+</comment>
+      <returntype>anywheresoftware.b4a.objects.PanelWrapper</returntype>
+      <parameter>
+        <name>Index</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="GetSize">_getsize</name>
+      <comment>Returns the number of items.
+</comment>
+      <returntype>int</returntype>
+    </method>
+    <method>
+      <name DesignerName="GetValue">_getvalue</name>
+      <comment>Returns the value stored at the specified index.
+</comment>
+      <returntype>Object</returntype>
+      <parameter>
+        <name>Index</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="Initialize">_initialize</name>
+      <comment>ویرایش شده توسط وب سایت کوئیک لرن اولین . بزرگترین مرجع بیسیک فور اندروید در ایران
+WWW.QUICKLEARN.IR
+Code edited by rasoul Ver:1
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>ba</name>
+        <type>anywheresoftware.b4a.BA</type>
+      </parameter>
+      <parameter>
+        <name>vCallback</name>
+        <type>Object</type>
+      </parameter>
+      <parameter>
+        <name>vEventName</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="InsertAt">_insertat</name>
+      <comment>Adds a custom item at the specified index.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Index</name>
+        <type>int</type>
+      </parameter>
+      <parameter>
+        <name>Pnl</name>
+        <type>anywheresoftware.b4a.objects.PanelWrapper</type>
+      </parameter>
+      <parameter>
+        <name>ItemHeight</name>
+        <type>int</type>
+      </parameter>
+      <parameter>
+        <name>Value</name>
+        <type>Object</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="InsertAtTextItem">_insertattextitem</name>
+      <comment>Inserts a text item at the specified index.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Index</name>
+        <type>int</type>
+      </parameter>
+      <parameter>
+        <name>Text</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>Value</name>
+        <type>Object</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="JumpToItem">_jumptoitem</name>
+      <comment>Scrolls the list to the specified item.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Index</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="ReleseMemory">_relesememory</name>
+      <returntype>String</returntype>
+      <parameter>
+        <name>target1</name>
+        <type>Object</type>
+      </parameter>
+      <parameter>
+        <name>target2</name>
+        <type>Object</type>
+      </parameter>
+      <parameter>
+        <name>target3</name>
+        <type>Object</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="RemoveAt">_removeat</name>
+      <comment>Removes the item at the specified index.
+</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>Index</name>
+        <type>int</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="svHeight">_svheight</name>
+      <returntype>int</returntype>
+    </method>
+    <field>
+      <name DesignerName="dividerHeight">_dividerheight</name>
+      <returntype>float</returntype>
+    </field>
+    <field>
+      <name DesignerName="DefaultTextSize">_defaulttextsize</name>
+      <returntype>int</returntype>
+    </field>
+    <field>
+      <name DesignerName="DefaultTextColor">_defaulttextcolor</name>
+      <returntype>int</returntype>
+    </field>
+    <field>
+      <name DesignerName="DefaultTextBackgroundColor">_defaulttextbackgroundcolor</name>
+      <returntype>int</returntype>
+    </field>
+    <field>
+      <name DesignerName="pos">_pos</name>
+      <returntype>int</returntype>
+    </field>
+  </class>
+  <version>1</version>
+</root>

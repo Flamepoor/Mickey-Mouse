@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <doclet-version-NOT-library-version>1.00</doclet-version-NOT-library-version>
+  <dependsOn>encryption</dependsOn>
+  <dependsOn>byteconverter</dependsOn>
+  <class>
+    <name>b4a.example.lib.TLMdroid.tlmdroid</name>
+    <shortname>TLMdroid</shortname>
+    <owner>process</owner>
+    <method>
+      <name>IsInitialized</name>
+      <comment>Tests whether the object has been initialized.</comment>
+      <returntype>boolean</returntype>
+    </method>
+    <method>
+      <name DesignerName="CheckLicenseKey">_checklicensekey</name>
+      <returntype>int</returntype>
+    </method>
+    <method>
+      <name DesignerName="CheckTrialDays">_checktrialdays</name>
+      <returntype>int</returntype>
+    </method>
+    <method>
+      <name DesignerName="Class_Globals">_class_globals</name>
+      <returntype>String</returntype>
+    </method>
+    <method>
+      <name DesignerName="CodiceF">_codicef</name>
+      <comment>You can add the parameter string.
+Returns a string containing the hexadecimal representation (40 characters).
+Algorithm can be "MD5","SHA-512"</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>str</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="Initialize">_initialize</name>
+      <comment>Initializes the object. You can add parameters to this method, if necessary.</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>ba</name>
+        <type>anywheresoftware.b4a.BA</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="Parameters">_parameters</name>
+      <comment>You can add the parameter string.
+expPar1 - First name and last name
+expPar2 - Application Name
+expPar3 - Your e-mail address
+expPar4 - The code IMEI
+expKeys - License Key
+expDate - Expiration of license, dd-MM-yyyy</comment>
+      <returntype>String</returntype>
+      <parameter>
+        <name>expPar1</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>expPar2</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>expPar3</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>expPar4</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>expKeys</name>
+        <type>String</type>
+      </parameter>
+      <parameter>
+        <name>expDate</name>
+        <type>String</type>
+      </parameter>
+    </method>
+    <method>
+      <name DesignerName="RegisteredVersion">_registeredversion</name>
+      <returntype>int</returntype>
+    </method>
+  </class>
+  <version>1.02</version>
+  <author>T201016</author>
+</root>

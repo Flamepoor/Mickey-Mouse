@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="firebase_database_url" translatable="false" />
+  <string name="gcm_defaultSenderId" translatable="false">871467193963</string>
+  <string name="google_storage_bucket" translatable="false">mickey-mouse-b4efc.firebasestorage.app</string>
+  <string name="project_id" translatable="false">mickey-mouse-b4efc</string>
+  <string name="google_app_id" translatable="false">1:871467193963:android:b8b5c2e7585b76b603832e</string>
+  <string name="google_crash_reporting_api_key" translatable="false">AIzaSyAajqHeKBOHeCXs5tu5i0s6rzcJVuv29g8</string>
+  <string name="google_api_key" translatable="false">AIzaSyAajqHeKBOHeCXs5tu5i0s6rzcJVuv29g8</string>
+</resources>

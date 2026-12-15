@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <doclet-version-NOT-library-version>1.05</doclet-version-NOT-library-version>
+    <class>
+        <name>de.donmanfred.MaterialBarcodeScannerBuilderWrapper</name>
+        <shortname>BarcodeScannerBuilder</shortname>
+        <objectwrapper>com.edwardvanraak.materialbarcodescanner.MaterialBarcodeScannerBuilder</objectwrapper>
+        <owner>activity</owner>
+        <event>onResult(barcode As String)</event>
+        <method>
+            <name>withBackfacingCamera</name>
+            <comment>Makes the barcode scanner use the camera facing back</comment>
+            <returntype>de.donmanfred.MaterialBarcodeScannerBuilderWrapper</returntype>
+        </method>
+        <method>
+            <name>EnableAutoFocus</name>
+            <comment>Enables or disables auto focusing on the camera</comment>
+            <returntype>de.donmanfred.MaterialBarcodeScannerBuilderWrapper</returntype>
+            <parameter>
+                <name>enabled</name>
+                <type>boolean</type>
+            </parameter>
+        </method>
+        <method>
+            <name>TrackerColor</name>
+            <comment>Sets the tracker color used by the barcode scanner, By default this is Material Red 500 (#F44336).
+color: </comment>
+            <returntype>de.donmanfred.MaterialBarcodeScannerBuilderWrapper</returntype>
+            <parameter>
+                <name>color</name>
+                <type>int</type>
+            </parameter>
+        </method>
+        <method>
+            <name>Text</name>
+            <comment>Shows a text message at the top of the barcode scanner</comment>
+            <returntype>de.donmanfred.MaterialBarcodeScannerBuilderWrapper</returntype>
+            <parameter>
+                <name>text</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+        <method>
+            <name>IsInitialized</name>
+            <comment></comment>
+            <returntype>boolean</returntype>
+        </method>
+        <method>
+            <name>Initialize</name>
+            <comment></comment>
+            <returntype>de.donmanfred.MaterialBarcodeScannerBuilderWrapper</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+            <parameter>
+                <name>EventName</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+        <method>
+            <name>withFrontfacingCamera</name>
+            <comment>Makes the barcode scanner use camera facing front</comment>
+            <returntype>de.donmanfred.MaterialBarcodeScannerBuilderWrapper</returntype>
+        </method>
+        <method>
+            <name>build</name>
+            <comment>Build a ready to use MaterialBarcodeScanner
+Return type: @return:A ready to use MaterialBarcodeScanner</comment>
+            <returntype>com.edwardvanraak.materialbarcodescanner.MaterialBarcodeScanner</returntype>
+        </method>
+        <method>
+            <name>BleepEnabled</name>
+            <comment>Enables or disables a bleep sound whenever a barcode is scanned</comment>
+            <returntype>de.donmanfred.MaterialBarcodeScannerBuilderWrapper</returntype>
+            <parameter>
+                <name>enabled</name>
+                <type>boolean</type>
+            </parameter>
+        </method>
+        <method>
+            <name>FlashLightEnabledByDefault</name>
+            <comment>Shows a text message at the top of the barcode scanner</comment>
+            <returntype>de.donmanfred.MaterialBarcodeScannerBuilderWrapper</returntype>
+        </method>
+        <method>
+            <name>CameraFacing</name>
+            <comment>Either CameraSource.CAMERA_FACING_FRONT or CameraSource.CAMERA_FACING_BACK
+cameraFacing: </comment>
+            <returntype>de.donmanfred.MaterialBarcodeScannerBuilderWrapper</returntype>
+            <parameter>
+                <name>cameraFacing</name>
+                <type>int</type>
+            </parameter>
+        </method>
+        <designerProperty>key:Checked, displayname:Checked, defaultvalue:False, fieldtype:Boolean</designerProperty>
+    </class>
+    <class>
+        <name>de.donmanfred.MaterialBarcodeScannerWrapper</name>
+        <shortname>BarcodeScanner</shortname>
+        <objectwrapper>com.edwardvanraak.materialbarcodescanner.MaterialBarcodeScanner</objectwrapper>
+        <owner>process</owner>
+        <method>
+            <name>startScan</name>
+            <comment>Start a scan for a barcode
+
+ This opens a new activity with the parameters provided by the MaterialBarcodeScannerBuilder</comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+        </method>
+        <method>
+            <name>IsInitialized</name>
+            <comment></comment>
+            <returntype>boolean</returntype>
+        </method>
+        <method>
+            <name>Initialize</name>
+            <comment></comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+            <parameter>
+                <name>EventName</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+    </class>
+    <version>1.0</version>
+    <author>DonManfred (wrapper)</author>
+    <dependsOn>google-play-services</dependsOn>
+    <dependsOn>android-support-v4</dependsOn>
+    <dependsOn>android-support-v7-appcompat</dependsOn>
+</root>

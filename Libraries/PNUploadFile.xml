@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <doclet-version-NOT-library-version>1.04</doclet-version-NOT-library-version>
+    <class>
+        <name>com.pejmannikravan.uploadfile.PNUploadFile</name>
+        <shortname>PNUploadFile</shortname>
+        <owner>process</owner>
+        <event>OnFileUploaded(ServerMessage As String,Tag As Object) 'Payami ke baadAz payan amaliat az PHP Echo mishe</event>
+        <event>OnError(ErrorMessage As String,Tag As Object) 'Vaghti upload ba Error movajeh shod</event>
+        <permission>android.permission.INTERNET</permission>
+        <method>
+            <name>Initialize</name>
+            <comment></comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>Ba</name>
+                <type>anywheresoftware.b4a.BA</type>
+            </parameter>
+            <parameter>
+                <name>EventName</name>
+                <type>java.lang.String</type>
+            </parameter>
+        </method>
+        <method>
+            <name>CancellAll</name>
+            <comment>لغو همه آپلود ها</comment>
+            <returntype>void</returntype>
+        </method>
+        <method>
+            <name>StartUpload</name>
+            <comment>مثال:
+Method: POST OR "" for Default
+ENCTYPE: multipart/form-data OR "" for Default
+FileAddress: fileAddress for upload
+URL: PHP upload URL
+Name: e.x  type="file" name="bill" in HTML,  bill is Name here
+Tag: a Tag for get in Events OR ""
+ 
+ مثال کد:
+ &lt;code&gt;PNUpload.StartUpload("","",File.Combine(File.DirRootExternal,"1.jpg"), _ 
+ "http://pejmann.cloudsite.ir/app/upload.php","file_name",1)&lt;/code&gt;</comment>
+            <returntype>void</returntype>
+            <parameter>
+                <name>Method</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <parameter>
+                <name>ENCTYPE</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <parameter>
+                <name>FileAddress</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <parameter>
+                <name>URL</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <parameter>
+                <name>Name</name>
+                <type>java.lang.String</type>
+            </parameter>
+            <parameter>
+                <name>Tag</name>
+                <type>java.lang.Object</type>
+            </parameter>
+        </method>
+        <field>
+            <name>ABOUT</name>
+            <comment>نسخه 1.0
+ توسعه دهنده: پژمان نیکروان
+ &lt;code&gt;@CafeToseeh&lt;/code&gt;</comment>
+            <returntype>java.lang.String</returntype>
+        </field>
+    </class>
+    <version>1.0</version>
+    <author>pejman nikravan</author>
+</root>
