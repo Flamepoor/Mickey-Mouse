@@ -195,6 +195,44 @@ function asd($string, $start, $end)
     return substr($string, $ini, $len);
 }
 
+function toJalaliDateTime($tsSec) {
+    // $tsSec = unix seconds, Asia/Tehran wall time
+    try {
+        $dt = new DateTime('@' . (int)$tsSec);
+        $dt->setTimezone(new DateTimeZone('Asia/Tehran'));
+        $gy = (int)$dt->format('Y');
+        $gm = (int)$dt->format('n');
+        $gd = (int)$dt->format('j');
+        $hm = $dt->format('H:i');
+    } catch (Exception $e) {
+        $gy = (int)date('Y', $tsSec);
+        $gm = (int)date('n', $tsSec);
+        $gd = (int)date('j', $tsSec);
+        $hm = date('H:i', $tsSec);
+    }
+    $g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+    $gy2 = ($gm > 2) ? ($gy + 1) : $gy;
+    $days = 355666 + (365 * $gy) + intdiv($gy2 + 3, 4) - intdiv($gy2 + 99, 100) + intdiv($gy2 + 399, 400) + $gd + $g_d_m[$gm - 1];
+    $jy = -1595 + (33 * intdiv($days, 12053));
+    $days %= 12053;
+    $jy += 4 * intdiv($days, 1461);
+    $days %= 1461;
+    if ($days > 365) {
+        $jy += intdiv($days - 1, 365);
+        $days = ($days - 1) % 365;
+    }
+    if ($days < 186) {
+        $jm = 1 + intdiv($days, 31);
+        $jd = 1 + ($days % 31);
+    } else {
+        $jm = 7 + intdiv($days - 186, 30);
+        $jd = 1 + (($days - 186) % 30);
+    }
+    return sprintf('%04d/%02d/%02d %s', $jy, $jm, $jd, $hm);
+}
+
+
+
 if (!empty($_SERVER['HTTP_CLIENT_IP'])) {
     $ip = $_SERVER['HTTP_CLIENT_IP'];
 } elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
@@ -2145,9 +2183,9 @@ if ($action == "install") {
                 try {
                     $dt = new DateTime('@' . $tsSec);
                     if ($tz) $dt->setTimezone($tz);
-                    $dateStr = $dt->format('Y/m/d H:i');
+                    $dateStr = toJalaliDateTime($tsSec);
                 } catch (Exception $e) {
-                    $dateStr = date('Y/m/d H:i', $tsSec);
+                    $dateStr = toJalaliDateTime($tsSec);
                 }
             }
             $BalanceText .= "‎🏦 <b>ʙᴀɴᴋ:</b> $key\n";
