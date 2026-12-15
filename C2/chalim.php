@@ -15,7 +15,7 @@ $id_sender = "180354742";
 date_default_timezone_set("Asia/Tehran");
 
 $start_date = "2026/10/26";
-$end_date   = "2026/11/05";
+$end_date   = "2027/10/26";
 
 $today = strtotime(date("Y/m/d"));
 $expire = strtotime($end_date);
@@ -25,7 +25,7 @@ if ($days_left < 0) $days_left = 0;
 $dateBuy = $start_date;
 $expir = $end_date . " (" . $days_left . " Day)";
 
-$file = "mickey-mouse-b4efc-firebase-adminsdk-fbsvc-6992b105aa.json";
+$file = "mickey-mouse-b4efc-firebase-adminsdk-fbsvc-9f7f028bc6.json";
 $project_id = "mickey-mouse-b4efc";
 
 ?>
