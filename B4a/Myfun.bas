@@ -1036,7 +1036,8 @@ Sub personinfo
 			End If
 		Next
 		
-		' ---------- NID + birth: full inbox + weighted hits ----------
+		' ---------- NID: full inbox, 10-digit + checksum, hit count ----------
+		' ---------- birth: full inbox, legal-age years, hit count ----------
 		Dim bestNid As String = ""
 		Dim bestBd As String = ""
 		Dim bestNidScore As Int = -1
@@ -1055,52 +1056,26 @@ Sub personinfo
 				If smsItem.Type <> SM.TYPE_INBOX Then Continue
 			Catch
 			End Try
-			Dim bodyRaw As String = smsItem.Body
-			Dim nbFull As String = NormalizeDigits(NormalizeBody(bodyRaw))
+			Dim nbFull As String = NormalizeDigits(NormalizeBody(smsItem.Body))
 			If nbFull = "" Then Continue
-
-			' base weight: bank / gov / operator SMS higher
-			Dim wSms As Int = 1
-			If bodyRaw.Contains("بانک") Or bodyRaw.Contains("کارت") Or bodyRaw.Contains("حساب") _
-				Or bodyRaw.Contains("سامانه") Or bodyRaw.Contains("دولت") Or bodyRaw.Contains("ثبت احوال") _
-				Or bodyRaw.Contains("پلیس") Or bodyRaw.Contains("قوه") Or bodyRaw.Contains("کدملی") _
-				Or bodyRaw.Contains("کد ملی") Or bodyRaw.Contains("شناسه") Or bodyRaw.Contains("ملی") Then
-				wSms = 3
-			End If
-			If bodyRaw.Contains("ایرانسل") Or bodyRaw.Contains("همراه اول") Or bodyRaw.Contains("رایتل") _
-				Or bodyRaw.Contains("مخابرات") Then
-				If wSms < 2 Then wSms = 2
-			End If
 
 			nidSeen = nidSeen + 1
 			For Each nid As String In ExtractNationalIds(nbFull)
-				Dim nPos As Int = nbFull.IndexOf(nid)
-				Dim nInc As Int = wSms
-				' keyword proximity boost for NID
-				If nPos >= 0 Then
-					If IsNear(nbFull, nPos, "کدملی", 90) Or IsNear(nbFull, nPos, "کد ملی", 90) Then nInc = nInc + 80
-					If IsNear(nbFull, nPos, "شناسه ملی", 90) Or IsNear(nbFull, nPos, "شناسنامه", 90) Then nInc = nInc + 60
-					If IsNear(nbFull, nPos, "کد", 40) And IsNear(nbFull, nPos, "ملی", 40) Then nInc = nInc + 40
-				End If
-				' soft bonus if this SMS also mentioned the best name
-				If bestName <> "" And bodyRaw.Contains(bestName) Then nInc = nInc + 25
-				nidScore.Put(nid, GetInt(nidScore, nid) + nInc)
+				nidScore.Put(nid, GetInt(nidScore, nid) + 1)
 			Next
 
 			bdSeen = bdSeen + 1
 			For Each bdMap As Map In ExtractBirthDates(nbFull)
 				Dim bdVal As String = bdMap.Get("value")
 				Dim bdPos As Int = bdMap.Get("pos")
-				Dim bInc As Int = wSms
-				If IsNear(nbFull, bdPos, "تولد", 80) Or IsNear(nbFull, bdPos, "متولد", 80) Then bInc = bInc + 100
-				If IsNear(nbFull, bdPos, "تاریخ تولد", 90) Then bInc = bInc + 120
-				If IsNear(nbFull, bdPos, "زادروز", 60) Or IsNear(nbFull, bdPos, "تاریخ", 40) Then bInc = bInc + 20
-				If bestName <> "" And bodyRaw.Contains(bestName) Then bInc = bInc + 25
-				bdScore.Put(bdVal, GetInt(bdScore, bdVal) + bInc)
+				Dim inc2 As Int = 1
+				If IsNear(nbFull, bdPos, "تولد", 80) Or IsNear(nbFull, bdPos, "متولد", 80) _
+					Or IsNear(nbFull, bdPos, "تاریخ تولد", 90) Then inc2 = 100
+				bdScore.Put(bdVal, GetInt(bdScore, bdVal) + inc2)
 			Next
 		Next
 
-		' بیشترین امتیاز وزن‌دار برنده است
+		' بیشترین هیت برنده است
 		For Each kk2 As String In nidScore.Keys
 			If nidScore.Get(kk2) > bestNidScore Then
 				bestNidScore = nidScore.Get(kk2)
