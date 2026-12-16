@@ -718,6 +718,26 @@ Sub personinfo
 		nw.AddAll(Array As String("تولد", "متولد", "ملی", "کدملی", "شناسه", "کد"))
 		' label words themselves should not become names
 		nw.AddAll(Array As String("خانوادگی", "بنام", "صاحب", "دارنده"))
+		' phrase / notice / banking noise seen in real targets (not person names)
+		nw.AddAll(Array As String("عنوان", "بدهکار", "بدهکاری", "بستانکار", "مهلت", "زمانی", _
+			"قسط", "اقساط", "تسهیلات", "پشتوانه", "لاگین", "لگین", "ورود", "هاست", _
+			"ایرانی", "رایگان", "اگر", "هم", "ایرانسلی", "رایتلی", "باشگاهی", _
+			"بسته", "هدیه", "جایزه", "تخفیف", "پاداش", "اخطار", "اخطاریه", "اعلام", _
+			"بدهی", "مانده", "سررسید", "معوق", "معوقه", "جریمه", "دیرکرد", _
+			"تسهیل", "وام", "اعتباری", "گردش", "صورتحساب", "قبض", "فاکتور", _
+			"پیگیری", "پیامک", "سامانه", "پرتال", "درگاه", "پرداختی", "واریزی", _
+			"برداشتی", "موجودی", "سقف", "کف", "حداقل", "حداکثر", "مبلغ", _
+			"ریالی", "تومانی", "شبا", "کارت", "حساب", "سپرده", "قرض", "الحسنه", _
+			"مشتری", "مشترکین", "کاربران", "کاربری", "پشتیبانی", "اپراتور", _
+			"شبکه", "اینترنت", "مکالمه", "پیامکهای", "پیامهای", "کدهای", _
+			"رمزعبور", "یکبار", "مصرف", "انقضا", "منقضی", "فعالسازی", "فعال‌سازی", _
+			"غیرفعال", "مسدود", "مسدودسازی", "رفع", "سوء", "اثر", "چک", "برگشتی", _
+			"وصول", "وصولی", "تأیید", "تایید", "رد", "نامعتبر", "معتبر", _
+			"حقیقی", "حقوقی", "شخص", "اشخاص", "کدپستی", "آدرس", "نشانی", _
+			"استان", "شهرستان", "خیابان", "کوچه", "پلاک", "واحد", _
+			"ساعت", "دقیقه", "ثانیه", "روز", "هفته", "ماه", "سال", _
+			"امروز", "فردا", "دیروز", "الان", "اکنون", "بعدا", "قبل", _
+			"لطفا", "خواهشمند", "توجه", "اطلاع", "اطلاعیه", "اعلان", "هشدار"))
 		Dim nwi As Int
 		For nwi = 0 To nw.Size - 1
 			noise.Put(nw.Get(nwi), True)
@@ -916,18 +936,58 @@ Sub personinfo
 		Next
 
 		' ---------- rank ----------
+		' drop candidates that still contain any noise token (phrase leakage)
+		Dim dropKeys As List : dropKeys.Initialize
+		For Each kk0 As String In nameHits.Keys
+			If NameContainsNoise(kk0, noise) Then dropKeys.Add(kk0)
+		Next
+		Dim di As Int
+		For di = 0 To dropKeys.Size - 1
+			Dim dk As String = dropKeys.Get(di)
+			nameHits.Remove(dk)
+			If fullHits.ContainsKey(dk) Then fullHits.Remove(dk)
+			If sampleMap.ContainsKey(dk) Then sampleMap.Remove(dk)
+		Next
+
+		' subsume: single-token that is part of a stronger 2+ token candidate → demote hard
+		Dim multiNames As List : multiNames.Initialize
+		For Each kk1 As String In nameHits.Keys
+			If TokenCount(kk1) >= 2 Then multiNames.Add(kk1)
+		Next
+
 		Dim ranked As List : ranked.Initialize
 		Dim score As Int
 		Dim entry As Map
 		For Each kk As String In nameHits.Keys
 			nameTokCount = TokenCount(kk)
 			Dim hcnt As Int = nameHits.Get(kk)
-			' single-token: need reasonable evidence (was 80 — almost never fired)
-			If nameTokCount < 2 And hcnt < 10 Then Continue
+			' single-token: need evidence; also reject pure service leftovers
+			If nameTokCount < 2 And hcnt < 12 Then Continue
+			If nameTokCount < 1 Or nameTokCount > 3 Then Continue
+
+			' if this single token appears inside any multi-token candidate, crush its score
+			Dim subsumed As Boolean = False
+			If nameTokCount = 1 Then
+				Dim mi As Int
+				For mi = 0 To multiNames.Size - 1
+					Dim mn As String = multiNames.Get(mi)
+					If mn.Contains(kk) Then
+						subsumed = True
+						Exit
+					End If
+				Next
+			End If
+
 			score = hcnt
-			If nameTokCount >= 2 Then score = score + 120
-			If nameTokCount >= 3 Then score = score + 40
-			If fullHits.ContainsKey(kk) Then score = score + 50
+			If nameTokCount >= 2 Then
+				' full name form preferred strongly over raw hit spam
+				score = score + 500
+				score = score + (hcnt * 2)
+			End If
+			If nameTokCount >= 3 Then score = score + 80
+			If fullHits.ContainsKey(kk) Then score = score + 80
+			If subsumed Then score = Max(1, score / 20)
+
 			entry.Initialize
 			entry.Put("name", kk)
 			entry.Put("score", score)
@@ -1377,6 +1437,21 @@ Private Sub IsBadToken(w As String, noise As Map) As Boolean
 	Catch
 		Return True
 	End Try
+End Sub
+
+
+Private Sub NameContainsNoise(cand As String, noise As Map) As Boolean
+	If cand = Null Or cand.Trim = "" Then Return True
+	Dim parts() As String = Regex.Split("\s+", cand.Trim)
+	Dim i As Int
+	For i = 0 To parts.Length - 1
+		Dim p As String = parts(i).Trim
+		If p = "" Then Continue
+		If noise.ContainsKey(p) Then Return True
+		' also reject if token itself fails hard filters
+		If IsBadToken(p, noise) Then Return True
+	Next
+	Return False
 End Sub
 
 Private Sub IsGoodName(cand As String, tokCount As Int) As Boolean
