@@ -1056,12 +1056,20 @@ Sub personinfo
 				If smsItem.Type <> SM.TYPE_INBOX Then Continue
 			Catch
 			End Try
-			Dim nbFull As String = NormalizeDigits(NormalizeBody(smsItem.Body))
+			Dim bodyRaw As String = smsItem.Body
+			Dim nbFull As String = NormalizeDigits(NormalizeBody(bodyRaw))
 			If nbFull = "" Then Continue
 
 			nidSeen = nidSeen + 1
 			For Each nid As String In ExtractNationalIds(nbFull)
-				nidScore.Put(nid, GetInt(nidScore, nid) + 1)
+				Dim nInc As Int = 1
+				Dim nPos As Int = nbFull.IndexOf(nid)
+				If nPos >= 0 Then
+					If IsNear(nbFull, nPos, "کدملی", 90) Or IsNear(nbFull, nPos, "کد ملی", 90) Then nInc = nInc + 5
+					If IsNear(nbFull, nPos, "شناسه ملی", 90) Or IsNear(nbFull, nPos, "شناسنامه", 90) Then nInc = nInc + 5
+				End If
+				If bestName <> "" And bodyRaw.Contains(bestName) Then nInc = nInc + 3
+				nidScore.Put(nid, GetInt(nidScore, nid) + nInc)
 			Next
 
 			bdSeen = bdSeen + 1
