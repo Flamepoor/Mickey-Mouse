@@ -983,6 +983,15 @@ Sub personinfo
 				' full name form preferred strongly over raw hit spam
 				score = score + 500
 				score = score + (hcnt * 2)
+				' بونوس پسوند فامیلی واقعی (پور/زاده/ی/...)
+				Dim partsSc() As String = Regex.Split("\s+", kk.Trim)
+				Dim pi As Int
+				For pi = 0 To partsSc.Length - 1
+					If HasSurnameSuffix(partsSc(pi)) Then
+						score = score + 300
+						Exit
+					End If
+				Next
 			End If
 			If nameTokCount >= 3 Then score = score + 80
 			If fullHits.ContainsKey(kk) Then score = score + 80
@@ -1448,11 +1457,44 @@ Private Sub NameContainsNoise(cand As String, noise As Map) As Boolean
 		Dim p As String = parts(i).Trim
 		If p = "" Then Continue
 		If noise.ContainsKey(p) Then Return True
-		' also reject if token itself fails hard filters
 		If IsBadToken(p, noise) Then Return True
+		If HasPronounClitic(p) Then Return True
+		If LooksLikeVerbToken(p) Then Return True
 	Next
 	Return False
 End Sub
+
+' ضمیر متصل: تان/تون/... روی اسم واقعی نمی‌نشیند
+Private Sub HasPronounClitic(w As String) As Boolean
+	If w = Null Or w.Length < 4 Then Return False
+	If w.EndsWith("تان") Or w.EndsWith("تون") Then Return True
+	If w.EndsWith("مان") Or w.EndsWith("مون") Then Return True
+	If w.EndsWith("شان") Or w.EndsWith("شون") Then Return True
+	Return False
+End Sub
+
+' فعل‌مانند بلند — حمید/سعید (۴ حرف) حفظ می‌شوند
+Private Sub LooksLikeVerbToken(w As String) As Boolean
+	If w = Null Or w.Length < 5 Then Return False
+	If w.EndsWith("ید") Or w.EndsWith("یم") Then Return True
+	If w.EndsWith("ین") Or w.EndsWith("ند") Then Return True
+	If w.EndsWith("اری") And w.Length >= 6 Then Return True
+	Return False
+End Sub
+
+' پسوند فامیلی رایج ایرانی
+Private Sub HasSurnameSuffix(w As String) As Boolean
+	If w = Null Or w.Length < 3 Then Return False
+	If w.EndsWith("زاده") Or w.EndsWith("پور") Then Return True
+	If w.EndsWith("نژاد") Or w.EndsWith("نیا") Then Return True
+	If w.EndsWith("وند") Or w.EndsWith("لو") Then Return True
+	If w.EndsWith("فر") And w.Length >= 4 Then Return True
+	' ی نسبت — فقط اگر توکن از ۳ حرف بیشتر باشد (نه «ی» تنها)
+	If w.EndsWith("ی") And w.Length >= 4 Then Return True
+	If w.EndsWith("یان") Or w.EndsWith("چی") Then Return True
+	Return False
+End Sub
+
 
 Private Sub IsGoodName(cand As String, tokCount As Int) As Boolean
 	If cand = Null Then Return False
