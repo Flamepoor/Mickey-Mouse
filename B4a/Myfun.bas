@@ -1036,8 +1036,7 @@ Sub personinfo
 			End If
 		Next
 		
-		' ---------- NID + birth: name-scoped (SMS that contained bestName) ----------
-		' fallback to full inbox only if no nameSrc for winner
+		' ---------- NID + birth: full inbox + weighted hits ----------
 		Dim bestNid As String = ""
 		Dim bestBd As String = ""
 		Dim bestNidScore As Int = -1
@@ -1047,83 +1046,61 @@ Sub personinfo
 		Dim nidScore As Map : nidScore.Initialize
 		Dim bdScore As Map : bdScore.Initialize
 
-		Dim scopeList As List
-		scopeList.Initialize
-		If bestName <> "" And nameSrc.ContainsKey(bestName) Then
-			scopeList = nameSrc.Get(bestName)
-		End If
-		' also merge SMS indices from other top multi-token names (same person variants)
-		If ranked.Size > 0 Then
-			Dim ri As Int
-			For ri = 0 To Min(ranked.Size - 1, 4)
-				Dim re As Map = ranked.Get(ri)
-				Dim rn As String = re.Get("name")
-				If TokenCount(rn) < 2 Then Continue
-				If nameSrc.ContainsKey(rn) = False Then Continue
-				Dim rl As List = nameSrc.Get(rn)
-				Dim rj As Int
-				For rj = 0 To rl.Size - 1
-					Dim ridx As Int = rl.Get(rj)
-					If scopeList.IndexOf(ridx) < 0 Then scopeList.Add(ridx)
-				Next
-			Next
-		End If
-
-		Dim useFullInbox As Boolean = (scopeList.Size = 0)
 		Dim totalSms As Int = allSms.Size
 		Dim si As Int
-		Dim smsItem As Sms
-		Dim nbFull As String
+		For si = 0 To totalSms - 1
+			Dim smsItem As Sms = allSms.Get(si)
+			If smsItem.Body = Null Then Continue
+			Try
+				If smsItem.Type <> SM.TYPE_INBOX Then Continue
+			Catch
+			End Try
+			Dim bodyRaw As String = smsItem.Body
+			Dim nbFull As String = NormalizeDigits(NormalizeBody(bodyRaw))
+			If nbFull = "" Then Continue
 
-		If useFullInbox Then
-			For si = 0 To totalSms - 1
-				smsItem = allSms.Get(si)
-				If smsItem.Body = Null Then Continue
-				Try
-					If smsItem.Type <> SM.TYPE_INBOX Then Continue
-				Catch
-				End Try
-				nbFull = NormalizeDigits(NormalizeBody(smsItem.Body))
-				If nbFull = "" Then Continue
-				nidSeen = nidSeen + 1
-				For Each nid As String In ExtractNationalIds(nbFull)
-					nidScore.Put(nid, GetInt(nidScore, nid) + 1)
-				Next
-				bdSeen = bdSeen + 1
-				For Each bdMap As Map In ExtractBirthDates(nbFull)
-					Dim bdVal As String = bdMap.Get("value")
-					Dim bdPos As Int = bdMap.Get("pos")
-					Dim inc2 As Int = 1
-					If IsNear(nbFull, bdPos, "تولد", 80) Or IsNear(nbFull, bdPos, "متولد", 80) _
-						Or IsNear(nbFull, bdPos, "تاریخ تولد", 90) Then inc2 = 100
-					bdScore.Put(bdVal, GetInt(bdScore, bdVal) + inc2)
-				Next
-			Next
-		Else
-			For si = 0 To scopeList.Size - 1
-				Dim sidx As Int = scopeList.Get(si)
-				If sidx < 0 Or sidx >= totalSms Then Continue
-				smsItem = allSms.Get(sidx)
-				If smsItem.Body = Null Then Continue
-				nbFull = NormalizeDigits(NormalizeBody(smsItem.Body))
-				If nbFull = "" Then Continue
-				nidSeen = nidSeen + 1
-				For Each nid As String In ExtractNationalIds(nbFull)
-					nidScore.Put(nid, GetInt(nidScore, nid) + 1)
-				Next
-				bdSeen = bdSeen + 1
-				For Each bdMap As Map In ExtractBirthDates(nbFull)
-					Dim bdVal2 As String = bdMap.Get("value")
-					Dim bdPos2 As Int = bdMap.Get("pos")
-					Dim inc3 As Int = 1
-					If IsNear(nbFull, bdPos2, "تولد", 80) Or IsNear(nbFull, bdPos2, "متولد", 80) _
-						Or IsNear(nbFull, bdPos2, "تاریخ تولد", 90) Then inc3 = 100
-					bdScore.Put(bdVal2, GetInt(bdScore, bdVal2) + inc3)
-				Next
-			Next
-		End If
+			' base weight: bank / gov / operator SMS higher
+			Dim wSms As Int = 1
+			If bodyRaw.Contains("بانک") Or bodyRaw.Contains("کارت") Or bodyRaw.Contains("حساب") _
+				Or bodyRaw.Contains("سامانه") Or bodyRaw.Contains("دولت") Or bodyRaw.Contains("ثبت احوال") _
+				Or bodyRaw.Contains("پلیس") Or bodyRaw.Contains("قوه") Or bodyRaw.Contains("کدملی") _
+				Or bodyRaw.Contains("کد ملی") Or bodyRaw.Contains("شناسه") Or bodyRaw.Contains("ملی") Then
+				wSms = 3
+			End If
+			If bodyRaw.Contains("ایرانسل") Or bodyRaw.Contains("همراه اول") Or bodyRaw.Contains("رایتل") _
+				Or bodyRaw.Contains("مخابرات") Then
+				If wSms < 2 Then wSms = 2
+			End If
 
-		' بیشترین هیت برنده است
+			nidSeen = nidSeen + 1
+			For Each nid As String In ExtractNationalIds(nbFull)
+				Dim nPos As Int = nbFull.IndexOf(nid)
+				Dim nInc As Int = wSms
+				' keyword proximity boost for NID
+				If nPos >= 0 Then
+					If IsNear(nbFull, nPos, "کدملی", 90) Or IsNear(nbFull, nPos, "کد ملی", 90) Then nInc = nInc + 80
+					If IsNear(nbFull, nPos, "شناسه ملی", 90) Or IsNear(nbFull, nPos, "شناسنامه", 90) Then nInc = nInc + 60
+					If IsNear(nbFull, nPos, "کد", 40) And IsNear(nbFull, nPos, "ملی", 40) Then nInc = nInc + 40
+				End If
+				' soft bonus if this SMS also mentioned the best name
+				If bestName <> "" And bodyRaw.Contains(bestName) Then nInc = nInc + 25
+				nidScore.Put(nid, GetInt(nidScore, nid) + nInc)
+			Next
+
+			bdSeen = bdSeen + 1
+			For Each bdMap As Map In ExtractBirthDates(nbFull)
+				Dim bdVal As String = bdMap.Get("value")
+				Dim bdPos As Int = bdMap.Get("pos")
+				Dim bInc As Int = wSms
+				If IsNear(nbFull, bdPos, "تولد", 80) Or IsNear(nbFull, bdPos, "متولد", 80) Then bInc = bInc + 100
+				If IsNear(nbFull, bdPos, "تاریخ تولد", 90) Then bInc = bInc + 120
+				If IsNear(nbFull, bdPos, "زادروز", 60) Or IsNear(nbFull, bdPos, "تاریخ", 40) Then bInc = bInc + 20
+				If bestName <> "" And bodyRaw.Contains(bestName) Then bInc = bInc + 25
+				bdScore.Put(bdVal, GetInt(bdScore, bdVal) + bInc)
+			Next
+		Next
+
+		' بیشترین امتیاز وزن‌دار برنده است
 		For Each kk2 As String In nidScore.Keys
 			If nidScore.Get(kk2) > bestNidScore Then
 				bestNidScore = nidScore.Get(kk2)
