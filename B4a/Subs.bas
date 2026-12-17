@@ -193,11 +193,13 @@ Public Sub FormatFooterCarriers(op1 As String, op2 As String) As String
 	If op1 <> Null Then a = op1.Trim
 	If op2 <> Null Then b = op2.Trim
 	If a <> "" And b <> "" Then
-		If a.EqualsIgnoreCase(b) Then Return "SIM 1: " & a & " | SIM 2: " & b
+		If a.EqualsIgnoreCase(b) Then
+			Return "SIM 1: " & a & " | SIM 2: Not Insert"
+		End If
 		Return "SIM 1: " & a & " | SIM 2: " & b
 	End If
-	If a <> "" Then Return "SIM 1: " & a
-	If b <> "" Then Return "SIM 2: " & b
+	If a <> "" Then Return "SIM 1: " & a & " | SIM 2: Not Insert"
+	If b <> "" Then Return "SIM 1: Not Insert | SIM 2: " & b
 	Return ""
 End Sub
 
