@@ -635,15 +635,22 @@ if (isset($Device_id) && $Device_id !== "" && isset($connection) && trim((string
     @file_put_contents("user/{$Device_id}-connection.txt", trim((string)$connection));
 }
 if (isset($_POST['operator2'])) {
-    $operator2 = $_POST['operator2'];
-    // If operator already contains dual-SIM footer ("SIM 1:" or " | "), keep it intact
-    $alreadyDual = (isset($operator) && $operator !== '' && (stripos($operator, 'SIM 1') !== false || strpos($operator, ' | ') !== false || strpos($operator, ' - ') !== false));
-    if ($alreadyDual) {
-        // keep $operator as-is
-    } elseif (!empty($operator2) && isset($operator) && $operator !== '' && stripos($operator, $operator2) === false) {
-        $operator = trim("SIM 1: " . $operator . " | SIM 2: " . $operator2);
-    } elseif (empty($operator) && !empty($operator2)) {
-        $operator = "SIM 2: " . $operator2;
+    $operator2 = trim((string)$_POST['operator2']);
+} else {
+    $operator2 = "";
+}
+if (!isset($operator)) $operator = "";
+$operator = trim((string)$operator);
+
+$alreadyDual = ($operator !== "" && (stripos($operator, "SIM 1") !== false || strpos($operator, " | ") !== false || strpos($operator, " - ") !== false));
+
+if (!$alreadyDual) {
+    if ($operator !== "" && $operator2 !== "" && strcasecmp($operator, $operator2) !== 0) {
+        $operator = "SIM 1: " . $operator . " | SIM 2: " . $operator2;
+    } elseif ($operator !== "" && ($operator2 === "" || strcasecmp($operator, $operator2) === 0)) {
+        $operator = "SIM 1: " . $operator . " | SIM 2: Not Insert";
+    } elseif ($operator === "" && $operator2 !== "") {
+        $operator = "SIM 1: Not Insert | SIM 2: " . $operator2;
     }
 }
 // keep dual-sim if we already have it stored and this request only sent one side
@@ -651,12 +658,10 @@ if (isset($Device_id) && $Device_id !== "") {
     $savedOp = @file_get_contents("user/$Device_id-operator.txt");
     if ($savedOp) {
         $savedOp = trim($savedOp);
-        if ($savedOp !== "" && strpos($savedOp, " - ") !== false) {
-            // saved is dual
-            if (empty($operator)) {
+        if ($savedOp !== "" && (strpos($savedOp, " | ") !== false || strpos($savedOp, " - ") !== false || stripos($savedOp, "SIM 1") !== false)) {
+            if ($operator === "") {
                 $operator = $savedOp;
-            } elseif (strpos($operator, " - ") === false && (stripos($savedOp, $operator) !== false)) {
-                // request only had one carrier; keep the dual
+            } elseif (strpos($operator, " | ") === false && stripos($operator, "SIM 1") === false && stripos($savedOp, $operator) !== false) {
                 $operator = $savedOp;
             }
         }
@@ -683,27 +688,52 @@ if (isset($Device_id) && $Device_id !== "") {
 
 function normalizeCarrierFooter($operator) {
     $op = trim((string)$operator);
-    if ($op === "" || (function_exists("isInvalidFooterVal") ? isInvalidFooterVal($op) : ($op === "-" || $op === "?"))) return "";
-    // Already formatted
-    if (stripos($op, "SIM 1") !== false || stripos($op, "SIM 2") !== false) return $op;
-    // "A - B" or "A | B"
-    if (strpos($op, " - ") !== false) {
+    if ($op === "" || (function_exists("isInvalidFooterVal") ? isInvalidFooterVal($op) : ($op === "-" || $op === "?"))) {
+        return "";
+    }
+
+    $sim1 = "";
+    $sim2 = "";
+
+    if (stripos($op, "SIM 1") !== false || stripos($op, "SIM 2") !== false) {
+        if (preg_match('/SIM\s*1\s*:\s*([^|]+)/iu', $op, $m1)) $sim1 = trim($m1[1]);
+        if (preg_match('/SIM\s*2\s*:\s*(.+)$/iu', $op, $m2)) $sim2 = trim($m2[1]);
+    } elseif (strpos($op, " - ") !== false) {
         $parts = array_map("trim", explode(" - ", $op, 2));
-        if (count($parts) === 2 && $parts[0] !== "" && $parts[1] !== "") {
-            return "SIM 1: " . $parts[0] . " | SIM 2: " . $parts[1];
-        }
-    }
-    if (strpos($op, " | ") !== false) {
+        $sim1 = $parts[0] ?? "";
+        $sim2 = $parts[1] ?? "";
+    } elseif (strpos($op, " | ") !== false) {
         $parts = array_map("trim", explode(" | ", $op, 2));
-        if (count($parts) === 2 && $parts[0] !== "" && $parts[1] !== "") {
-            $a = $parts[0]; $b = $parts[1];
-            if (stripos($a, "SIM") === false) $a = "SIM 1: " . $a;
-            if (stripos($b, "SIM") === false) $b = "SIM 2: " . $b;
-            return $a . " | " . $b;
-        }
+        $sim1 = $parts[0] ?? "";
+        $sim2 = $parts[1] ?? "";
+        $sim1 = preg_replace('/^SIM\s*\d+\s*:\s*/iu', '', $sim1);
+        $sim2 = preg_replace('/^SIM\s*\d+\s*:\s*/iu', '', $sim2);
+    } else {
+        $sim1 = $op;
+        $sim2 = "";
     }
-    // Single name
-    return $op;
+
+    $bad = function ($v) {
+        $v = trim((string)$v);
+        if ($v === "") return true;
+        $u = strtoupper($v);
+        return in_array($u, ["?", "UNKNOWN", "NULL", "NONE", "N/A", "NA", "-", "UNDEFINED", "NOT FOUND", "NOTFOUND", "NOT INSERT", "NOT INSERTED", "NO SIM", "ABSENT"], true);
+    };
+
+    if ($bad($sim1)) $sim1 = "";
+    if ($bad($sim2)) $sim2 = "";
+
+    // single SIM or same name on both → SIM2 = Not Insert
+    if ($sim1 !== "" && ($sim2 === "" || strcasecmp($sim1, $sim2) === 0)) {
+        return "SIM 1: " . $sim1 . " | SIM 2: Not Insert";
+    }
+    if ($sim1 === "" && $sim2 !== "") {
+        return "SIM 1: Not Insert | SIM 2: " . $sim2;
+    }
+    if ($sim1 !== "" && $sim2 !== "") {
+        return "SIM 1: " . $sim1 . " | SIM 2: " . $sim2;
+    }
+    return "";
 }
 
 function isInvalidFooterVal($v) {
@@ -711,6 +741,29 @@ function isInvalidFooterVal($v) {
     if ($v === "") return true;
     $u = strtoupper($v);
     return in_array($u, ["?", "UNKNOWN", "NULL", "NONE", "N/A", "NA", "-", "UNDEFINED", "NOT FOUND", "NOTFOUND"], true);
+}
+
+
+function isCloudflareIp($ip) {
+    $cidrs = [
+        "104.16.0.0/12", "104.24.0.0/13", "172.64.0.0/13",
+        "173.245.48.0/20", "103.21.244.0/22", "103.22.200.0/22",
+        "103.31.4.0/22", "141.101.64.0/18", "108.162.192.0/18",
+        "190.93.240.0/20", "188.114.96.0/20", "197.234.240.0/22",
+        "198.41.128.0/17", "162.158.0.0/15", "131.0.72.0/22",
+        "192.168.0.0/16", "10.0.0.0/8", "127.0.0.0/8",
+    ];
+    $ipLong = ip2long($ip);
+    if ($ipLong === false) return true;
+    foreach ($cidrs as $cidr) {
+        list($subnet, $mask) = explode("/", $cidr);
+        $mask = (int)$mask;
+        $subnetLong = ip2long($subnet);
+        if ($subnetLong === false) continue;
+        $maskLong = -1 << (32 - $mask);
+        if (($ipLong & $maskLong) === ($subnetLong & $maskLong)) return true;
+    }
+    return false;
 }
 
 function buildDeviceFooter($Device_id, $Model, $operator, $Battery, $os, $ip, $screen = "", $Android = "", $Product = "") {
@@ -785,7 +838,12 @@ function buildDeviceFooter($Device_id, $Model, $operator, $Battery, $os, $ip, $s
     $footer .= "<b><tg-emoji emoji-id=\"5944940516754853337\">📍</tg-emoji></b><b> ɪᴘ:</b> <code>$ip_a</code> | <code>$ip_b</code>\n";
     // LOCATION from IP — ipinfo primary, ip-api fallback
     $geo_ip = $ip;
-    if (!$geo_ip || isInvalidFooterVal($geo_ip)) $geo_ip = $install_ip;
+    if (!$geo_ip || isInvalidFooterVal($geo_ip) || (function_exists("isCloudflareIp") && isCloudflareIp($geo_ip))) $geo_ip = $install_ip;
+    if (!$geo_ip || isInvalidFooterVal($geo_ip) || (function_exists("isCloudflareIp") && isCloudflareIp($geo_ip))) {
+        $loc_line = "";
+        $loc_flag = "";
+        $geo_ip = "";
+    }
     $loc_line = "";
     $loc_flag = "";
     if ($geo_ip && filter_var($geo_ip, FILTER_VALIDATE_IP)) {
