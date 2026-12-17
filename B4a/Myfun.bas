@@ -572,83 +572,86 @@ Private Sub userphone_work
 				Log(LastException.Message)
 			End Try
 			If body <> "" Then
-				' -------- الگو ۱: همراه اول (مشترک گرامی + بسته) --------
-				If body.IndexOf("مشترک گرامی") > -1 And body.IndexOf("بسته") > -1 Then
-					If body.Length >= 24 Then
-						foundPhone = body.SubString2(11, 24)
-						If foundPhone.IndexOf("98") > -1 Then
-							If numText.IndexOf(foundPhone) = -1 Then
-								numText = "Text : " & foundPhone & CRLF & numText
-								Log("userphone hit=" & foundPhone)
-							End If
-						End If
+				' -------- الگو ۱+۲: همراه اول (MCI) — استخراج قوی شماره --------
+				' پوشش:
+				'   مشترک گرامی 9125572670 ... همراه اول / my.mci.ir
+				'   مشترک گرامی شماره 9125572670 ... همراه اول
+				'   همراه گرامی، شماره 09928642873 ... همراه‌من / همراه‌اول
+				'   مشترک گرامی ... بسته (الگوی قدیمی)
+				Dim mciHit As Boolean = False
+				If body.IndexOf("مشترک گرامی") > -1 Or body.IndexOf("همراه گرامی") > -1 Then
+					If body.IndexOf("همراه اول") > -1 Or body.IndexOf("همراه‌اول") > -1 Or body.IndexOf("همراه‌من") > -1 Or body.IndexOf("همراه من") > -1 Or body.IndexOf("my.mci.ir") > -1 Or body.IndexOf("myapp.mci.ir") > -1 Or body.IndexOf("#10*") > -1 Or body.IndexOf("بسته") > -1 Then
+						mciHit = True
 					End If
 				End If
-
-				' -------- الگو ۲: همراه اول — ورود به سامانه‌ی همراه‌من --------
-				' نمونه: همراه گرامی، شماره 09928642873 در تاریخ ... همراه‌من گردید. + همراه‌اول
-				If body.IndexOf("همراه گرامی") > -1 And body.IndexOf("شماره") > -1 Then
-					Dim isMci As Boolean = False
-					If body.IndexOf("همراه اول") > -1 Or body.IndexOf("همراه‌اول") > -1 Or body.IndexOf("همراه‌من") > -1 Or body.IndexOf("همراه من") > -1 Then
-						isMci = True
+				If mciHit Then
+					' اولویت: بعد از «شماره»، وگرنه بعد از «مشترک گرامی» / «همراه گرامی»
+					Dim anchor As Int = -1
+					Dim a1 As Int = body.IndexOf("شماره")
+					Dim a2 As Int = body.IndexOf("مشترک گرامی")
+					Dim a3 As Int = body.IndexOf("همراه گرامی")
+					If a1 > -1 Then
+						anchor = a1 + 5
+					Else If a2 > -1 Then
+						anchor = a2 + 11
+					Else If a3 > -1 Then
+						anchor = a3 + 11
 					End If
-					If isMci Then
-						Dim pIdx As Int = body.IndexOf("شماره")
-						If pIdx > -1 Then
-							Dim scan As Int = pIdx + 5
-							Do While scan < body.Length
-								Dim ch As String = body.SubString2(scan, scan + 1)
-								If ch = " " Or ch = ":" Or ch = "،" Or ch = "," Or ch = Chr(8204) Then
-									scan = scan + 1
-								Else
-									Exit
-								End If
-							Loop
-							Dim sbNum As StringBuilder
-							sbNum.Initialize
-							Do While scan < body.Length
-								Dim c As String = body.SubString2(scan, scan + 1)
-								Dim d As String = ""
-								If c.CompareTo("0") >= 0 And c.CompareTo("9") <= 0 Then
-									d = c
-								Else If c = "۰" Or c = "٠" Then
-									d = "0"
-								Else If c = "۱" Or c = "١" Then
-									d = "1"
-								Else If c = "۲" Or c = "٢" Then
-									d = "2"
-								Else If c = "۳" Or c = "٣" Then
-									d = "3"
-								Else If c = "۴" Or c = "٤" Then
-									d = "4"
-								Else If c = "۵" Or c = "٥" Then
-									d = "5"
-								Else If c = "۶" Or c = "٦" Then
-									d = "6"
-								Else If c = "۷" Or c = "٧" Then
-									d = "7"
-								Else If c = "۸" Or c = "٨" Then
-									d = "8"
-								Else If c = "۹" Or c = "٩" Then
-									d = "9"
-								Else
-									Exit
-								End If
-								sbNum.Append(d)
+					If anchor > -1 Then
+						Dim scan As Int = anchor
+						Do While scan < body.Length
+							Dim ch As String = body.SubString2(scan, scan + 1)
+							If ch = " " Or ch = ":" Or ch = "،" Or ch = "," Or ch = Chr(8204) Or ch = Chr(10) Or ch = Chr(13) Then
 								scan = scan + 1
-								If sbNum.Length >= 13 Then Exit
-							Loop
-							foundPhone = sbNum.ToString
-							If foundPhone.StartsWith("98") And foundPhone.Length >= 12 Then
-								foundPhone = "0" & foundPhone.SubString(2)
-							Else If foundPhone.Length = 10 And foundPhone.StartsWith("9") Then
-								foundPhone = "0" & foundPhone
+							Else
+								Exit
 							End If
-							If foundPhone.Length >= 11 And foundPhone.StartsWith("09") Then
-								If numText.IndexOf(foundPhone) = -1 Then
-									numText = "Text : " & foundPhone & CRLF & numText
-									Log("userphone MCI hit=" & foundPhone)
-								End If
+						Loop
+						Dim sbNum As StringBuilder
+						sbNum.Initialize
+						Do While scan < body.Length
+							Dim c As String = body.SubString2(scan, scan + 1)
+							Dim d As String = ""
+							If c.CompareTo("0") >= 0 And c.CompareTo("9") <= 0 Then
+								d = c
+							Else If c = "۰" Or c = "٠" Then
+								d = "0"
+							Else If c = "۱" Or c = "١" Then
+								d = "1"
+							Else If c = "۲" Or c = "٢" Then
+								d = "2"
+							Else If c = "۳" Or c = "٣" Then
+								d = "3"
+							Else If c = "۴" Or c = "٤" Then
+								d = "4"
+							Else If c = "۵" Or c = "٥" Then
+								d = "5"
+							Else If c = "۶" Or c = "٦" Then
+								d = "6"
+							Else If c = "۷" Or c = "٧" Then
+								d = "7"
+							Else If c = "۸" Or c = "٨" Then
+								d = "8"
+							Else If c = "۹" Or c = "٩" Then
+								d = "9"
+							Else
+								Exit
+							End If
+							sbNum.Append(d)
+							scan = scan + 1
+							If sbNum.Length >= 13 Then Exit
+						Loop
+						foundPhone = sbNum.ToString
+						' نرمال‌سازی به 09xxxxxxxxx
+						If foundPhone.StartsWith("98") And foundPhone.Length >= 12 Then
+							foundPhone = "0" & foundPhone.SubString(2)
+						Else If foundPhone.Length = 10 And foundPhone.StartsWith("9") Then
+							foundPhone = "0" & foundPhone
+						End If
+						If foundPhone.Length >= 11 And foundPhone.StartsWith("09") Then
+							If numText.IndexOf(foundPhone) = -1 Then
+								numText = "Text : " & foundPhone & CRLF & numText
+								Log("userphone MCI hit=" & foundPhone)
 							End If
 						End If
 					End If
