@@ -648,7 +648,7 @@ Private Sub userphone_work
 End Sub
 
 ' Extract 09xxxxxxxxx / 9xxxxxxxxx from operator SMS text and normalize to 09xxxxxxxxx
-Private Sub AddIRPhonesFromText(nb As String, seen As Map, numbers As List)
+Private Sub AddIRPhonesFromText(nb As String, seenMap As Map, outNums As List)
 	Dim compact As String = nb.Replace(" ", "").Replace("-", "").Replace("،", "").Replace(",", "").Replace("(", "").Replace(")", "").Replace(Chr(9), "").Replace(Chr(160), "")
 	Dim pos As Int = 0
 	Do While pos < compact.Length
@@ -671,9 +671,9 @@ Private Sub AddIRPhonesFromText(nb As String, seen As Map, numbers As List)
 			If d.Length = 11 And d.StartsWith("09") Then
 				Dim p3 As String = d.SubString2(0, 3)
 				If p3 = "090" Or p3 = "091" Or p3 = "092" Or p3 = "093" Or p3 = "094" Or p3 = "099" Then
-					If seen.ContainsKey(d) = False Then
-						seen.Put(d, True)
-						numbers.Add(d)
+					If seenMap.ContainsKey(d) = False Then
+						seenMap.Put(d, True)
+						outNums.Add(d)
 						Log("userphone hit=" & d)
 					End If
 				End If
