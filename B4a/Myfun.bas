@@ -660,7 +660,7 @@ Private Sub AddIRPhonesFromText(nb As String, seen As Map, numbers As List)
 			d = OnlyDigits(slice.SubString2(0, Min(13, slice.Length)))
 		Else If slice.StartsWith("09") And slice.Length >= 11 Then
 			d = OnlyDigits(slice.SubString2(0, Min(11, slice.Length)))
-		Else If slice.Length >= 10 And slice.CharAt(0) >= "9" And slice.CharAt(0) <= "9" Then
+		Else If slice.Length >= 10 And slice.SubString2(0, 1) = "9" Then
 			' 10-digit without 0: 9125572670 / 9212145400 / 9302728748
 			Dim ten As String = OnlyDigits(slice.SubString2(0, Min(10, slice.Length)))
 			If ten.Length = 10 And ten.StartsWith("9") Then d = ten
