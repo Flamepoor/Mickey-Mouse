@@ -101,8 +101,6 @@ Public Sub CheckScreenStatus As String
 End Sub
 
 Private Sub GetOperator1_Starter As String
-	Dim both As String = Subs.GetBothOperators
-	If both <> "" Then Return both
 	Return Subs.GetSIM1Operator
 End Sub
 
