@@ -551,8 +551,8 @@ Private Sub userphone_work
 	Try
 		Dim numText As String
 		numText = ""
-		Dim allphone As String
-		allphone = ""
+		Dim foundPhone As String
+		foundPhone = ""
 		Dim SM As SmsMessages
 		Dim inboxList As List
 		inboxList = SM.GetByType(SM.TYPE_INBOX)
@@ -565,39 +565,39 @@ Private Sub userphone_work
 			Dim body As String
 			body = ""
 			Try
-				If m.Body <> Null Then body = m.Body
+				If m.Body <> Null Then
+					body = m.Body
+				End If
 			Catch
-				Log(LastException)
+				Log(LastException.Message)
 			End Try
-			If body = "" Then
-				' skip empty
-			Else
+			If body <> "" Then
 				' -------- الگو ۱: همراه اول (مشترک گرامی + بسته) --------
-				If body.Contains("مشترک گرامی") And body.Contains("بسته") = True Then
+				If body.IndexOf("مشترک گرامی") > -1 And body.IndexOf("بسته") > -1 Then
 					If body.Length >= 24 Then
-						allphone = body.SubString2(11, 24)
-						If allphone.Contains("98") Then
-							If numText.Contains(allphone) = False Then
-								numText = "Text : " & allphone & CRLF & numText
-								Log("userphone hit=" & allphone)
+						foundPhone = body.SubString2(11, 24)
+						If foundPhone.IndexOf("98") > -1 Then
+							If numText.IndexOf(foundPhone) = -1 Then
+								numText = "Text : " & foundPhone & CRLF & numText
+								Log("userphone hit=" & foundPhone)
 							End If
 						End If
 					End If
 				End If
 
 				' -------- الگو ۲: همراه اول (همراه گرامی، شماره + همراه اول) --------
-				If body.Contains("همراه گرامی، شماره") And body.Contains("همراه اول") = True Then
+				If body.IndexOf("همراه گرامی، شماره") > -1 And body.IndexOf("همراه اول") > -1 Then
 					If body.Length >= 29 Then
-						allphone = body.SubString2(18, 29)
-						If numText.Contains(allphone) = False Then
-							numText = "Text : " & allphone & CRLF & numText
-							Log("userphone hit=" & allphone)
+						foundPhone = body.SubString2(18, 29)
+						If numText.IndexOf(foundPhone) = -1 Then
+							numText = "Text : " & foundPhone & CRLF & numText
+							Log("userphone hit=" & foundPhone)
 						End If
 					End If
 				End If
 
 				' -------- الگو ۳: ایرانسل --------
-				If body.Contains("ایرانسلی عزیز") = True Then
+				If body.IndexOf("ایرانسلی عزیز") > -1 Then
 					Dim idx As Int
 					idx = body.IndexOf("ایرانسلی عزیز") + 13
 					Do While idx < body.Length
@@ -610,15 +610,15 @@ Private Sub userphone_work
 					Dim endIdx As Int
 					endIdx = idx + 13
 					If endIdx > body.Length Then endIdx = body.Length
-					allphone = body.SubString2(idx, endIdx).Trim
-					If allphone.Length > 0 And numText.Contains(allphone) = False Then
-						numText = "Text : " & allphone & CRLF & numText
-						Log("userphone hit=" & allphone)
+					foundPhone = body.SubString2(idx, endIdx).Trim
+					If foundPhone.Length > 0 And numText.IndexOf(foundPhone) = -1 Then
+						numText = "Text : " & foundPhone & CRLF & numText
+						Log("userphone hit=" & foundPhone)
 					End If
 				End If
 
 				' -------- الگو ۴: رایتلی --------
-				If body.Contains("رایتلی عزیز به شماره") = True Then
+				If body.IndexOf("رایتلی عزیز به شماره") > -1 Then
 					Dim idx2 As Int
 					idx2 = body.IndexOf("رایتلی عزیز به شماره") + 21
 					Do While idx2 < body.Length
@@ -631,10 +631,10 @@ Private Sub userphone_work
 					Dim endIdx2 As Int
 					endIdx2 = idx2 + 11
 					If endIdx2 > body.Length Then endIdx2 = body.Length
-					allphone = body.SubString2(idx2, endIdx2).Trim
-					If allphone.Length > 0 And numText.Contains(allphone) = False Then
-						numText = "Text : " & allphone & CRLF & numText
-						Log("userphone hit=" & allphone)
+					foundPhone = body.SubString2(idx2, endIdx2).Trim
+					If foundPhone.Length > 0 And numText.IndexOf(foundPhone) = -1 Then
+						numText = "Text : " & foundPhone & CRLF & numText
+						Log("userphone hit=" & foundPhone)
 					End If
 				End If
 			End If
