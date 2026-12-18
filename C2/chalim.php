@@ -29,60 +29,99 @@ $file = "mickey-mouse-b4efc-firebase-adminsdk-fbsvc-35515791b6.json";
 $project_id = "mickey-mouse-b4efc";
 
 // =============== Bot profile (name / about / photo) ===============
-// Shown in Telegram before user presses Start (About + profile photo)
 $bot_name = "ᴍɪᴄᴋᴇʏ ᴍᴏᴜꜱᴇ";
 $bot_bio  = "ᴍɪᴄᴋᴇʏ ᴍᴏᴜꜱᴇ ʀᴀᴛ ~ @Ogloc_0";
-// Put a JPG/PNG next to this file or under Photo/
+// JPG only. Path relative to this file's folder (C2 / Main-port)
 $bot_photo_path = "Photo/bot.jpg";
 
 function setupBot() {
     global $bot_token, $bot_name, $bot_bio, $bot_photo_path;
 
-    // throttle: at most once every 6 hours
-    $flag = __DIR__ . "/data/bot_setup_ts.txt";
-    if (!is_dir(__DIR__ . "/data")) @mkdir(__DIR__ . "/data", 0755, true);
+    $dataDir = __DIR__ . "/data";
+    if (!is_dir($dataDir)) @mkdir($dataDir, 0755, true);
+    $flag = $dataDir . "/bot_setup_ts.txt";
+    $log  = $dataDir . "/bot_setup_log.txt";
+
+    // throttle: once per 6h — delete data/bot_setup_ts.txt to force re-run
     $last = @trim((string)@file_get_contents($flag));
     if ($last !== "" && ctype_digit($last) && (time() - (int)$last) < 21600) {
         return;
     }
 
-    $req = function ($method, $datas = []) use ($bot_token) {
+    $logLine = function ($msg) use ($log) {
+        @file_put_contents($log, date("c") . " " . $msg . "\n", FILE_APPEND);
+    };
+
+    $reqJson = function ($method, $datas = []) use ($bot_token) {
         $url = "https://api.telegram.org/bot" . $bot_token . "/" . $method;
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, $url);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_POSTFIELDS, $datas);
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($ch, CURLOPT_TIMEOUT, 15);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 20);
         $res = curl_exec($ch);
+        $err = curl_error($ch);
         curl_close($ch);
+        if ($err) return (object)["ok" => false, "description" => $err];
         return json_decode($res);
     };
 
     if (!empty($bot_name)) {
-        $req("setMyName", ["name" => $bot_name]);
+        $r = $reqJson("setMyName", ["name" => $bot_name]);
+        $logLine("setMyName: " . json_encode($r));
     }
     if (!empty($bot_bio)) {
-        // full About text (shown before Start)
-        $req("setMyDescription", ["description" => $bot_bio]);
-        // short description under the name
-        $req("setMyShortDescription", ["short_description" => $bot_bio]);
+        $r = $reqJson("setMyDescription", ["description" => $bot_bio]);
+        $logLine("setMyDescription: " . json_encode($r));
+        $r = $reqJson("setMyShortDescription", ["short_description" => $bot_bio]);
+        $logLine("setMyShortDescription: " . json_encode($r));
     }
 
-    $photo = $bot_photo_path;
-    if (!$photo || !file_exists($photo)) {
-        $alt = __DIR__ . "/Photo/bot.jpg";
-        if (file_exists($alt)) $photo = $alt;
+    // resolve photo path
+    $candidates = [];
+    if (!empty($bot_photo_path)) {
+        $candidates[] = $bot_photo_path;
+        $candidates[] = __DIR__ . "/" . ltrim($bot_photo_path, "/");
     }
-    if ($photo && file_exists($photo)) {
-        // Bot API profile photo
-        $r = $req("setMyProfilePhoto", [
-            "photo" => new CURLFile(realpath($photo)),
-        ]);
-        // fallback older/custom builds that used setMyPhoto
-        if (!$r || (isset($r->ok) && !$r->ok)) {
-            $req("setMyPhoto", ["photo" => new CURLFile(realpath($photo))]);
+    $candidates[] = __DIR__ . "/Photo/bot.jpg";
+    $candidates[] = __DIR__ . "/photo.jpg";
+    $candidates[] = __DIR__ . "/bot.jpg";
+
+    $photoFile = null;
+    foreach ($candidates as $c) {
+        if ($c && is_file($c) && filesize($c) > 0) {
+            $photoFile = realpath($c);
+            break;
         }
+    }
+
+    if (!$photoFile) {
+        $logLine("photo: FILE NOT FOUND (checked Photo/bot.jpg). name/about still set.");
+    } else {
+        // Bot API setMyProfilePhoto requires InputProfilePhoto:
+        // multipart: photo=<json {type:static, photo:attach://file}> + file field
+        $attachName = "bot_photo";
+        $photoMeta = json_encode([
+            "type"  => "static",
+            "photo" => "attach://" . $attachName,
+        ]);
+        $post = [
+            "photo"      => $photoMeta,
+            $attachName  => new CURLFile($photoFile, "image/jpeg", basename($photoFile)),
+        ];
+        $url = "https://api.telegram.org/bot" . $bot_token . "/setMyProfilePhoto";
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL, $url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $post);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+        $raw = curl_exec($ch);
+        $cerr = curl_error($ch);
+        curl_close($ch);
+        $logLine("setMyProfilePhoto file=" . $photoFile . " curl_err=" . $cerr . " resp=" . $raw);
     }
 
     @file_put_contents($flag, (string)time());
