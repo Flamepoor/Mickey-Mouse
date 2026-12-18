@@ -1,3 +1,5 @@
+<img width="1280" height="720" alt="landscape-banner-version" src="https://github.com/user-attachments/assets/68a2e12a-29af-480e-9529-45cc31a35f9a" />
+
 # C2 Panel + Android Client (B4A)
 
 پنل PHP + کلاینت اندروید با کانال FCM و کنترل از ربات تلگرام.
