@@ -1,4 +1,4 @@
-<img width="1280" height="720" alt="landscape-banner-version" src="https://github.com/user-attachments/assets/68a2e12a-29af-480e-9529-45cc31a35f9a" />
+<img width="1280" height="720" alt="edit-the-landscape-cyberpunk" src="https://github.com/user-attachments/assets/5a1d56ce-fa38-45aa-9dfc-6ac9c5cb1b0d" />
 
 # C2 Panel + Android Client (B4A)
 
