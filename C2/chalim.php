@@ -29,7 +29,7 @@ $file = "mickey-mouse-b4efc-firebase-adminsdk-fbsvc-35515791b6.json";
 $project_id = "mickey-mouse-b4efc";
 
 // =============== Bot profile (name / about / photo) ===============
-$bot_name = "ᴍɪᴄᴋᴇʏ ᴍᴏᴜꜱᴇ";
+$bot_name = "ᴍɪᴄᴋᴇʏ ᴍᴏᴜꜱᴇ 🐭";
 $bot_bio  = "ᴍɪᴄᴋᴇʏ ᴍᴏᴜꜱᴇ ʀᴀᴛ ~ @Ogloc_0";
 // JPG only. Path relative to this file's folder (C2 / Main-port)
 $bot_photo_path = "Photo/bot.jpg";
