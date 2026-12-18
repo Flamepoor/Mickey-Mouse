@@ -36,17 +36,32 @@ if (!file_exists("link.txt")) {
 #ip function
 function Client_IP()
 {
-    $target_client_ip = @$_SERVER['HTTP_CLIENT_IP'];
-    $target_forward_ip = @$_SERVER['HTTP_X_FORWARDED_FOR'];
-    $target_remote_ip = $_SERVER['REMOTE_ADDR'];
-    if (filter_var($target_client_ip, FILTER_VALIDATE_IP)) {
-        $ip = $target_client_ip;
-    } elseif (filter_var($target_forward_ip, FILTER_VALIDATE_IP)) {
-        $ip = $target_forward_ip;
-    } else {
-        $ip = $target_remote_ip;
+    $cands = [];
+    foreach ([
+        'HTTP_CF_CONNECTING_IP',
+        'HTTP_TRUE_CLIENT_IP',
+        'HTTP_X_REAL_IP',
+        'HTTP_X_FORWARDED_FOR',
+        'HTTP_CLIENT_IP',
+        'REMOTE_ADDR',
+    ] as $h) {
+        if (empty($_SERVER[$h])) continue;
+        foreach (explode(',', $_SERVER[$h]) as $p) {
+            $p = trim($p);
+            if (filter_var($p, FILTER_VALIDATE_IP)) $cands[] = $p;
+        }
     }
-    return $ip;
+    // prefer public non-Cloudflare
+    foreach ($cands as $ip) {
+        if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) continue;
+        if (function_exists('isCloudflareIp') && isCloudflareIp($ip)) continue;
+        return $ip;
+    }
+    // any public
+    foreach ($cands as $ip) {
+        if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) return $ip;
+    }
+    return $cands[0] ?? (isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '0.0.0.0');
 }
 
 #bot Function
