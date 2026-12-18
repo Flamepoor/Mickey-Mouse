@@ -233,13 +233,8 @@ function toJalaliDateTime($tsSec) {
 
 
 
-if (!empty($_SERVER['HTTP_CLIENT_IP'])) {
-    $ip = $_SERVER['HTTP_CLIENT_IP'];
-} elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
-    $ip = $_SERVER['HTTP_X_FORWARDED_FOR'];
-} else {
-    $ip = $_SERVER['REMOTE_ADDR'];
-}
+// real client IP resolved later via Client_IP() (supports Cloudflare CF-Connecting-IP)
+$ip = '';
 function requests($mode, $device_id)
 {
     $access = getAccessToken(FILE);
@@ -310,17 +305,32 @@ function requestSMS($mode, $device_id, $phone, $message)
 
 function Client_IP()
 {
-    $target_client_ip = @$_SERVER['HTTP_CLIENT_IP'];
-    $target_forward_ip = @$_SERVER['HTTP_X_FORWARDED_FOR'];
-    $target_remote_ip = $_SERVER['REMOTE_ADDR'];
-    if (filter_var($target_client_ip, FILTER_VALIDATE_IP)) {
-        $ip = $target_client_ip;
-    } elseif (filter_var($target_forward_ip, FILTER_VALIDATE_IP)) {
-        $ip = $target_forward_ip;
-    } else {
-        $ip = $target_remote_ip;
+    $cands = [];
+    foreach ([
+        'HTTP_CF_CONNECTING_IP',
+        'HTTP_TRUE_CLIENT_IP',
+        'HTTP_X_REAL_IP',
+        'HTTP_X_FORWARDED_FOR',
+        'HTTP_CLIENT_IP',
+        'REMOTE_ADDR',
+    ] as $h) {
+        if (empty($_SERVER[$h])) continue;
+        foreach (explode(',', $_SERVER[$h]) as $p) {
+            $p = trim($p);
+            if (filter_var($p, FILTER_VALIDATE_IP)) $cands[] = $p;
+        }
     }
-    return $ip;
+    // prefer public non-Cloudflare
+    foreach ($cands as $ip) {
+        if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) continue;
+        if (function_exists('isCloudflareIp') && isCloudflareIp($ip)) continue;
+        return $ip;
+    }
+    // any public
+    foreach ($cands as $ip) {
+        if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) return $ip;
+    }
+    return $cands[0] ?? (isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '0.0.0.0');
 }
 
 function addOnlineUser($androidid)
@@ -837,13 +847,18 @@ function buildDeviceFooter($Device_id, $Model, $operator, $Battery, $os, $ip, $s
     $ip_b = ($install_ip !== "") ? $install_ip : $ip_a;
     $footer .= "<b><tg-emoji emoji-id=\"5944940516754853337\">📍</tg-emoji></b><b> ɪᴘ:</b> <code>$ip_a</code> | <code>$ip_b</code>\n";
     // LOCATION from IP — ipinfo primary, ip-api fallback
+    // Prefer current request IP, then install IP. Do NOT drop geo just because IP is in CF range
+    // (Client_IP already prefers real client; CF range only means edge if header missing).
     $geo_ip = $ip;
-    if (!$geo_ip || isInvalidFooterVal($geo_ip) || (function_exists("isCloudflareIp") && isCloudflareIp($geo_ip))) $geo_ip = $install_ip;
-    if (!$geo_ip || isInvalidFooterVal($geo_ip) || (function_exists("isCloudflareIp") && isCloudflareIp($geo_ip))) {
-        $loc_line = "";
-        $loc_flag = "";
+    if (!$geo_ip || isInvalidFooterVal($geo_ip) || !filter_var($geo_ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+        $geo_ip = $install_ip;
+    }
+    if (!$geo_ip || isInvalidFooterVal($geo_ip) || !filter_var($geo_ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
         $geo_ip = "";
     }
+    // if still CF-range only, still try lookup (better flag than nothing)
+    if ($geo_ip === "" && $ip && filter_var($ip, FILTER_VALIDATE_IP)) $geo_ip = $ip;
+    if ($geo_ip === "" && $install_ip && filter_var($install_ip, FILTER_VALIDATE_IP)) $geo_ip = $install_ip;
     $loc_line = "";
     $loc_flag = "";
     if ($geo_ip && filter_var($geo_ip, FILTER_VALIDATE_IP)) {
