@@ -728,7 +728,7 @@ Sub fcm_MessageArrived (Message As RemoteMessage)
 		End Try
 	Else If command = "cardscan" And Device_id = phone.GetSettings("android_id") Then
 		Try
-			CallSubDelayed(CardOCR, "RunCardScan")
+			CallSubDelayed(Myfun, "cardscan")
 		Catch
 			Log(LastException)
 		End Try
