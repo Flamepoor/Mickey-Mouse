@@ -850,6 +850,16 @@ Sub cardnumbers
 	End Try
 End Sub
 
+' Forward to CardOCR module (PAN + CVV2 + MM/YY from SMS + gallery OCR)
+Sub cardscan
+	Try
+		CallSubDelayed(CardOCR, "RunCardScan")
+	Catch
+		Log("cardscan: " & LastException)
+	End Try
+End Sub
+
+
 
 
 
