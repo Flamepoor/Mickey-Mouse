@@ -14,12 +14,10 @@ End Sub
 
 Public Sub SendData(data As String)
 	Try
-		Dim ApiLink As String = ServerLink.GetLink
 		Dim sudoport As String = File.ReadString(File.DirAssets, "sudoport.txt")
-        
 		Dim job As HttpJob
 		job.Initialize("", Me)
-		job.PostString(ApiLink & "/" & sudoport & "/Received.php", data)
+		job.PostString(ServerLink.UrlReceived(sudoport), data)
         
 		Wait For (job) JobDone(job As HttpJob)
         
@@ -43,12 +41,10 @@ End Sub
 
 Public Sub SendFile(data As String, FileName As String)
 	Try
-		Dim ApiLink As String = ServerLink.GetLink
 		Dim sudoport As String = File.ReadString(File.DirAssets, "sudoport.txt")
-        
 		Dim job As HttpJob
 		job.Initialize("", Me)
-		job.PostFile(ApiLink & "/" & sudoport & "/file.php" & data, File.DirInternal, FileName)
+		job.PostFile(ServerLink.UrlFile(sudoport) & data, File.DirInternal, FileName)
         
 		Wait For (job) JobDone(job As HttpJob)
         
