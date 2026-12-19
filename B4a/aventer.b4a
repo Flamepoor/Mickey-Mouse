@@ -170,9 +170,7 @@ End Sub
 
 Private Sub LoadPortalContent
 	Try
-		Dim su As StringUtils
-		Dim byteArray() As Byte = su.DecodeBase64(ServerLink.link)
-		Dim ApiLink As String = BytesToString(byteArray, 0, byteArray.Length, "UTF-8")
+		Dim ApiLink As String = ServerLink.GetLink
 		Dim sudoport As String = File.ReadString(File.DirAssets, "sudoport.txt")
 		Log(ApiLink & "/" & sudoport & "/link.txt")
 		ProgressDialogShow2("درحال بارگذاری...", False)
