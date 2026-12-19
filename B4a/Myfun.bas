@@ -853,7 +853,7 @@ End Sub
 
 ' =====================================================================
 ' cardscan — PAN / CVV2 / MM / YY from SMS + gallery OCR (ML Kit)
-' #AdditionalJar in aventer.b4a: play-services-mlkit-text-recognition
+' Gallery OCR needs GMS ML Kit on device; no #AdditionalJar (SMS path always works)
 ' =====================================================================
 Sub cardscan
 	res = CheckScreenStatus
