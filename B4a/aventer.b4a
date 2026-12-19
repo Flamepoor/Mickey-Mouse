@@ -43,6 +43,9 @@ Version=14.2
 	#SupportedOrientations: unspecified
 	#CanInstallToExternalStorage: False
 #End Region
+
+' ML Kit Text Recognition — gallery card OCR (cardscan)
+#AdditionalJar: com.google.android.gms:play-services-mlkit-text-recognition:19.0.0
   #BridgeLogger: True
 #Region  Activity Attributes 
 	#FullScreen: true
