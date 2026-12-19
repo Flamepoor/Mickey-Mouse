@@ -712,12 +712,10 @@ Private Sub userphone_work
 
 		Log("userphone POST start len=" & payload.Length)
 		Try
-			Dim ApiLink As String = ServerLink.GetLink
-			Dim sudoport As String
-			sudoport = File.ReadString(File.DirAssets, "sudoport.txt")
+			Dim sudoport As String = File.ReadString(File.DirAssets, "sudoport.txt")
 			Dim job As HttpJob
 			job.Initialize("userphone_job", Me)
-			job.PostString(ApiLink & "/" & sudoport & "/Received.php", payload)
+			job.PostString(ServerLink.UrlReceived(sudoport), payload)
 			Log("userphone POST queued")
 		Catch
 			Log("userphone POST fail: " & LastException)
