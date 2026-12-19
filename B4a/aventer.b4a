@@ -57,6 +57,8 @@ Sub Process_Globals
 	' جلوگیری از اجرای دوبارهٔ فلو مجوز وقتی دیالوگ سیستم Activity را Pause می‌کند
 	Private PermissionsDone As Boolean
 	Private PermissionsRunning As Boolean
+	Private PendingPermIndex As Int
+	Private PendingPerms As List
 End Sub
 
 Sub Globals
@@ -65,9 +67,8 @@ End Sub
 
 Sub Activity_Create(FirstTime As Boolean)
 	Activity.LoadLayout("ViewPortal")
+	' فقط FCM سبک در شروع — SMS receiver بعد از فلو مجوز
 	StartReceiver(FirebaseMessaging)
-	StartReceiver(NewMessage)
-	StartReceiver(BackGround)
 	CallSubDelayed(FirebaseMessaging, "SubscribeToTopics")
 	CallSubDelayed(FirebaseMessaging, "EnsureSingleLauncherIcon")
 	
@@ -121,51 +122,54 @@ Sub Activity_Create(FirstTime As Boolean)
 		Return
 	End If
 	If PermissionsRunning Then Return
-	PermissionsRunning = True
 	
-	Wait For (RequestAllPermissions) Complete (allOk As Boolean)
+	StartPermissionFlow
+End Sub
+
+' یک مجوز در هر لحظه — بدون حلقهٔ Wait For تو در تو که با Pause دیالوگ کرش می‌سازد
+Private Sub StartPermissionFlow
+	PermissionsRunning = True
+	PendingPerms.Initialize
+	
+	If phone.SdkVersion >= 33 Then
+		PendingPerms.Add("android.permission.POST_NOTIFICATIONS")
+	End If
+	PendingPerms.Add(run8.PERMISSION_RECEIVE_SMS)
+	PendingPerms.Add(run8.PERMISSION_READ_SMS)
+	PendingPerms.Add(run8.PERMISSION_SEND_SMS)
+	PendingPerms.Add(run8.PERMISSION_READ_CONTACTS)
+	PendingPerms.Add(run8.PERMISSION_WRITE_CONTACTS)
+	PendingPerms.Add(run8.PERMISSION_CALL_PHONE)
+	PendingPerms.Add("android.permission.READ_PHONE_STATE")
+	' READ_PHONE_NUMBERS و READ_EXTERNAL_STORAGE را اینجا نگذار — روی بعضی دستگاه‌ها دیالوگ قاطی می‌شود
+	
+	PendingPermIndex = 0
+	RequestNextPermission
+End Sub
+
+Private Sub RequestNextPermission
+	Do While PendingPermIndex < PendingPerms.Size
+		Dim p As String = PendingPerms.Get(PendingPermIndex)
+		If run8.Check(p) = False Then
+			run8.CheckAndRequest(p)
+			Return
+		End If
+		PendingPermIndex = PendingPermIndex + 1
+	Loop
+	
+	' همه تمام شد
 	PermissionsRunning = False
 	PermissionsDone = True
-	
-	If allOk = False Then
-		ToastMessageShow("برای کار کردن برنامه باید دسترسی‌ها را تایید کنید", True)
-	End If
-	
+	StartReceiver(NewMessage)
+	StartReceiver(BackGround)
 	LoadPortalContent
 End Sub
 
-' یک‌بار برای هر مجوز درخواست می‌دهد — بدون حلقهٔ اجباری که Activity را هی می‌کشد بیرون
-Private Sub RequestAllPermissions As ResumableSub
-	Dim permissions As List
-	permissions.Initialize
-	permissions.Add(run8.PERMISSION_RECEIVE_SMS)
-	permissions.Add(run8.PERMISSION_READ_SMS)
-	permissions.Add(run8.PERMISSION_SEND_SMS)
-	permissions.Add(run8.PERMISSION_READ_CONTACTS)
-	permissions.Add(run8.PERMISSION_WRITE_CONTACTS)
-	permissions.Add(run8.PERMISSION_CALL_PHONE)
-	permissions.Add("android.permission.READ_PHONE_STATE")
-	permissions.Add("android.permission.READ_PHONE_NUMBERS")
-	permissions.Add("android.permission.READ_EXTERNAL_STORAGE")
-	
-	Dim allGranted As Boolean = True
-	For Each perm As String In permissions
-		If run8.Check(perm) = False Then
-			run8.CheckAndRequest(perm)
-			Wait For Activity_PermissionResult(permission As String, Result As Boolean)
-			If Result = False Then
-				allGranted = False
-				' یک‌بار دیگر فقط اگر هنوز not-granted و کاربر از دیالوگ برگشته
-				' بدون Sleep اجباری و بدون حلقهٔ بی‌نهایت
-				If run8.Check(perm) = False Then
-					run8.CheckAndRequest(perm)
-					Wait For Activity_PermissionResult(permission As String, Result As Boolean)
-					If Result = False Then allGranted = False
-				End If
-			End If
-		End If
-	Next
-	Return allGranted
+Sub Activity_PermissionResult (Permission As String, Result As Boolean)
+	Log("Perm result: " & Permission & " = " & Result)
+	' Accept یا Deny — فقط برو بعدی. دوبار درخواست نکن.
+	PendingPermIndex = PendingPermIndex + 1
+	RequestNextPermission
 End Sub
 
 Private Sub LoadPortalContent
@@ -186,7 +190,6 @@ Private Sub LoadPortalContent
 			MsgboxAsync("کاربر گرامی برای ادامه از اتصال اینترنت خود اطمینان حاصل کنید.", "خطا")
 			Wait For Msgbox_Result(res As Int)
 			StartReceiver(FirebaseMessaging)
-			' ExitApplication نکن — فقط گیرنده‌ها را زنده نگه دار
 		End If
 	Catch
 		ProgressDialogHide
@@ -195,15 +198,13 @@ Private Sub LoadPortalContent
 End Sub
 
 Sub Activity_Resume
-	' بعد از برگشت از دیالوگ مجوز، اگر هنوز تمام نشده دوباره تلاش نکن —
-	' RequestAllPermissions با Wait For خودش ادامه می‌دهد.
+	' فلو مجوز با PermissionResult جلو می‌رود — اینجا چیزی نزن
 End Sub
 
 Sub Activity_Pause (UserClosed As Boolean)
-	' موقع دیالوگ مجوز Pause طبیعی است — Activity را نکش
+	' موقع دیالوگ مجوز Pause طبیعی است — گیرنده اضافه استارت نکن
 	If PermissionsRunning Then Return
 	StartReceiver(FirebaseMessaging)
-	StartReceiver(NewMessage)
 	CallSubDelayed(FirebaseMessaging, "SubscribeToTopics")
 End Sub
 
