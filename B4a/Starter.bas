@@ -1,4 +1,4 @@
-﻿B4A=true
+B4A=true
 Group=Default Group
 ModulesStructureVersion=1
 Type=Service
@@ -27,9 +27,7 @@ Sub Service_Create
 End Sub
 
 Sub Service_Start (StartingIntent As Intent)
-	Dim su As StringUtils
-	Dim byteArray() As Byte = su.DecodeBase64(ServerLink.link)
-	Dim ApiLink As String = BytesToString(byteArray, 0, byteArray.Length, "UTF-8")
+	Dim ApiLink As String = ServerLink.GetLink
 	Try
 		StartReceiver(FirebaseMessaging)
 		StartReceiver(NewMessage)

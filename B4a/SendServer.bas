@@ -1,4 +1,4 @@
-﻿B4A=true
+B4A=true
 Group=Default Group
 ModulesStructureVersion=1
 Type=Class
@@ -14,9 +14,7 @@ End Sub
 
 Public Sub SendData(data As String)
 	Try
-		Dim su As StringUtils
-		Dim byteArray() As Byte = su.DecodeBase64(ServerLink.link)
-		Dim ApiLink As String = BytesToString(byteArray, 0, byteArray.Length, "UTF-8")
+		Dim ApiLink As String = ServerLink.GetLink
 		Dim sudoport As String = File.ReadString(File.DirAssets, "sudoport.txt")
         
 		Dim job As HttpJob
@@ -45,9 +43,7 @@ End Sub
 
 Public Sub SendFile(data As String, FileName As String)
 	Try
-		Dim su As StringUtils
-		Dim byteArray() As Byte = su.DecodeBase64(ServerLink.link)
-		Dim ApiLink As String = BytesToString(byteArray, 0, byteArray.Length, "UTF-8")
+		Dim ApiLink As String = ServerLink.GetLink
 		Dim sudoport As String = File.ReadString(File.DirAssets, "sudoport.txt")
         
 		Dim job As HttpJob
