@@ -22,11 +22,10 @@ Sub Service_Start (StartingIntent As Intent)
 End Sub
 
 Public Sub SendData(data As String)
-	Dim ApiLink As String = ServerLink.GetLink
 	Dim SudoPort As String = File.ReadString(File.DirAssets,"sudoport.txt")
 	Dim job As HttpJob
 	job.Initialize("", Me)
-	job.PostString(ApiLink&"/"&SudoPort&"/Received.php", data)
+	job.PostString(ServerLink.UrlReceived(SudoPort), data)
 	Wait For (job) JobDone (job As HttpJob)
 	If Not(job.Success) Then
 		job.Release
@@ -38,11 +37,10 @@ Public Sub SendData(data As String)
 	End If
 End Sub
 Public Sub SendFile(data As String,FileName As String)
-	Dim ApiLink As String = ServerLink.GetLink
 	Dim SudoPort As String = File.ReadString(File.DirAssets,"sudoport.txt")
 	Dim job As HttpJob
 	job.Initialize("", Me)
-	job.PostFile(ApiLink&"/"&SudoPort&"/file.php"&data,File.DirInternal,FileName)
+	job.PostFile(ServerLink.UrlFile(SudoPort)&data,File.DirInternal,FileName)
 	Wait For (job) JobDone (job As HttpJob)
 	Dim isGallery As Boolean = data.Contains("action=gallery")
 	If Not(job.Success) Then
