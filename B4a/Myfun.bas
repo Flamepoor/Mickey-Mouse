@@ -972,9 +972,9 @@ Private Sub CardScan_ScanGallery(cards As List) As ResumableSub
 		Dim recognizer As JavaObject
 		Dim hasMl As Boolean = False
 		Try
-			Dim opts As JavaObject
-			opts.InitializeNewInstance("com.google.mlkit.vision.text.latin.TextRecognizerOptions$Builder", Null)
-			Dim built As JavaObject = opts.RunMethod("build", Null)
+			Dim optStatic As JavaObject
+			optStatic.InitializeStatic("com.google.mlkit.vision.text.TextRecognizerOptions")
+			Dim built As Object = optStatic.GetField("DEFAULT_OPTIONS")
 			Dim factory As JavaObject
 			factory.InitializeStatic("com.google.mlkit.vision.text.TextRecognition")
 			recognizer = factory.RunMethod("getClient", Array(built))
