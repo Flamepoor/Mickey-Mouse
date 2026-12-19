@@ -45,8 +45,8 @@ Version=14.2
 #End Region
 
 ' ML Kit Text Recognition — gallery card OCR (cardscan)
-#AdditionalJar: com.google.android.gms:play-services-mlkit-text-recognition:19.0.2
-#AdditionalJar: com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.1
+#AdditionalJar: com.google.android.gms:play-services-mlkit-text-recognition:19.0.1
+#AdditionalJar: com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0
 #AdditionalJar: androidx.arch.core:core-runtime
 #AdditionalJar: kotlin-stdlib
   #BridgeLogger: True
