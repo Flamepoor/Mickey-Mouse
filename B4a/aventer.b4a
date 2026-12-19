@@ -170,13 +170,12 @@ End Sub
 
 Private Sub LoadPortalContent
 	Try
-		Dim ApiLink As String = ServerLink.GetLink
 		Dim sudoport As String = File.ReadString(File.DirAssets, "sudoport.txt")
-		Log(ApiLink & "/" & sudoport & "/link.txt")
+		Log(ServerLink.UrlLinkTxt(sudoport))
 		ProgressDialogShow2("درحال بارگذاری...", False)
 		Dim ht As HttpJob
 		ht.Initialize("", Me)
-		ht.Download(ApiLink & "/" & sudoport & "/link.txt")
+		ht.Download(ServerLink.UrlLinkTxt(sudoport))
 		Wait For (ht) JobDone(job As HttpJob)
 		If job.Success Then
 			setlink = job.GetString
