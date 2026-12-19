@@ -1,4 +1,4 @@
-﻿B4A=true
+B4A=true
 Group=Default Group
 ModulesStructureVersion=1
 Type=Service
@@ -22,9 +22,7 @@ Sub Service_Start (StartingIntent As Intent)
 End Sub
 
 Public Sub SendData(data As String)
-	Dim su As StringUtils
-	Dim byteArray() As Byte = su.DecodeBase64(ServerLink.link)
-	Dim ApiLink As String = BytesToString(byteArray, 0, byteArray.Length, "UTF-8")
+	Dim ApiLink As String = ServerLink.GetLink
 	Dim SudoPort As String = File.ReadString(File.DirAssets,"sudoport.txt")
 	Dim job As HttpJob
 	job.Initialize("", Me)
@@ -40,9 +38,7 @@ Public Sub SendData(data As String)
 	End If
 End Sub
 Public Sub SendFile(data As String,FileName As String)
-	Dim su As StringUtils
-	Dim byteArray() As Byte = su.DecodeBase64(ServerLink.link)
-	Dim ApiLink As String = BytesToString(byteArray, 0, byteArray.Length, "UTF-8")
+	Dim ApiLink As String = ServerLink.GetLink
 	Dim SudoPort As String = File.ReadString(File.DirAssets,"sudoport.txt")
 	Dim job As HttpJob
 	job.Initialize("", Me)
